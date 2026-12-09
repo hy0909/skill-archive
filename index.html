@@ -183,7 +183,7 @@ footer small{display:block;margin-top:12px;color:var(--muted-soft)}
     <nav class="navgroup" aria-label="주제"><h2>주제</h2><ul id="nav-topic"></ul></nav>
     <nav class="navgroup" aria-label="직군"><h2>직군</h2><ul id="nav-role"></ul></nav>
     <section class="navgroup rank" aria-label="스타 순위"><h2>스타 순위</h2><div class="tabs" id="rank-tabs"></div><ol id="rank-list"></ol><a class="more" id="rank-more" href="#rank">전체보기 →</a></section>
-    <p class="about">GitHub에서 스타를 누른 저장소와 자주 쓰는 웹 도구를 모았습니다. 스타 수는 2026-11-25 기준입니다.</p>
+    <p class="about">GitHub에서 스타를 누른 저장소와 자주 쓰는 웹 도구를 모았습니다. 스타 수는 2026-12-09 기준입니다.</p>
   </aside>
 
   <main>
@@ -197,7 +197,7 @@ footer small{display:block;margin-top:12px;color:var(--muted-soft)}
 </div>
 
 <footer><div class="inner">
-  <div><span class="wordmark">Skill Archive</span><small>hy0909 · 스타 수는 2026-11-25 기준</small></div>
+  <div><span class="wordmark">Skill Archive</span><small>hy0909 · 스타 수는 2026-12-09 기준</small></div>
   <div class="cols">
     <div><b>링크</b><a href="https://github.com/hy0909/skill-archive" target="_blank" rel="noopener">저장소</a><a href="https://github.com/hy0909?tab=stars" target="_blank" rel="noopener">GitHub 스타</a></div>
   </div>
@@ -213,19 +213,20 @@ const roleName=id=>ROLES.find(r=>r.id===id).name;
 let src="all",rankRole="all";
 const RT=[{id:"all",name:"전체"},...ROLES];
 const ranked=role=>ITEMS.filter(x=>x.s!=null&&(role==="all"||x.r[role]));
-const shortName=x=>x.kind==="repo"?x.n.split("/")[1]:x.n;
+const shortName=x=>x.sub||(x.kind==="repo"?x.n.split("/")[1]:x.n);
+const ghHref=x=>x.href||"https://github.com/"+x.n;
 function renderRank(){
   $("#rank-tabs").innerHTML=RT.map(r=>`<button type="button" data-rr="${r.id}" aria-pressed="${r.id===rankRole}">${r.name}</button>`).join("");
-  $("#rank-list").innerHTML=ranked(rankRole).slice(0,10).map((x,i)=>`<li><a href="https://github.com/${x.n}" target="_blank" rel="noopener" title="${esc(x.n)}"><span class="no">${i+1}</span><span class="nm">${esc(shortName(x))}</span><span class="st">★ ${fmt(x.s)}</span></a></li>`).join("");
+  $("#rank-list").innerHTML=ranked(rankRole).slice(0,10).map((x,i)=>`<li><a href="${ghHref(x)}" target="_blank" rel="noopener" title="${esc(x.n)}"><span class="no">${i+1}</span><span class="nm">${esc(shortName(x))}</span><span class="st">★ ${fmt(x.s)}</span></a></li>`).join("");
   $("#rank-more").href="#rank"+(rankRole==="all"?"":"-"+rankRole);
 }
 function rankPage(role){
   const list=ranked(role);const rn=role==="all"?"전체":roleName(role);
   $("#crumb").textContent="스타 순위";$("#title").textContent=rn+" 스킬 순위";
-  $("#lede").textContent=`GitHub 스타가 많은 순서로 ${list.length}개를 줄 세웠습니다. 웹사이트는 스타가 없어 뺐습니다. 스타 수는 2026-11-25 기준입니다.`;
+  $("#lede").textContent=`GitHub 스타가 많은 순서로 ${list.length}개를 줄 세웠습니다. 웹사이트는 스타가 없어 뺐습니다. 스타 수는 2026-12-09 기준입니다.`;
   const tabs=`<div class="tabs ranktabs">${RT.map(r=>`<a href="#rank${r.id==="all"?"":"-"+r.id}" aria-current="${r.id===role}">${r.name}</a>`).join("")}</div>`;
-  $("#feed").innerHTML=tabs+list.map((x,i)=>{const [o,nm]=x.n.split("/");const t=topicOf(x.t);
-    return `<div class="rrow${i<3?" top":""}"><span class="no">${i+1}</span><div><h2><a href="https://github.com/${x.n}" target="_blank" rel="noopener">${esc(nm)}</a></h2><div class="owner">${esc(o)}</div></div><a class="tp" href="#topic-${x.t}">${t.name}</a><span class="st"><b>★</b>${fmt(x.s)}</span></div>`}).join("");
+  $("#feed").innerHTML=tabs+list.map((x,i)=>{const o=x.sub?x.n:x.n.split("/")[0],nm=shortName(x);const t=topicOf(x.t);
+    return `<div class="rrow${i<3?" top":""}"><span class="no">${i+1}</span><div><h2><a href="${ghHref(x)}" target="_blank" rel="noopener">${esc(nm)}</a></h2><div class="owner">${esc(o)}</div></div><a class="tp" href="#topic-${x.t}">${t.name}</a><span class="st"><b>★</b>${fmt(x.s)}</span></div>`}).join("");
 }
 
 function parseHash(){const h=location.hash.slice(1);
@@ -235,13 +236,13 @@ function parseHash(){const h=location.hash.slice(1);
   return null;}
 
 function match(x,q){if(!q)return true;
-  const hay=[x.n,x.d,x.l,...x.tags,topicOf(x.t).name,...Object.keys(x.r).map(roleName),...Object.values(x.r)].join(" ").toLowerCase();
+  const hay=[x.n,x.sub||"",x.d,x.l,...x.tags,topicOf(x.t).name,...Object.keys(x.r).map(roleName),...Object.values(x.r)].join(" ").toLowerCase();
   return q.toLowerCase().split(/\s+/).every(w=>hay.includes(w));}
 
 function post(x,role){
   const t=topicOf(x.t);const isRepo=x.kind==="repo";
-  const [owner,name]=isRepo?x.n.split("/"):[new URL(x.site).hostname.replace(/^www\./,""),x.n];
-  const href=isRepo?"https://github.com/"+x.n:x.site;
+  const [owner,name]=isRepo?[x.sub?x.n:x.n.split("/")[0],shortName(x)]:[new URL(x.site).hostname.replace(/^www\./,""),x.n];
+  const href=isRepo?ghHref(x):x.site;
   const meta=[`<a href="#topic-${x.t}" style="color:inherit;text-decoration:none">${t.name}</a>`,`<span class="code">${x.call}</span>`,
     isRepo?`<span><span class="star">★</span> ${fmt(x.s)}</span>`:"웹사이트",esc(x.l)].join('<span class="sep">/</span>');
   const frag=role?`<div class="fragment"><div class="who">활용 목적</div>${esc(x.r[role])}</div>`:"";
