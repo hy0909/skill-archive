@@ -5,6 +5,7 @@ const TOPICS=[
   {id:"gr",code:"GR",name:"그래픽·편집 도구",desc:"화면 효과와 이미지 편집에 쓰는 도구"},
   {id:"gd",code:"GD",name:"그라데이션·배경 생성기",desc:"배경용 그라데이션과 반복 무늬를 화면에서 바로 만들고 이미지·영상·코드로 내보내는 웹 도구"},
   {id:"ui",code:"UI",name:"UI 부품·참고 자료",desc:"화면에 바로 가져다 쓰는 차트·3D 부품과 기기 화면 규격처럼 만들 때 옆에 펴 두는 자료"},
+  {id:"qa",code:"QA",name:"QA·테스트 자동화",desc:"에이전트가 브라우저와 모바일 기기를 직접 조작해 화면과 흐름을 점검하게 하는 도구"},
   {id:"rf",code:"RF",name:"디자인 레퍼런스",desc:"잘 만든 랜딩 페이지, 웹사이트, 앱 애니메이션을 모아 둔 갤러리와 바이브 코딩 학습 자료"}
 ];
 const ROLES=[
@@ -106,7 +107,7 @@ const ITEMS=[
    d:"피그마 디자인을 읽어 프로젝트 코드로 옮기는 디자인→코드 스킬.",note:"Figma 공식 MCP 가이드에 든 스킬. 스타 수는 가이드 저장소 기준이다.",
    tags:["agent-skills","figma","mcp"],
    r:{dsn:"피그마 시안을 코드로 옮겨 개발자에게 넘긴다.",dev:"피그마 화면을 프로젝트 컴포넌트에 맞춰 구현한다."}},
-  {n:"microsoft/playwright-mcp",site:"https://www.npmjs.com/package/@playwright/mcp",t:"sk",s:40811,l:"TypeScript",
+  {n:"microsoft/playwright-mcp",site:"https://www.npmjs.com/package/@playwright/mcp",t:"qa",s:40811,l:"TypeScript",
    d:"에이전트가 실제 브라우저를 열어 화면을 보고 누르고 입력하게 해 주는 Microsoft의 Playwright MCP 서버.",
    tags:["mcp","browser","testing"],
    r:{dev:"에이전트가 만든 화면을 브라우저로 직접 확인하게 한다.",dsn:"에이전트가 화면을 스스로 보고 고치게 한다.",pm:"주요 흐름을 브라우저로 돌려 보며 점검한다."}},
@@ -126,6 +127,42 @@ const ITEMS=[
    d:"로고, 색, 폰트를 한 번에 정리해 주는 브랜드 키트 스킬.",note:"공개 저장소를 찾지 못해 이름만 적어 둔다.",
    tags:["agent-skills","brand","logo"],
    r:{dsn:"로고·색·폰트를 하나의 브랜드 키트로 묶는다.",mkt:"브랜드 기본 자산을 한 번에 만든다."}},
+  {n:"ChromeDevTools/chrome-devtools-mcp",t:"qa",s:62514,l:"TypeScript",site:"https://developer.chrome.com/docs/devtools/agents",
+   d:"에이전트가 크롬 개발자 도구로 화면, 콘솔 오류, 네트워크 요청, 성능을 직접 확인하게 해 주는 크롬 공식 MCP 서버.",
+   tags:["mcp","chrome","devtools"],
+   r:{dev:"콘솔 오류와 네트워크 문제를 에이전트가 찾아 고치게 한다.",pm:"주요 화면의 성능과 오류를 에이전트에게 점검시킨다."}},
+  {n:"vercel-labs/agent-browser",t:"qa",s:55938,l:"Rust",site:"https://agent-browser.dev",
+   d:"에이전트가 명령줄에서 브라우저를 열고 누르고 입력하며 화면을 확인하는 Vercel의 브라우저 자동화 도구.",
+   tags:["browser","automation","cli"],
+   r:{dev:"만든 화면을 에이전트가 브라우저로 직접 확인하게 한다.",dsn:"구현된 화면을 에이전트가 캡처해 시안과 비교하게 한다."}},
+  {n:"lackeyjb/playwright-skill",t:"qa",s:3356,l:"JavaScript",
+   d:"Playwright 테스트 코드를 에이전트가 직접 짜고 돌려 웹 화면을 자동으로 점검하는 스킬.",
+   tags:["agent-skills","playwright","e2e"],
+   r:{dev:"E2E 테스트를 에이전트에게 맡겨 짠다.",pm:"주요 사용자 흐름을 자동 점검 목록으로 만든다."}},
+  {n:"squirrelscan/squirrelscan",t:"qa",s:345,l:"TypeScript",site:"https://squirrelscan.com",
+   d:"SEO, 성능, 보안, 접근성 검사 규칙 350개 이상으로 웹사이트를 점검하는 코딩 에이전트용 QA 도구.",
+   tags:["audit","seo","accessibility"],
+   r:{dev:"배포 전에 SEO·보안·접근성 문제를 한 번에 확인한다.",mkt:"랜딩 페이지의 SEO 문제를 점검한다.",pm:"출시 전 웹사이트 점검표로 쓴다."}},
+  {n:"anthropics/skills",sub:"webapp-testing",href:"https://github.com/anthropics/skills/tree/main/skills/webapp-testing",t:"qa",s:206131,l:"Python",
+   d:"Playwright로 로컬 웹앱을 띄워 화면을 확인하고 동작을 테스트하는 웹앱 테스트 스킬.",note:"Anthropic 공식 스킬 묶음에 든 스킬. 스타 수는 묶음 저장소 기준이다.",
+   tags:["agent-skills","testing","official"],
+   r:{dev:"로컬에서 띄운 웹앱을 에이전트가 직접 눌러 보며 확인한다.",pm:"기능이 기획대로 동작하는지 에이전트에게 확인시킨다."}},
+  {n:"mobile-dev-inc/Maestro",t:"qa",s:16669,l:"Kotlin",site:"https://maestro.dev",
+   d:"모바일 앱과 웹의 E2E 테스트를 쉬운 YAML 문장으로 짜서 돌리는 자동화 도구. 에이전트가 쓰는 공식 MCP도 있다.",
+   tags:["mobile","e2e","ios","android"],
+   r:{dev:"iOS·안드로이드 앱 E2E 테스트를 짜서 돌린다.",pm:"가입·결제 같은 주요 흐름을 자동으로 반복 점검한다.",dsn:"화면 흐름이 시안대로 이어지는지 확인한다."}},
+  {n:"mobile-next/mobile-mcp",t:"qa",s:11226,l:"TypeScript",site:"https://mobilenext.ai",
+   d:"에이전트가 iOS·안드로이드 앱을 시뮬레이터, 에뮬레이터, 실제 기기에서 직접 조작하게 해 주는 MCP 서버.",
+   tags:["mcp","mobile","ios","android"],
+   r:{dev:"앱을 에이전트가 직접 눌러 보며 버그를 찾게 한다.",pm:"모바일 앱 주요 흐름을 에이전트에게 점검시킨다.",dsn:"기기별 화면이 시안대로 나오는지 확인한다."}},
+  {n:"getsentry/MobileBuildMCP",t:"qa",s:6638,l:"TypeScript",
+   d:"iOS·macOS 앱을 에이전트가 빌드하고 시뮬레이터에서 실행하고 테스트하게 해 주는 Sentry의 MCP 서버.",
+   tags:["mcp","ios","xcode"],
+   r:{dev:"iOS 앱 빌드와 테스트를 에이전트에게 맡긴다."}},
+  {n:"callstack/agent-device",t:"qa",s:5674,l:"TypeScript",site:"https://agent-device.dev",
+   d:"에이전트가 모바일, 웹, TV 기기를 조작하게 해 주는 기기 제어 도구. 명령줄, MCP 서버, Node.js API로 쓴다.",
+   tags:["mobile","device","mcp"],
+   r:{dev:"여러 기기에서 앱을 에이전트가 조작하며 테스트한다.",pm:"모바일·웹 흐름을 한 도구로 점검한다."}},
   {n:"google-labs-code/design.md",t:"ds",s:29816,l:"TypeScript",
    d:"디자인 시스템을 코딩 에이전트에게 알려 주는 문서 형식. DESIGN.md 파일 하나로 브랜드 규칙을 계속 기억하게 한다.",
    tags:["design-system","spec"],
@@ -195,7 +232,7 @@ const ITEMS=[
    d:"기획서나 아이디어 한 줄을 메뉴·기능·컴포넌트·동작으로 쪼갠 뒤, 시안 비교부터 화면설계서(SB)·플로우 맵·디자인 시스템·검수표까지 만드는 Claude Code 플러그인.",
    tags:["claude-code","plugin","screen-spec","flow-map"],
    r:{pm:"기능정의서·화면설계서·검수표를 한 원본에서 어긋나지 않게 뽑는다.",dsn:"시안 비교와 플로우 맵, 디자인 시스템 정리에 쓴다.",dev:"개발 문서와 화면 흐름을 한 번에 넘겨받는다."}},
-  {n:"pierridotite/mobile-agent-testers",t:"sk",s:4142,l:"Python",site:"https://pierridotite.github.io/mobile-agent-testers/",
+  {n:"pierridotite/mobile-agent-testers",t:"qa",s:4142,l:"Python",site:"https://pierridotite.github.io/mobile-agent-testers/",
    d:"AI 테스터 20명이 서로 다른 휴대폰 20대(iOS 시뮬레이터·안드로이드 에뮬레이터)에서 앱을 동시에 써 보며 깨진 흐름, 번역, 레이아웃, 접근성 문제를 찾는다. 깃허브 무료 실행 환경에서 돈다.",
    tags:["claude-code","mobile-testing","qa","accessibility"],
    r:{dev:"출시 전 여러 기기에서 앱 흐름을 자동으로 점검한다.",pm:"기기별로 어디서 막히는지 검수 결과를 한 번에 받아 본다.",dsn:"기기마다 레이아웃이 깨지는 곳과 접근성 문제를 확인한다."}},
@@ -268,6 +305,9 @@ const ITEMS=[
    tags:["ios","safe-area","device-specs"],
    r:{dsn:"기종별 안전 영역과 화면 크기를 확인하고 시안 프레임을 잡는다.",dev:"노치·홈 표시줄 여백 값을 바로 복사해 쓴다.",pm:"지원 기기별 화면 규격을 확인한다."}}
 ];
+// 오늘(2026-12-09) 이전부터 있던 항목에 추천 표시
+const RECOMMENDED=["nextlevelbuilder/ui-ux-pro-max-skill", "pbakaus/impeccable", "garrytan/gstack", "caru-ini/stack-diagram", "morluto/rea", "google-labs-code/design.md", "daangn/seed-design", "orioncactus/pretendard", "Jihwan-Suh/PyeojinGothic", "Jihwan-Suh/JayeonSans", "paper-design/shaders", "robbietilton/Compositor", "ASCII Magic", "Paper Mesh Gradient", "NEAT", "ShaderGradient", "UX Pilot Gradient Studio", "MagicPattern", "MakeGradient", "Aurora Gradient Editor", "cathrynlavery/diagram-design", "dongdongdongdongding/product_design_dongh", "pierridotite/mobile-agent-testers", "hypercodism/alpine-code", "Giting", "Junhan2/ztd-charts", "ThreeUI", "Safe Area"];
 ITEMS.forEach(x=>{x.kind=x.kind||"repo"});
+ITEMS.forEach(x=>{x.rec=!x.sub&&RECOMMENDED.includes(x.n)});
 ITEMS.sort((a,b)=>(b.s??-1)-(a.s??-1));
 TOPICS.forEach(t=>{let i=0;ITEMS.filter(x=>x.t===t.id).forEach(x=>x.call=t.code+"-"+String(++i).padStart(2,"0"))});

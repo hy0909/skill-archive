@@ -18,8 +18,8 @@
   --canvas:#ffffff; --surface-soft:#f8f9fa; --surface-card:#f5f5f5; --surface-strong:#e5e7eb;
   --surface-dark:#101010; --surface-dark-el:#1a1a1a; --on-dark:#ffffff; --on-dark-soft:#a1a1aa;
   --link:#3b82f6; --star:#fb923c;
-  --b-sk:#3b82f6; --b-ds:#34d399; --b-ft:#8b5cf6; --b-gr:#fb923c; --b-gd:#ec4899; --b-ui:#14b8a6; --b-rf:#64748b;
-  --r-dev-bg:#e8f0fe; --r-dev-fg:#1d4ed8; --r-dsn-bg:#f1ebfe; --r-dsn-fg:#6d28d9; --r-pm-bg:#e3f5ea; --r-pm-fg:#15803d; --r-mkt-bg:#fdf1d8; --r-mkt-fg:#a16207;
+  --b-sk:#3b82f6; --b-ds:#34d399; --b-ft:#8b5cf6; --b-gr:#fb923c; --b-gd:#ec4899; --b-ui:#14b8a6; --b-rf:#64748b; --b-qa:#ef4444;
+  --r-dev-bg:#e8f0fe; --r-dev-fg:#1d4ed8; --r-dsn-bg:#f1ebfe; --r-dsn-fg:#6d28d9; --r-pm-bg:#e3f5ea; --r-pm-fg:#15803d; --r-mkt-bg:#fdf1d8; --r-mkt-fg:#a16207; --rec-bg:#ffedd5; --rec-fg:#c2410c;
   --shadow:0 1px 2px rgba(17,17,17,.06),0 1px 1px rgba(17,17,17,.04);
   --f-display:"Cal Sans","Pretendard Variable",Pretendard,Inter,system-ui,sans-serif;
   --f-body:Inter,"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
@@ -31,14 +31,14 @@
   --hairline:#262626; --hairline-soft:#1c1c1c;
   --canvas:#0b0b0b; --surface-soft:#151515; --surface-card:#161616; --surface-strong:#262626;
   --surface-dark:#000000; --surface-dark-el:#141414; --link:#60a5fa;
-  --shadow:0 1px 2px rgba(0,0,0,.5); --r-dev-bg:#16264a; --r-dev-fg:#93c5fd; --r-dsn-bg:#2a1a4a; --r-dsn-fg:#c4b5fd; --r-pm-bg:#10301e; --r-pm-fg:#86efac; --r-mkt-bg:#3a2a0c; --r-mkt-fg:#fcd34d; color-scheme:dark}}
+  --shadow:0 1px 2px rgba(0,0,0,.5); --r-dev-bg:#16264a; --r-dev-fg:#93c5fd; --r-dsn-bg:#2a1a4a; --r-dsn-fg:#c4b5fd; --r-pm-bg:#10301e; --r-pm-fg:#86efac; --r-mkt-bg:#3a2a0c; --r-mkt-fg:#fcd34d; --rec-bg:#3b1f0a; --rec-fg:#fdba74; color-scheme:dark}}
 :root[data-theme="dark"]{
   --primary:#ffffff; --primary-active:#e5e7eb; --on-primary:#111111;
   --ink:#f5f5f5; --body:#d1d5db; --muted:#9ca3af; --muted-soft:#8b8b8b;
   --hairline:#262626; --hairline-soft:#1c1c1c;
   --canvas:#0b0b0b; --surface-soft:#151515; --surface-card:#161616; --surface-strong:#262626;
   --surface-dark:#000000; --surface-dark-el:#141414; --link:#60a5fa;
-  --shadow:0 1px 2px rgba(0,0,0,.5); --r-dev-bg:#16264a; --r-dev-fg:#93c5fd; --r-dsn-bg:#2a1a4a; --r-dsn-fg:#c4b5fd; --r-pm-bg:#10301e; --r-pm-fg:#86efac; --r-mkt-bg:#3a2a0c; --r-mkt-fg:#fcd34d; color-scheme:dark}
+  --shadow:0 1px 2px rgba(0,0,0,.5); --r-dev-bg:#16264a; --r-dev-fg:#93c5fd; --r-dsn-bg:#2a1a4a; --r-dsn-fg:#c4b5fd; --r-pm-bg:#10301e; --r-pm-fg:#86efac; --r-mkt-bg:#3a2a0c; --r-mkt-fg:#fcd34d; --rec-bg:#3b1f0a; --rec-fg:#fdba74; color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--canvas);color:var(--body);font-family:var(--f-body);font-size:16px;line-height:1.5;word-break:keep-all;-webkit-font-smoothing:antialiased}
@@ -94,7 +94,9 @@ a.rb:hover{filter:brightness(.96)}
 .rank .no{font:500 12px/1 var(--f-code);color:var(--muted-soft);align-self:start;padding-top:4px}
 .rank li:nth-child(-n+3) .no{color:var(--ink);font-weight:600}
 .rank .nm{min-width:0;display:flex;flex-direction:column;gap:1px}
-.rank .nm b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank .nm b{display:flex;align-items:center;min-width:0}
+.rank .nm b i{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank .nm b .rec{flex:none}
 .rank .nm small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .rank .nm b{font-weight:500}
 .rank .nm small{font:400 12px/1.4 var(--f-body);color:var(--muted)}
@@ -146,6 +148,8 @@ a.rb:hover{filter:brightness(.96)}
 .rrow h2{font:600 17px/1.35 var(--f-body);color:var(--ink);overflow-wrap:anywhere}
 .rrow h2 a{color:inherit;text-decoration:none}
 .rrow h2 a:hover{text-decoration:underline;text-underline-offset:3px}
+.rec{display:inline-flex;align-items:center;vertical-align:middle;height:20px;padding:0 7px;margin-left:8px;border-radius:5px;font:600 11.5px/1 var(--f-body);background:var(--rec-bg);color:var(--rec-fg);letter-spacing:0}
+.rank .rec{height:16px;padding:0 5px;margin-left:5px;font-size:10.5px}
 .note{display:block;margin-top:4px;font-size:12.5px;line-height:1.5;color:var(--muted-soft)}
 .rrow .rd{margin:6px 0 0;font-size:14px;line-height:1.6;color:var(--body);max-width:40em}
 .rrow .owner{font:400 12.5px/1.4 var(--f-code);color:var(--muted);margin-top:2px}
@@ -221,11 +225,12 @@ const RT=[{id:"all",name:"전체"},...ROLES];
 const ranked=role=>ITEMS.filter(x=>x.s!=null&&(role==="all"||x.r[role]));
 const shortName=x=>x.sub||(x.kind==="repo"?x.n.split("/")[1]:x.n);
 const brief=x=>x.d.split(/(?<=[.다])\s/)[0].replace(/\.$/,"");
+const recB=x=>x.rec?`<span class="rec">추천</span>`:"";
 const noteHtml=x=>x.note?`<span class="note">${esc(x.note)}</span>`:"";
 const ghHref=x=>x.href||"https://github.com/"+x.n;
 function renderRank(){
   $("#rank-tabs").innerHTML=RT.map(r=>`<button type="button" data-rr="${r.id}" aria-pressed="${r.id===rankRole}">${r.name}</button>`).join("");
-  $("#rank-list").innerHTML=ranked(rankRole).slice(0,10).map((x,i)=>`<li><a href="${ghHref(x)}" target="_blank" rel="noopener" title="${esc(x.n)}"><span class="no">${i+1}</span><span class="nm"><b>${esc(shortName(x))}</b><small>${esc(brief(x))}</small></span><span class="st">★ ${fmt(x.s)}</span></a></li>`).join("");
+  $("#rank-list").innerHTML=ranked(rankRole).slice(0,10).map((x,i)=>`<li><a href="${ghHref(x)}" target="_blank" rel="noopener" title="${esc(x.n)}"><span class="no">${i+1}</span><span class="nm"><b><i>${esc(shortName(x))}</i>${recB(x)}</b><small>${esc(brief(x))}</small></span><span class="st">★ ${fmt(x.s)}</span></a></li>`).join("");
   $("#rank-more").href="#rank"+(rankRole==="all"?"":"-"+rankRole);
 }
 function rankPage(role){
@@ -234,7 +239,7 @@ function rankPage(role){
   $("#lede").textContent=`GitHub 스타가 많은 순서로 ${list.length}개를 줄 세웠습니다. 웹사이트는 스타가 없어 뺐습니다. 스타 수는 2026-12-09 기준입니다.`;
   const tabs=`<div class="tabs ranktabs">${RT.map(r=>`<a href="#rank${r.id==="all"?"":"-"+r.id}" aria-current="${r.id===role}">${r.name}</a>`).join("")}</div>`;
   $("#feed").innerHTML=tabs+list.map((x,i)=>{const o=x.sub?x.n:x.n.split("/")[0],nm=shortName(x);const t=topicOf(x.t);
-    return `<div class="rrow${i<3?" top":""}"><span class="no">${i+1}</span><div><h2><a href="${ghHref(x)}" target="_blank" rel="noopener">${esc(nm)}</a></h2><div class="owner">${esc(o)}</div><p class="rd">${esc(x.d)}${noteHtml(x)}</p></div><a class="tp" href="#topic-${x.t}">${t.name}</a><span class="st"><b>★</b>${fmt(x.s)}</span></div>`}).join("");
+    return `<div class="rrow${i<3?" top":""}"><span class="no">${i+1}</span><div><h2><a href="${ghHref(x)}" target="_blank" rel="noopener">${esc(nm)}</a>${recB(x)}</h2><div class="owner">${esc(o)}</div><p class="rd">${esc(x.d)}${noteHtml(x)}</p></div><a class="tp" href="#topic-${x.t}">${t.name}</a><span class="st"><b>★</b>${fmt(x.s)}</span></div>`}).join("");
 }
 
 function parseHash(){const h=location.hash.slice(1);
@@ -259,7 +264,7 @@ function post(x,role){
   return `<article class="post">
     <div class="meta">${meta}</div>
     <div class="body">
-      <div><h2>${noLink?esc(name):`<a href="${href}" target="_blank" rel="noopener">${esc(name)}</a>`}</h2><div class="owner">${esc(owner)}</div></div>
+      <div><h2>${noLink?esc(name):`<a href="${href}" target="_blank" rel="noopener">${esc(name)}</a>`}${recB(x)}</h2><div class="owner">${esc(owner)}</div></div>
       <p class="desc">${esc(x.d)}${noteHtml(x)}</p>${frag}
       <div class="tags">${roles}${tags}</div>
     </div>
