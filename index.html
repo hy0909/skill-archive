@@ -76,13 +76,27 @@ h1,h2,h3{font-family:var(--f-display);font-weight:600;color:var(--ink);margin:0;
 .navgroup a:hover{background:var(--surface-soft);color:var(--ink)}
 .navgroup a[aria-current="true"]{background:var(--surface-card);color:var(--ink);font-weight:600}
 .navgroup .n{margin-left:auto;font:400 12px/1 var(--f-code);color:var(--muted-soft)}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--c,var(--muted));flex:none}
 .rb{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:6px;font:600 12.5px/1 var(--f-body);background:var(--rb-bg,var(--surface-card));color:var(--rb-fg,var(--ink));text-decoration:none;white-space:nowrap;flex:none}
 a.rb:hover{filter:brightness(.96)}
 .rb.dev{--rb-bg:var(--r-dev-bg);--rb-fg:var(--r-dev-fg)}
 .rb.dsn{--rb-bg:var(--r-dsn-bg);--rb-fg:var(--r-dsn-fg)}
 .rb.pm{--rb-bg:var(--r-pm-bg);--rb-fg:var(--r-pm-fg)}
 .rb.mkt{--rb-bg:var(--r-mkt-bg);--rb-fg:var(--r-mkt-fg)}
+/* 스타 순위 */
+.tabs{display:flex;flex-wrap:wrap;gap:4px}
+.tabs button,.tabs a{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;border:1px solid var(--hairline);background:var(--canvas);color:var(--muted);font:500 12.5px/1 var(--f-body);cursor:pointer;text-decoration:none;white-space:nowrap}
+.tabs button:hover,.tabs a:hover{color:var(--ink)}
+.tabs [aria-pressed="true"],.tabs [aria-current="true"]{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.rank .tabs{margin:0 0 8px 6px}
+.rank ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1px}
+.rank li a{display:grid;grid-template-columns:20px minmax(0,1fr) auto;align-items:center;gap:8px;padding:6px 10px;border-radius:8px;font:500 14px/1.4 var(--f-body);color:var(--body);text-decoration:none}
+.rank li a:hover{background:var(--surface-soft);color:var(--ink)}
+.rank .no{font:500 12px/1 var(--f-code);color:var(--muted-soft)}
+.rank li:nth-child(-n+3) .no{color:var(--ink);font-weight:600}
+.rank .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank .st{font:400 12px/1 var(--f-code);color:var(--muted)}
+.rank .more{display:inline-flex;margin:6px 0 0 10px;font:600 13px/1.4 var(--f-body);color:var(--ink);text-decoration:none}
+.rank .more:hover{text-decoration:underline;text-underline-offset:3px}
 .side .about{font-size:13px;line-height:1.6;color:var(--muted);margin:0;padding:16px;background:var(--surface-soft);border-radius:12px}
 @media (max-width:900px){
   .navgroup{min-width:0}
@@ -93,6 +107,8 @@ a.rb:hover{filter:brightness(.96)}
   .navgroup a[aria-current="true"]{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
   .navgroup a[aria-current="true"] .n{color:inherit;opacity:.7}
   .side .about{display:none}
+  .rank .tabs,.rank ol{display:none}
+  .rank .more{margin:0}
 }
 
 /* 오른쪽 글 목록 */
@@ -118,6 +134,20 @@ a.rb:hover{filter:brightness(.96)}
 .post .links{grid-column:2;grid-row:2/4;display:flex;flex-direction:column;gap:8px;align-self:start;padding-top:4px}
 @media (max-width:640px){.post{grid-template-columns:1fr}.post .links{grid-column:1;grid-row:auto;flex-direction:row}}
 .empty{padding:64px 0;color:var(--muted)}
+.ranktabs{margin:24px 0 8px}
+.ranktabs a{height:32px;padding:0 14px;font-size:14px}
+.rrow{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--hairline)}
+.rrow .no{font:600 18px/1 var(--f-code);color:var(--muted-soft);text-align:center}
+.rrow.top .no{color:var(--ink)}
+.rrow h2{font:600 17px/1.35 var(--f-body);color:var(--ink);overflow-wrap:anywhere}
+.rrow h2 a{color:inherit;text-decoration:none}
+.rrow h2 a:hover{text-decoration:underline;text-underline-offset:3px}
+.rrow .owner{font:400 12.5px/1.4 var(--f-code);color:var(--muted);margin-top:2px}
+.rrow .tp{font:500 13px/1.4 var(--f-body);color:var(--muted);text-decoration:none;white-space:nowrap}
+.rrow .tp:hover{color:var(--ink)}
+.rrow .st{font:500 14px/1 var(--f-body);color:var(--ink);white-space:nowrap;min-width:72px;text-align:right}
+.rrow .st b{color:var(--star);font-weight:400;margin-right:4px}
+@media (max-width:640px){.rrow{grid-template-columns:32px minmax(0,1fr) auto;gap:12px}.rrow .tp{display:none}}
 
 footer{background:var(--surface-dark);color:var(--on-dark-soft);font-size:14px}
 footer .inner{padding-block:56px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
@@ -152,6 +182,7 @@ footer small{display:block;margin-top:12px;color:var(--muted-soft)}
     </div>
     <nav class="navgroup" aria-label="주제"><h2>주제</h2><ul id="nav-topic"></ul></nav>
     <nav class="navgroup" aria-label="직군"><h2>직군</h2><ul id="nav-role"></ul></nav>
+    <section class="navgroup rank" aria-label="스타 순위"><h2>스타 순위</h2><div class="tabs" id="rank-tabs"></div><ol id="rank-list"></ol><a class="more" id="rank-more" href="#rank">전체보기 →</a></section>
     <p class="about">GitHub에서 스타를 누른 저장소와 자주 쓰는 웹 도구를 모았습니다. 스타 수는 2026-11-25 기준입니다.</p>
   </aside>
 
@@ -179,11 +210,28 @@ const fmt=n=>n>=1000?(n/1000).toFixed(n>=100000?0:1).replace(/\.0$/,"")+"k":Stri
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const topicOf=id=>TOPICS.find(t=>t.id===id);
 const roleName=id=>ROLES.find(r=>r.id===id).name;
-let src="all";
+let src="all",rankRole="all";
+const RT=[{id:"all",name:"전체"},...ROLES];
+const ranked=role=>ITEMS.filter(x=>x.s!=null&&(role==="all"||x.r[role]));
+const shortName=x=>x.kind==="repo"?x.n.split("/")[1]:x.n;
+function renderRank(){
+  $("#rank-tabs").innerHTML=RT.map(r=>`<button type="button" data-rr="${r.id}" aria-pressed="${r.id===rankRole}">${r.name}</button>`).join("");
+  $("#rank-list").innerHTML=ranked(rankRole).slice(0,10).map((x,i)=>`<li><a href="https://github.com/${x.n}" target="_blank" rel="noopener" title="${esc(x.n)}"><span class="no">${i+1}</span><span class="nm">${esc(shortName(x))}</span><span class="st">★ ${fmt(x.s)}</span></a></li>`).join("");
+  $("#rank-more").href="#rank"+(rankRole==="all"?"":"-"+rankRole);
+}
+function rankPage(role){
+  const list=ranked(role);const rn=role==="all"?"전체":roleName(role);
+  $("#crumb").textContent="스타 순위";$("#title").textContent=rn+" 스킬 순위";
+  $("#lede").textContent=`GitHub 스타가 많은 순서로 ${list.length}개를 줄 세웠습니다. 웹사이트는 스타가 없어 뺐습니다. 스타 수는 2026-11-25 기준입니다.`;
+  const tabs=`<div class="tabs ranktabs">${RT.map(r=>`<a href="#rank${r.id==="all"?"":"-"+r.id}" aria-current="${r.id===role}">${r.name}</a>`).join("")}</div>`;
+  $("#feed").innerHTML=tabs+list.map((x,i)=>{const [o,nm]=x.n.split("/");const t=topicOf(x.t);
+    return `<div class="rrow${i<3?" top":""}"><span class="no">${i+1}</span><div><h2><a href="https://github.com/${x.n}" target="_blank" rel="noopener">${esc(nm)}</a></h2><div class="owner">${esc(o)}</div></div><a class="tp" href="#topic-${x.t}">${t.name}</a><span class="st"><b>★</b>${fmt(x.s)}</span></div>`}).join("");
+}
 
 function parseHash(){const h=location.hash.slice(1);
   let m=h.match(/^topic-(\w+)$/);if(m&&topicOf(m[1]))return{type:"topic",id:m[1]};
   m=h.match(/^role-(\w+)$/);if(m&&ROLES.find(r=>r.id===m[1]))return{type:"role",id:m[1]};
+  m=h.match(/^rank(?:-(\w+))?$/);if(m&&RT.find(r=>r.id===(m[1]||"all")))return{type:"rank",id:m[1]||"all"};
   return null;}
 
 function match(x,q){if(!q)return true;
@@ -194,9 +242,9 @@ function post(x,role){
   const t=topicOf(x.t);const isRepo=x.kind==="repo";
   const [owner,name]=isRepo?x.n.split("/"):[new URL(x.site).hostname.replace(/^www\./,""),x.n];
   const href=isRepo?"https://github.com/"+x.n:x.site;
-  const meta=[`<span class="dot" style="--c:var(--b-${x.t})"></span><a href="#topic-${x.t}" style="color:inherit;text-decoration:none">${t.name}</a>`,`<span class="code">${x.call}</span>`,
+  const meta=[`<a href="#topic-${x.t}" style="color:inherit;text-decoration:none">${t.name}</a>`,`<span class="code">${x.call}</span>`,
     isRepo?`<span><span class="star">★</span> ${fmt(x.s)}</span>`:"웹사이트",esc(x.l)].join('<span class="sep">/</span>');
-  const frag=role?`<div class="fragment"><div class="who"><span class="rb ${role}">${roleName(role)}</span>활용 목적</div>${esc(x.r[role])}</div>`:"";
+  const frag=role?`<div class="fragment"><div class="who">활용 목적</div>${esc(x.r[role])}</div>`:"";
   const roles=ROLES.filter(r=>x.r[r.id]).map(r=>`<a class="rb ${r.id}" href="#role-${r.id}">${r.name}</a>`).join("");
   const tags=x.tags.slice(0,3).map(g=>`<span class="chip">#${esc(g)}</span>`).join("");
   return `<article class="post">
@@ -218,8 +266,10 @@ function render(){
   $("#nav-topic").innerHTML=`<li><a href="#all" aria-current="${cur("all")}">전체<span class="n">${base.length}</span></a></li>`+
     TOPICS.map(t=>`<li><a href="#topic-${t.id}" aria-current="${cur("topic",t.id)}">${t.name}<span class="n">${base.filter(x=>x.t===t.id).length}</span></a></li>`).join("");
   $("#nav-role").innerHTML=ROLES.map(r=>`<li><a href="#role-${r.id}" aria-current="${cur("role",r.id)}"><span class="rb ${r.id}">${r.name}</span><span class="n">${base.filter(x=>x.r[r.id]).length}</span></a></li>`).join("");
+  if(sel&&sel.type==="rank"){rankRole=sel.id;renderRank();rankPage(sel.id);return}
+  renderRank();
   let items=base,title="전체 글",lede="스타를 누른 GitHub 저장소와 자주 쓰는 웹 도구입니다. 주제나 직군을 골라 보세요.",crumb="스킬 아카이브",role=null;
-  if(sel&&sel.type==="topic"){const t=topicOf(sel.id);items=base.filter(x=>x.t===sel.id);title=t.name;lede=t.desc;crumb=`<span class="dot" style="--c:var(--b-${t.id})"></span>주제`}
+  if(sel&&sel.type==="topic"){const t=topicOf(sel.id);items=base.filter(x=>x.t===sel.id);title=t.name;lede=t.desc;crumb="주제"}
   if(sel&&sel.type==="role"){const r=ROLES.find(r=>r.id===sel.id);items=base.filter(x=>x.r[sel.id]);title=r.name+"를 위한 도구";lede=r.desc+"입니다. 항목마다 어떻게 쓰는지 적어 두었습니다.";crumb="직군";role=sel.id}
   if(q)lede=`“${esc(q)}” 검색 결과 ${items.length}개`;
   $("#crumb").innerHTML=crumb;$("#title").textContent=title;$("#lede").innerHTML=lede;
@@ -227,7 +277,8 @@ function render(){
 }
 addEventListener("hashchange",()=>{render();scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
 document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{src=b.dataset.src;render()}));
-$("#q").addEventListener("input",render);
+$("#q").addEventListener("input",()=>{if(parseHash()?.type==="rank")location.hash="#all";render()});
+$("#rank-tabs").addEventListener("click",e=>{const b=e.target.closest("[data-rr]");if(b){rankRole=b.dataset.rr;renderRank()}});
 render();
 </script>
 </body>
