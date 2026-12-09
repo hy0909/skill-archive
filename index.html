@@ -19,6 +19,7 @@
   --surface-dark:#101010; --surface-dark-el:#1a1a1a; --on-dark:#ffffff; --on-dark-soft:#a1a1aa;
   --link:#3b82f6; --star:#fb923c;
   --b-sk:#3b82f6; --b-ds:#34d399; --b-ft:#8b5cf6; --b-gr:#fb923c; --b-gd:#ec4899; --b-ui:#14b8a6;
+  --r-dev-bg:#e8f0fe; --r-dev-fg:#1d4ed8; --r-dsn-bg:#f1ebfe; --r-dsn-fg:#6d28d9; --r-pm-bg:#e3f5ea; --r-pm-fg:#15803d; --r-mkt-bg:#fdf1d8; --r-mkt-fg:#a16207;
   --shadow:0 1px 2px rgba(17,17,17,.06),0 1px 1px rgba(17,17,17,.04);
   --f-display:"Cal Sans","Pretendard Variable",Pretendard,Inter,system-ui,sans-serif;
   --f-body:Inter,"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
@@ -30,14 +31,14 @@
   --hairline:#262626; --hairline-soft:#1c1c1c;
   --canvas:#0b0b0b; --surface-soft:#151515; --surface-card:#161616; --surface-strong:#262626;
   --surface-dark:#000000; --surface-dark-el:#141414; --link:#60a5fa;
-  --shadow:0 1px 2px rgba(0,0,0,.5); color-scheme:dark}}
+  --shadow:0 1px 2px rgba(0,0,0,.5); --r-dev-bg:#16264a; --r-dev-fg:#93c5fd; --r-dsn-bg:#2a1a4a; --r-dsn-fg:#c4b5fd; --r-pm-bg:#10301e; --r-pm-fg:#86efac; --r-mkt-bg:#3a2a0c; --r-mkt-fg:#fcd34d; color-scheme:dark}}
 :root[data-theme="dark"]{
   --primary:#ffffff; --primary-active:#e5e7eb; --on-primary:#111111;
   --ink:#f5f5f5; --body:#d1d5db; --muted:#9ca3af; --muted-soft:#8b8b8b;
   --hairline:#262626; --hairline-soft:#1c1c1c;
   --canvas:#0b0b0b; --surface-soft:#151515; --surface-card:#161616; --surface-strong:#262626;
   --surface-dark:#000000; --surface-dark-el:#141414; --link:#60a5fa;
-  --shadow:0 1px 2px rgba(0,0,0,.5); color-scheme:dark}
+  --shadow:0 1px 2px rgba(0,0,0,.5); --r-dev-bg:#16264a; --r-dev-fg:#93c5fd; --r-dsn-bg:#2a1a4a; --r-dsn-fg:#c4b5fd; --r-pm-bg:#10301e; --r-pm-fg:#86efac; --r-mkt-bg:#3a2a0c; --r-mkt-fg:#fcd34d; color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--canvas);color:var(--body);font-family:var(--f-body);font-size:16px;line-height:1.5;word-break:keep-all;-webkit-font-smoothing:antialiased}
@@ -76,7 +77,12 @@ h1,h2,h3{font-family:var(--f-display);font-weight:600;color:var(--ink);margin:0;
 .navgroup a[aria-current="true"]{background:var(--surface-card);color:var(--ink);font-weight:600}
 .navgroup .n{margin-left:auto;font:400 12px/1 var(--f-code);color:var(--muted-soft)}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--c,var(--muted));flex:none}
-.av{width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;font:600 11px/1 var(--f-body);color:var(--ink);background:var(--surface-card);border:1px solid var(--hairline);flex:none}
+.rb{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:6px;font:600 12.5px/1 var(--f-body);background:var(--rb-bg,var(--surface-card));color:var(--rb-fg,var(--ink));text-decoration:none;white-space:nowrap;flex:none}
+a.rb:hover{filter:brightness(.96)}
+.rb.dev{--rb-bg:var(--r-dev-bg);--rb-fg:var(--r-dev-fg)}
+.rb.dsn{--rb-bg:var(--r-dsn-bg);--rb-fg:var(--r-dsn-fg)}
+.rb.pm{--rb-bg:var(--r-pm-bg);--rb-fg:var(--r-pm-fg)}
+.rb.mkt{--rb-bg:var(--r-mkt-bg);--rb-fg:var(--r-mkt-fg)}
 .side .about{font-size:13px;line-height:1.6;color:var(--muted);margin:0;padding:16px;background:var(--surface-soft);border-radius:12px}
 @media (max-width:900px){
   .navgroup{min-width:0}
@@ -107,11 +113,8 @@ h1,h2,h3{font-family:var(--f-display);font-weight:600;color:var(--ink);margin:0;
 .post .desc{margin:0;font-size:16px;line-height:1.7;color:var(--body);max-width:40em}
 .fragment{background:var(--surface-card);border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.6;color:var(--body);max-width:40em}
 .fragment .who{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);margin-bottom:4px}
-.fragment .who .av{background:var(--canvas)}
 .post .tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .chip{font:500 12px/1.4 var(--f-body);background:var(--surface-card);color:var(--body);border-radius:999px;padding:3px 10px}
-.chip.role{display:inline-flex;align-items:center;gap:6px;padding-left:4px;background:var(--canvas);border:1px solid var(--hairline)}
-.chip.role .av{width:18px;height:18px;font-size:10px;border:0}
 .post .links{grid-column:2;grid-row:2/4;display:flex;flex-direction:column;gap:8px;align-self:start;padding-top:4px}
 @media (max-width:640px){.post{grid-template-columns:1fr}.post .links{grid-column:1;grid-row:auto;flex-direction:row}}
 .empty{padding:64px 0;color:var(--muted)}
@@ -193,8 +196,8 @@ function post(x,role){
   const href=isRepo?"https://github.com/"+x.n:x.site;
   const meta=[`<span class="dot" style="--c:var(--b-${x.t})"></span><a href="#topic-${x.t}" style="color:inherit;text-decoration:none">${t.name}</a>`,`<span class="code">${x.call}</span>`,
     isRepo?`<span><span class="star">★</span> ${fmt(x.s)}</span>`:"웹사이트",esc(x.l)].join('<span class="sep">/</span>');
-  const frag=role?`<div class="fragment"><div class="who"><span class="av">${roleName(role)[0]}</span>${roleName(role)} 활용 목적</div>${esc(x.r[role])}</div>`:"";
-  const roles=Object.keys(x.r).map(r=>`<a class="chip role" href="#role-${r}" style="text-decoration:none"><span class="av">${roleName(r)[0]}</span>${roleName(r)}</a>`).join("");
+  const frag=role?`<div class="fragment"><div class="who"><span class="rb ${role}">${roleName(role)}</span>활용 목적</div>${esc(x.r[role])}</div>`:"";
+  const roles=ROLES.filter(r=>x.r[r.id]).map(r=>`<a class="rb ${r.id}" href="#role-${r.id}">${r.name}</a>`).join("");
   const tags=x.tags.slice(0,3).map(g=>`<span class="chip">#${esc(g)}</span>`).join("");
   return `<article class="post">
     <div class="meta">${meta}</div>
@@ -214,10 +217,10 @@ function render(){
   const cur=(t,id)=>sel?(sel.type===t&&sel.id===id):(t==="all");
   $("#nav-topic").innerHTML=`<li><a href="#all" aria-current="${cur("all")}"><span class="dot" style="--c:var(--ink)"></span>전체<span class="n">${base.length}</span></a></li>`+
     TOPICS.map(t=>`<li><a href="#topic-${t.id}" aria-current="${cur("topic",t.id)}"><span class="dot" style="--c:var(--b-${t.id})"></span>${t.name}<span class="n">${base.filter(x=>x.t===t.id).length}</span></a></li>`).join("");
-  $("#nav-role").innerHTML=ROLES.map(r=>`<li><a href="#role-${r.id}" aria-current="${cur("role",r.id)}"><span class="av">${r.name[0]}</span>${r.name}<span class="n">${base.filter(x=>x.r[r.id]).length}</span></a></li>`).join("");
+  $("#nav-role").innerHTML=ROLES.map(r=>`<li><a href="#role-${r.id}" aria-current="${cur("role",r.id)}"><span class="rb ${r.id}">${r.name}</span><span class="n">${base.filter(x=>x.r[r.id]).length}</span></a></li>`).join("");
   let items=base,title="전체 글",lede="스타를 누른 GitHub 저장소와 자주 쓰는 웹 도구입니다. 주제나 직군을 골라 보세요.",crumb="스킬 아카이브",role=null;
   if(sel&&sel.type==="topic"){const t=topicOf(sel.id);items=base.filter(x=>x.t===sel.id);title=t.name;lede=t.desc;crumb=`<span class="dot" style="--c:var(--b-${t.id})"></span>주제`}
-  if(sel&&sel.type==="role"){const r=ROLES.find(r=>r.id===sel.id);items=base.filter(x=>x.r[sel.id]);title=r.name+"를 위한 도구";lede=r.desc+"입니다. 항목마다 어떻게 쓰는지 적어 두었습니다.";crumb=`<span class="av">${r.name[0]}</span>직군`;role=sel.id}
+  if(sel&&sel.type==="role"){const r=ROLES.find(r=>r.id===sel.id);items=base.filter(x=>x.r[sel.id]);title=r.name+"를 위한 도구";lede=r.desc+"입니다. 항목마다 어떻게 쓰는지 적어 두었습니다.";crumb="직군";role=sel.id}
   if(q)lede=`“${esc(q)}” 검색 결과 ${items.length}개`;
   $("#crumb").innerHTML=crumb;$("#title").textContent=title;$("#lede").innerHTML=lede;
   $("#feed").innerHTML=items.map(x=>post(x,role)).join("")||`<p class="empty">맞는 항목이 없습니다. 다른 낱말로 찾거나 「전체」를 눌러 보세요.</p>`;
