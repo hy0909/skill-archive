@@ -227,6 +227,7 @@ const shortName=x=>x.sub||(x.kind==="repo"?x.n.split("/")[1]:x.n);
 const brief=x=>x.d.split(/(?<=[.다])\s/)[0].replace(/\.$/,"");
 const recB=x=>x.rec?`<span class="rec">추천</span>`:"";
 const noteHtml=x=>x.note?`<span class="note">${esc(x.note)}</span>`:"";
+const inT=(x,id)=>x.t===id||(x.also||[]).includes(id);
 const ghHref=x=>x.href||"https://github.com/"+x.n;
 function renderRank(){
   $("#rank-tabs").innerHTML=RT.map(r=>`<button type="button" data-rr="${r.id}" aria-pressed="${r.id===rankRole}">${r.name}</button>`).join("");
@@ -278,12 +279,12 @@ function render(){
   document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.src===src));
   const cur=(t,id)=>sel?(sel.type===t&&sel.id===id):(t==="all");
   $("#nav-topic").innerHTML=`<li><a href="#all" aria-current="${cur("all")}">전체<span class="n">${base.length}</span></a></li>`+
-    TOPICS.map(t=>`<li><a href="#topic-${t.id}" aria-current="${cur("topic",t.id)}">${t.name}<span class="n">${base.filter(x=>x.t===t.id).length}</span></a></li>`).join("");
+    TOPICS.map(t=>`<li><a href="#topic-${t.id}" aria-current="${cur("topic",t.id)}">${t.name}<span class="n">${base.filter(x=>inT(x,t.id)).length}</span></a></li>`).join("");
   $("#nav-role").innerHTML=ROLES.map(r=>`<li><a href="#role-${r.id}" aria-current="${cur("role",r.id)}"><span class="rb ${r.id}">${r.name}</span><span class="n">${base.filter(x=>x.r[r.id]).length}</span></a></li>`).join("");
   if(sel&&sel.type==="rank"){rankRole=sel.id;renderRank();rankPage(sel.id);return}
   renderRank();
   let items=base,title="전체 글",lede="스타를 누른 GitHub 저장소와 자주 쓰는 웹 도구입니다. 주제나 직군을 골라 보세요.",crumb="스킬 아카이브",role=null;
-  if(sel&&sel.type==="topic"){const t=topicOf(sel.id);items=base.filter(x=>x.t===sel.id);title=t.name;lede=t.desc;crumb="주제"}
+  if(sel&&sel.type==="topic"){const t=topicOf(sel.id);items=base.filter(x=>inT(x,sel.id));title=t.name;lede=t.desc;crumb="주제"}
   if(sel&&sel.type==="role"){const r=ROLES.find(r=>r.id===sel.id);items=base.filter(x=>x.r[sel.id]);title=r.name+"를 위한 도구";lede=r.desc+"입니다. 항목마다 어떻게 쓰는지 적어 두었습니다.";crumb="직군";role=sel.id}
   if(q)lede=`“${esc(q)}” 검색 결과 ${items.length}개`;
   $("#crumb").innerHTML=crumb;$("#title").textContent=title;$("#lede").innerHTML=lede;

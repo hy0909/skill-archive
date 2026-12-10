@@ -857,3 +857,7 @@ ITEMS.forEach(x=>{x.kind=x.kind||"repo"});
 ITEMS.forEach(x=>{x.rec=!x.sub&&RECOMMENDED.includes(x.n)});
 ITEMS.sort((a,b)=>(b.s??-1)-(a.s??-1));
 TOPICS.forEach(t=>{let i=0;ITEMS.filter(x=>x.t===t.id).forEach(x=>x.call=t.code+"-"+String(++i).padStart(2,"0"))});
+
+// 다른 주제에도 함께 보이는 항목
+const ALSO={"ux":["frontend-design", "theme-factory", "Leonxlnx/taste-skill", "Nutlope/hallmark", "animate", "emil-design-eng", "web-design-guidelines", "alchaincyf/huashu-design", "heydamir/unslop", "google-labs-code/stitch-skills", "Owl-Listener/designer-skills", "figma-design-to-code", "kylezantos/design-motion-principles", "abdiraimov-otabek/dashboard-design-skill", "brandkit", "dongdongdongdongding/product_design_dongh"],"sk":["nextlevelbuilder/ui-ux-pro-max-skill","pbakaus/impeccable"],"ds":["google-labs-code/design.md"]};
+Object.entries(ALSO).forEach(([t,ns])=>ns.forEach(n=>{const x=ITEMS.find(x=>x.sub===n||x.n===n||x.n.startsWith(n));if(!x)throw new Error("ALSO 항목 없음: "+n);(x.also=x.also||[]).push(t)}));
