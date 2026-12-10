@@ -144,8 +144,8 @@ a.rb:hover{filter:brightness(.96)}
 .pagehead{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;margin:0 0 20px}
 .headctl{display:flex;align-items:center;gap:10px;flex:none}
 @media (max-width:640px){.pagehead{flex-wrap:wrap;row-gap:14px}.headctl{width:100%;justify-content:space-between}}
-.post .desc+.fragment,.rrow .desc+.fragment{margin-top:-2px}
-.post .body>div:first-child+.desc{margin-top:-14px}
+.post .desc+.fragment,.rrow .desc+.fragment{margin-top:-10px}
+.post .body>div:first-child+.desc{margin-top:-13px}
 .rank{--rk:var(--ink);padding:14px 12px 6px;border-radius:14px;border:1px solid var(--hairline);background:var(--canvas)}
 .rank .rankhd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 4px 8px}
 .rank .rankhd h2{margin:0;font:700 15px/1.3 var(--f-body);letter-spacing:0;color:var(--ink)}
@@ -340,7 +340,7 @@ a.chip{text-decoration:none}a.chip:hover{color:var(--ink);background:var(--surfa
 .rrow .tp{display:inline}
 .rrow.top .no{color:var(--ink)}
 .rrow .rbody{min-width:0;display:flex;flex-direction:column;gap:14px}
-.rrow .rbody>h2+.desc{margin-top:-14px}
+.rrow .rbody>h2+.desc{margin-top:-13px}
 .rrow .added{font:400 12px/1.4 var(--f-body);color:var(--faint);margin-top:-6px}
 .rrow h2{font:800 clamp(16px,1.8vw,18px)/1.3 var(--f-body);color:var(--ink);overflow-wrap:anywhere}
 .rrow h2 a{color:inherit;text-decoration:none}
@@ -680,9 +680,8 @@ function match(x,q){if(!q)return true;
 const fragBox=inner=>`<div class="fragment"><div class="ft">${inner}</div></div>`;
 function useHtml(x,role){
   if(role&&role!=="all")return x.r[role]?fragBox(esc(x.r[role])):"";
-  // 활용 목적은 많아야 2개만 (직군 순서상 앞의 2개)
-  const rs=ROLES.filter(r=>x.r[r.id]).slice(0,2);if(!rs.length)return "";
-  return fragBox(rs.length===1?esc(x.r[rs[0].id]):`<ul class="uses">${rs.map(r=>`<li>${esc(x.r[r.id])}</li>`).join("")}</ul>`)}
+  // 활용 목적은 한 줄만 (직군 순서상 첫 번째)
+  const r=ROLES.find(r=>x.r[r.id]);return r?fragBox(esc(x.r[r.id])):""}
 // 태그 줄: 직군 + 분류 + 언어 (영문 키워드는 화면에 안 보이고 검색에만 쓰임). 목록·순위 같이 씀
 function tagsHtml(x){const t=topicOf(x.t),lang=langOf(x);
   return `<div class="tags">${ROLES.filter(r=>x.r[r.id]).map(r=>`<a class="rb ${r.id}" href="#role-${r.id}">${r.name}</a>`).join("")}<a class="chip" href="#topic-${x.t}">${t.name}</a>${lang?`<a class="chip" href="${langHref(lang)}">${esc(lang)}</a>`:""}</div>`}
