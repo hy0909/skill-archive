@@ -128,7 +128,10 @@ a.rb:hover{filter:brightness(.96)}
 .tabs button,.tabs a{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;border:1px solid var(--hairline);background:var(--canvas);color:var(--muted);font:500 12.5px/1 var(--f-body);cursor:pointer;text-decoration:none;white-space:nowrap}
 .tabs button:hover,.tabs a:hover{color:var(--ink)}
 .tabs [aria-pressed="true"],.tabs [aria-current="true"],.tabs [aria-pressed="true"]:hover,.tabs [aria-current="true"]:hover{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
-.pagetitle{font:800 clamp(28px,3.4vw,40px)/1.1 "Pretendard Variable",Pretendard,var(--f-body);letter-spacing:-1px;color:var(--ink);margin:0 0 28px}
+.pagetitle{font:800 clamp(28px,3.4vw,40px)/1.1 "Pretendard Variable",Pretendard,var(--f-body);letter-spacing:-1px;color:var(--ink);margin:0}
+.pagehead{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;margin:0 0 20px}
+.headctl{display:flex;align-items:center;gap:10px;flex:none}
+@media (max-width:640px){.pagehead{flex-wrap:wrap;row-gap:14px}.headctl{width:100%;justify-content:space-between}}
 .post .desc+.fragment{margin-top:-8px}
 .rank .tabs{margin:0 0 10px;gap:6px}
 .rank .tabs button{height:32px;padding:0 12px;font-size:13.5px}
@@ -232,7 +235,12 @@ a.rb:hover{filter:brightness(.96)}
 .fragment .uses li::before{content:"·";position:absolute;left:2px;top:0;font-weight:700;color:var(--muted)}
 .rrow .fragment{margin-top:2px;font-size:13.5px}
 .post .tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.chip{font:500 12px/1.4 var(--f-body);background:var(--surface-card);color:var(--body);border-radius:999px;padding:3px 10px}
+.chip{font:500 11px/1.4 var(--f-body);background:var(--surface-card);color:var(--body);border-radius:999px;padding:2px 8px}
+.post .tags{gap:5px}
+.post .tags .rb{height:20px;padding:0 7px;border-radius:5px;font-size:11px}
+.rb.L{height:28px;padding:0 11px;border-radius:7px;font-size:13.5px}
+.ri{width:22px;height:22px;flex:none;display:inline-flex}
+.ri svg{width:100%;height:100%}
 .post h2 .rec{vertical-align:.2em}
 @media (max-width:1200px){.post{grid-template-columns:minmax(0,1fr) 200px;gap:8px 24px}.thumb{width:200px}}
 @media (max-width:640px){.post{grid-template-columns:minmax(0,1fr) 112px;gap:8px 14px}.thumb{width:112px;border-radius:10px}.thumb.noimg .th-ic{width:28px;height:28px}.thumb .th-site{display:none}}
@@ -310,9 +318,9 @@ footer small{display:block;margin-top:12px;font-size:13px;color:var(--on-dark-so
   .topnav .navtools{grid-column:1/-1;max-width:none}
 }
 .topnav .inner{grid-template-columns:minmax(0,1fr) minmax(0,340px)}
-#bar .seg{flex:none;width:228px;margin:0}
+#bar .seg{flex:none;width:228px;margin:0;padding:3px}
 #bar .seg button{height:32px}
-@media (max-width:640px){#bar .seg{width:190px}}
+@media (max-width:640px){#bar .seg{width:200px}}
 </style>
 </head>
 <body>
@@ -338,8 +346,7 @@ footer small{display:block;margin-top:12px;font-size:13px;color:var(--on-dark-so
   </aside>
 
   <main>
-        <h1 class="pagetitle" id="ptitle">목록</h1>
-    <div class="rankbar" id="bar"></div>
+    <div class="pagehead"><h1 class="pagetitle" id="ptitle">목록</h1><div class="headctl" id="bar"></div></div>
     <div id="feed"></div>
   </main>
 </div>
@@ -370,6 +377,12 @@ const TOPIC_GROUPS=[
   {name:"게임",ids:["gm","gp"]},
   {name:"한국",ids:["kr"]}
 ];
+// 직군 아이콘: 플랫하고 둥근 이모지 느낌
+const RICON={
+dev:`<svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="12" rx="2.6" fill="#5B8DEF"/><rect x="5.5" y="6.5" width="13" height="8" rx="1.3" fill="#EAF1FF"/><path d="M10 9 8.4 10.5 10 12M14 9l1.6 1.5L14 12" stroke="#3B6FD8" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="1.5" y="16.5" width="21" height="3" rx="1.5" fill="#A7B3C4"/></svg>`,
+dsn:`<svg viewBox="0 0 24 24"><path d="M12 3C6.8 3 2.8 6.9 2.8 11.6c0 4.5 3.7 8.2 8.2 8.2 1.3 0 2.1-.8 2.1-1.9 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1 .8-1.8 1.8-1.8h2.2c2.9 0 5.2-2.3 5.2-5.1C21.3 6.6 17.2 3 12 3z" fill="#FBC96B"/><circle cx="7.4" cy="11.4" r="1.7" fill="#F0567A"/><circle cx="9.8" cy="7.4" r="1.7" fill="#8B5CF6"/><circle cx="14.4" cy="7.2" r="1.7" fill="#3B82F6"/><circle cx="17.4" cy="10.6" r="1.7" fill="#22C55E"/></svg>`,
+pm:`<svg viewBox="0 0 24 24"><rect x="4.5" y="4" width="15" height="17.5" rx="2.6" fill="#D39A68"/><rect x="6.5" y="6.6" width="11" height="12.9" rx="1.4" fill="#fff"/><rect x="8.5" y="2.6" width="7" height="3.8" rx="1.6" fill="#A7B3C4"/><path d="m8.4 10.6 1.3 1.3 2.1-2.3M8.4 15.1l1.3 1.3 2.1-2.3" stroke="#22C55E" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="12.9" y="10.2" width="3.2" height="1.4" rx=".7" fill="#CBD5E1"/><rect x="12.9" y="14.7" width="3.2" height="1.4" rx=".7" fill="#CBD5E1"/></svg>`,
+mkt:`<svg viewBox="0 0 24 24"><path d="M6.5 9.2 16.6 4.4a1.1 1.1 0 0 1 1.6 1v13.2a1.1 1.1 0 0 1-1.6 1L6.5 14.8z" fill="#F7735F"/><rect x="2.8" y="8.6" width="5.2" height="6.8" rx="1.8" fill="#FDBA4D"/><path d="M7.4 14.6 8.9 19.4a1.3 1.3 0 0 0 1.2.9h.5a1 1 0 0 0 1-1.3l-1.2-3.8z" fill="#A7B3C4"/><path d="M20.6 9.6v4.8" stroke="#F7735F" stroke-width="1.8" stroke-linecap="round"/></svg>`};
 const roleName=id=>ROLES.find(r=>r.id===id).name;
 let src="all",rankRole="all",lastList="#all";
 let listSort=(()=>{try{const v=localStorage.getItem("listSort");return ["star","less","rec","new","old"].includes(v)?v:"star"}catch(e){return "star"}})();
@@ -386,7 +399,7 @@ const sortList=(l,s)=>{const a=[...l];
   else a.sort(st);
   return a};
 const segHtml=()=>`<div class="seg" role="group" aria-label="출처">${[["all","전체"],["repo","GitHub"],["site","웹사이트"]].map(([k,n])=>`<button type="button" data-src="${k}" aria-pressed="${src===k}">${n}</button>`).join("")}</div>`;
-const barHtml=(tabs,sort,extra="")=>`<div class="tabs ranktabs" role="group" aria-label="직군">${tabs}</div>${extra}<label class="sortsel"><span class="sr">정렬</span><select id="sort" aria-label="정렬">${sortOpts(sort)}</select></label>`;
+const barHtml=(sort,extra="")=>`${extra}<label class="sortsel"><span class="sr">정렬</span><select id="sort" aria-label="정렬">${sortOpts(sort)}</select></label>`;
 const rankHref=(role,sort)=>"#rank"+(role==="all"?"":"-"+role)+(sort&&sort!=="star"?"/"+sort:"");
 const fmtDate=d=>d?`${+d.slice(5,7)}월 ${+d.slice(8,10)}일 등록`:"";
 const shortName=x=>x.sub||(x.kind==="repo"?x.n.split("/")[1]:x.n);
@@ -402,7 +415,7 @@ function renderRank(){
 }
 function rankPage(role,sort){
   sort=sort||"star";const list=sortList(ranked(role),sort);const rn=role==="all"?"전체":roleName(role);const top=list[0]?list[0].s:1;
-  $("#bar").innerHTML=barHtml(RT.map(r=>`<a href="${rankHref(r.id,sort)}" aria-current="${r.id===role}">${r.name}</a>`).join(""),sort);
+  $("#bar").innerHTML=barHtml(sort);
   const own=x=>x.sub?x.n:x.n.split("/")[0];
   const usePod=false;
   const pod=!usePod?"":list.slice(0,3).map((x,i)=>`<a class="pd" href="${ghHref(x)}" target="_blank" rel="noopener"><span class="no">${i+1}</span><h2>${esc(shortName(x))}</h2><div class="ow">${esc(own(x))} · ${topicOf(x.t).name}</div><p>${esc(brief(x))}</p><div class="ft">${recB(x)}<span class="big">${STAR}${fmt(x.s)}</span></div></a>`).join("");
@@ -453,7 +466,10 @@ function render(){
   const tli=t=>`<li><a href="#topic-${t.id}" aria-current="${cur("topic",t.id)}">${t.name}<span class="n">${base.filter(x=>inT(x,t.id)).length}</span></a></li>`;
   $("#nav-topic").innerHTML=`<nav class="navgroup" aria-label="전체"><ul><li><a href="#all" aria-current="${cur("all")}">전체<span class="n">${base.length}</span></a></li></ul></nav>`+
     TOPIC_GROUPS.map(g=>`<nav class="navgroup" aria-label="${g.name}"><h2>${g.name}</h2><ul>${g.ids.map(id=>tli(topicOf(id))).join("")}</ul></nav>`).join("");
-  $("#nav-role").innerHTML=ROLES.map(r=>`<li><a href="#role-${r.id}" aria-current="${cur("role",r.id)}"><span class="rb ${r.id}">${r.name}</span><span class="n">${base.filter(x=>x.r[r.id]).length}</span></a></li>`).join("");
+  const onRank=sel&&sel.type==="rank";
+  $("#nav-role").innerHTML=ROLES.map(r=>{const on=onRank?sel.id===r.id:cur("role",r.id);
+    const href=onRank?rankHref(on?"all":r.id,sel.sort):(on?"#all":"#role-"+r.id);
+    return `<li><a href="${href}" aria-current="${on}"><span class="ri" aria-hidden="true">${RICON[r.id]}</span><span class="rb L ${r.id}">${r.name}</span><span class="n">${(onRank?ranked(r.id):base.filter(x=>x.r[r.id])).length}</span></a></li>`}).join("");
   const isRank=sel&&sel.type==="rank";document.body.dataset.view=isRank?"rank":"list";$("#ptitle").textContent=isRank?"순위":"목록";
   if(!isRank)lastList=location.hash||"#all";
   $("#vt-list").href=lastList;$("#vt-list").setAttribute("aria-current",isRank?"false":"page");$("#vt-rank").setAttribute("aria-current",isRank?"page":"false");
@@ -465,7 +481,7 @@ function render(){
   if(sel&&sel.type==="role")role=sel.id;
   if(role)items=items.filter(x=>x.r[role]);
   const lhref=rid=>tid?`#topic-${tid}`+(rid==="all"?"":"/"+rid):(rid==="all"?"#all":"#role-"+rid);
-  $("#bar").innerHTML=barHtml(RT.map(r=>`<a href="${lhref(r.id)}" aria-current="${r.id===(role||"all")}">${r.name}</a>`).join(""),listSort,segHtml());
+  $("#bar").innerHTML=barHtml(listSort,segHtml());
   items=sortList(items,listSort);
   $("#feed").innerHTML=`<div class="rows">${q?`<p class="qnote">“${esc(q)}” 검색 결과 ${items.length}개</p>`:""}${items.map(x=>post(x,role)).join("")||`<p class="empty">맞는 항목이 없습니다.</p>`}</div>`;
 }
