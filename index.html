@@ -132,7 +132,7 @@ a.rb:hover{filter:brightness(.96)}
 .pagehead{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;margin:0 0 20px}
 .headctl{display:flex;align-items:center;gap:10px;flex:none}
 @media (max-width:640px){.pagehead{flex-wrap:wrap;row-gap:14px}.headctl{width:100%;justify-content:space-between}}
-.post .desc+.fragment{margin-top:-4px}
+.post .desc+.fragment,.rrow .desc+.fragment{margin-top:-4px}
 .post .body>div:first-child+.desc{margin-top:-12px}
 .rank{--rk:var(--ink);padding:14px 12px 6px;border-radius:14px;border:1px solid var(--hairline);background:var(--canvas)}
 .rank .rankhd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 4px 8px}
@@ -250,26 +250,26 @@ a.rb:hover{filter:brightness(.96)}
 .post .meta .sep{color:var(--hairline)}
 .post .meta .code{font-family:var(--f-code);font-weight:400}
 .post .meta .star{color:var(--muted-soft)}
-.post h2{font-family:var(--f-body);font-weight:600;font-size:clamp(20px,2.4vw,24px);line-height:1.3;letter-spacing:0;overflow-wrap:anywhere}
+.post h2{font-family:var(--f-body);font-weight:800;font-size:clamp(18px,2vw,20px);line-height:1.3;letter-spacing:0;overflow-wrap:anywhere}
 .post h2 a{color:inherit;text-decoration:none}
 .post h2 a:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
 .post .owner{font:400 13px/1.4 var(--f-code);color:var(--faint);margin-top:4px;overflow-wrap:anywhere}
 .post .body{grid-column:1;grid-row:1;min-width:0;display:flex;flex-direction:column;gap:14px}
-.post .desc{margin:0;font-size:16px;line-height:1.7;color:var(--body);max-width:40em}
+.post .desc,.rrow .desc{margin:0;font-size:16px;line-height:1.7;color:var(--body);max-width:40em}
 .fragment{display:flex;align-items:flex-start;gap:5px;background:var(--frag-bg,#f8f8f9);border-radius:9px;padding:6px 12px;font-size:12px;line-height:1.5;color:var(--use-fg);max-width:40em}
 .fragment .tip{flex:none;width:14px;height:14px;margin-top:2px;color:var(--faint)}
 .fragment .ft{min-width:0}
 .fragment .who{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);margin-bottom:4px}
 .fragment .uses{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
 .fragment .uses li{padding:0}
-.rrow .fragment{margin-top:2px;font-size:12px}
-.post .tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.rrow .fragment{font-size:12px}
+.post .tags,.rrow .tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 a.chip{text-decoration:none}a.chip:hover{color:var(--ink);background:var(--surface-strong)}
 .tstar{display:inline-flex;align-items:center;font:500 11.5px/1.4 var(--f-body);color:var(--muted-soft);margin-left:2px}
 .tstar .ico-star{color:var(--faint)}
 .chip{font:500 11px/1.4 var(--f-body);background:var(--surface-card);color:var(--body);border-radius:999px;padding:2px 8px}
-.post .tags{gap:5px}
-.post .tags .rb{height:20px;padding:0 7px;border-radius:5px;font-size:11px}
+.post .tags,.rrow .tags{gap:5px}
+.post .tags .rb,.rrow .tags .rb{height:20px;padding:0 7px;border-radius:5px;font-size:11px}
 .rb.L{gap:5px;height:30px;padding:0 11px 0 8px;border-radius:8px;font-size:15px}
 .ri{width:18px;height:18px;flex:none;display:inline-flex}
 .ri svg{width:100%;height:100%}
@@ -302,7 +302,7 @@ a.chip{text-decoration:none}a.chip:hover{color:var(--ink);background:var(--surfa
 .pd:hover h2{text-decoration:underline;text-underline-offset:4px}
 .rows{border-top:2px solid var(--ink)}
 .ranktabs a{height:32px;padding:0 14px;font-size:14px}
-.rrow{position:relative;z-index:0;display:grid;grid-template-columns:56px minmax(0,1fr) 180px;align-items:center;gap:24px;padding:22px 12px;border-bottom:1px solid var(--hairline)}
+.rrow{position:relative;z-index:0;display:grid;grid-template-columns:56px minmax(0,1fr) 180px;align-items:center;gap:24px;padding:30px 12px;border-bottom:1px solid var(--hairline)}
 /* 밑선은 곧은 직선 그대로, 마우스를 올리면 그 안쪽에만 둥근 바탕이 깔린다 */
 .rrow::before{content:"";position:absolute;inset:3px 0 4px;z-index:-1;border-radius:12px;background:transparent;transition:background .15s}
 .rrow:hover::before{background:var(--surface-soft)}
@@ -317,7 +317,10 @@ a.chip{text-decoration:none}a.chip:hover{color:var(--ink);background:var(--surfa
 .ico-star{width:.9em;height:.9em;display:inline-block;vertical-align:-.08em;margin-right:.15em;flex:none}
 .rrow .tp{display:inline}
 .rrow.top .no{color:var(--ink)}
-.rrow h2{font:800 16px/1.35 "Pretendard Variable",Pretendard,var(--f-body);color:var(--ink);overflow-wrap:anywhere}
+.rrow .rbody{min-width:0;display:flex;flex-direction:column;gap:14px}
+.rrow .rbody>h2+.desc{margin-top:-12px}
+.rrow .added{font:400 12px/1.4 var(--f-body);color:var(--faint);margin-top:-6px}
+.rrow h2{font:800 clamp(18px,2vw,20px)/1.3 var(--f-body);color:var(--ink);overflow-wrap:anywhere}
 .rrow h2 a{color:inherit;text-decoration:none}
 .rrow h2 a:hover{text-decoration:underline;text-underline-offset:3px}
 .rec{display:inline-flex;align-items:center;vertical-align:middle;height:20px;padding:0 7px;margin-left:8px;border-radius:5px;font:600 11.5px/1 var(--f-body);background:var(--rec-bg);color:var(--rec-fg);letter-spacing:0}
@@ -384,7 +387,7 @@ footer small{display:block;margin-top:12px;font-size:13px;color:var(--on-dark-so
 #nav-role a:hover .rb.L{transform:translateX(2px)}
 /* 사이드 메뉴·태그·칩 */
 .navgroup a,.rank li a,.chip,a.rb,.rb{transition:background-color .15s,color .15s,transform .15s}
-a.chip:hover,.post a.rb:hover{transform:translateY(-1px)}
+a.chip:hover,.post a.rb:hover,.rrow a.rb:hover{transform:translateY(-1px)}
 /* 썸네일: 마우스를 올리면 그림이 살짝 다가온다 */
 .thumb img{transition:transform .45s cubic-bezier(.2,.7,.3,1)}
 .thumb:hover img{transform:scale(1.04)}
@@ -531,7 +534,7 @@ function rankPage(role,sort){
   const usePod=false;
   const pod=!usePod?"":list.slice(0,3).map((x,i)=>`<a class="pd" href="${ghHref(x)}" target="_blank" rel="noopener"><span class="no">${i+1}</span><h2>${esc(shortName(x))}</h2><div class="ow">${esc(own(x))} · ${topicOf(x.t).name}</div><p>${esc(brief(x))}</p><div class="ft">${recB(x)}<span class="big">${STAR}${fmt(x.s)}</span></div></a>`).join("");
   const rows=list.slice(usePod?3:0).map((x,i)=>{const t=topicOf(x.t);const no=i+(usePod?4:1);
-    return `<div class="rrow"><span class="no">${no}</span><div><h2><a href="${ghHref(x)}" target="_blank" rel="noopener">${esc(shortName(x))}</a>${recB(x)}</h2><div class="meta2"><span class="owner">${esc(own(x))}</span><a class="tp" href="#topic-${x.t}">${t.name}</a>${langOf(x)?`<a href="${langHref(langOf(x))}">${esc(langOf(x))}</a>`:""}${(sort==="new"||sort==="old")&&x.added?`<span>${fmtDate(x.added)}</span>`:""}</div><p class="rd">${esc(x.d)}${noteHtml(x)}</p>${useHtml(x,role)}</div><div class="meter"><span class="st">${STAR}${fmt(x.s)}</span><div class="bar"><i style="width:${Math.max(2,Math.round(x.s/top*100))}%"></i></div></div></div>`}).join("");
+    return `<div class="rrow"><span class="no">${no}</span><div class="rbody"><h2><a href="${ghHref(x)}" target="_blank" rel="noopener">${esc(shortName(x))}</a>${recB(x)}</h2><p class="desc">${esc(x.d)}${noteHtml(x)}</p>${useHtml(x,role)}${tagsHtml(x)}${(sort==="new"||sort==="old")&&x.added?`<span class="added">${fmtDate(x.added)} 등록</span>`:""}</div><div class="meter"><span class="st">${STAR}${fmt(x.s)}</span><div class="bar"><i style="width:${Math.max(2,Math.round(x.s/top*100))}%"></i></div></div></div>`}).join("");
   $("#feed").innerHTML=(usePod?`<div class="podium">${pod}</div>`:"")+`<div class="rows">${rows}</div>`;
 }
 
@@ -555,6 +558,9 @@ function useHtml(x,role){
   // 활용 목적은 많아야 2개만 (직군 순서상 앞의 2개)
   const rs=ROLES.filter(r=>x.r[r.id]).slice(0,2);if(!rs.length)return "";
   return fragBox(rs.length===1?esc(x.r[rs[0].id]):`<ul class="uses">${rs.map(r=>`<li>${esc(x.r[r.id])}</li>`).join("")}</ul>`)}
+// 태그 줄: 직군 + 분류 + 언어 (영문 키워드는 화면에 안 보이고 검색에만 쓰임). 목록·순위 같이 씀
+function tagsHtml(x){const t=topicOf(x.t),lang=langOf(x);
+  return `<div class="tags">${ROLES.filter(r=>x.r[r.id]).map(r=>`<a class="rb ${r.id}" href="#role-${r.id}">${r.name}</a>`).join("")}<a class="chip" href="#topic-${x.t}">#${t.name.replace(/\s+/g,"")}</a>${lang?`<a class="chip" href="${langHref(lang)}">#${esc(lang)}</a>`:""}</div>`}
 function post(x,role){
   const t=topicOf(x.t);const isRepo=x.kind==="repo",noLink=x.kind==="name";
   const [owner,name]=noLink?["저장소 없음",x.n]:isRepo?[x.sub?x.n:x.n.split("/")[0],shortName(x)]:[new URL(x.site).hostname.replace(/^www\./,""),x.n];
@@ -562,17 +568,13 @@ function post(x,role){
   const meta=[`<a href="#topic-${x.t}" style="color:inherit;text-decoration:none">${t.name}</a>`,`<span class="code">${x.call}</span>`,
     isRepo?`<span><span class="star">${STAR}</span>${fmt(x.s)}</span>`:noLink?"이름만 기록":"웹사이트",esc(x.l)].filter(Boolean).join('<span class="sep">/</span>');
   const frag=useHtml(x,role);
-  const roles=ROLES.filter(r=>x.r[r.id]).map(r=>`<a class="rb ${r.id}" href="#role-${r.id}">${r.name}</a>`).join("");
-  // 분류 줄을 없애고 분류·언어·스타를 태그 줄로 옮긴다
-  const lang=langOf(x);
-  // 영문 키워드 태그는 빼고(검색에는 그대로 쓰임) 분류·언어만 남긴다. 스타 수는 썸네일 왼쪽 위에 띄운다
-  const tags=`<a class="chip" href="#topic-${x.t}">#${t.name.replace(/\s+/g,"")}</a>`+(lang?`<a class="chip" href="${langHref(lang)}">#${esc(lang)}</a>`:"");
+
   return `<article class="post">
     ${thumbHtml(x,href,isRepo?"GitHub":"사이트",name)}
     <div class="body">
       <div><h2>${noLink?esc(name):`<a href="${href}" target="_blank" rel="noopener">${esc(name)}</a>`}${recB(x)}</h2></div>
       <p class="desc">${esc(x.d)}${noteHtml(x)}</p>${frag}
-      <div class="tags">${roles}${tags}</div>
+      ${tagsHtml(x)}
     </div>
   </article>`;
 }
