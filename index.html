@@ -251,7 +251,9 @@ a.rb:hover{filter:brightness(.96)}
 .post .owner{font:400 13px/1.4 var(--f-code);color:var(--faint);margin-top:4px;overflow-wrap:anywhere}
 .post .body{grid-column:1;grid-row:2;min-width:0;display:flex;flex-direction:column;gap:14px}
 .post .desc{margin:0;font-size:16px;line-height:1.7;color:var(--body);max-width:40em}
-.fragment{background:var(--surface-card);border-radius:10px;padding:8px 14px;font-size:14px;line-height:1.5;color:var(--use-fg);max-width:40em}
+.fragment{display:flex;align-items:flex-start;gap:7px;background:var(--surface-card);border-radius:9px;padding:6px 12px 6px 10px;font-size:14px;line-height:1.5;color:var(--use-fg);max-width:40em}
+.fragment .tip{flex:none;width:16px;height:16px;margin-top:2.5px;color:#F5B301}
+.fragment .ft{min-width:0}
 .fragment .who{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);margin-bottom:4px}
 .fragment .uses{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
 .fragment .uses li{position:relative;padding-left:14px}
@@ -332,7 +334,9 @@ footer small{display:block;margin-top:12px;font-size:13px;color:var(--on-dark-so
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 /* 헤더: 로고 옆 목록·순위 */
-.brand{display:flex;align-items:center;gap:28px;min-width:0}
+.brand{display:flex;align-items:center;gap:48px;min-width:0}
+/* 로고 왼쪽 끝을 사이드바 글자 시작(항목 안쪽 여백 10px)에 맞춘다 */
+@media (min-width:901px){.brand{padding-left:10px}}
 .mainnav{display:flex;align-items:center;gap:20px}
 .mainnav a{font:700 17px/1 "Pretendard Variable",Pretendard,var(--f-body);color:#949494;text-decoration:none;padding:6px 0;position:relative}
 .mainnav a:hover{color:var(--body)}
@@ -463,10 +467,13 @@ function match(x,q){if(!q)return true;
   const hay=[x.n,x.sub||"",x.d,x.l,...x.tags,topicOf(x.t).name,...Object.keys(x.r).map(roleName), x.note||"",...Object.values(x.r)].join(" ").toLowerCase();
   return q.toLowerCase().split(/\s+/).every(w=>hay.includes(w));}
 
+// 꿀팁 전구: Phosphor Icons lightbulb fill (MIT)
+const TIP=`<svg class="tip" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M176,232a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h80A8,8,0,0,1,176,232Zm40-128a87.55,87.55,0,0,1-33.64,69.21A16.24,16.24,0,0,0,176,186v6a16,16,0,0,1-16,16H96a16,16,0,0,1-16-16v-6a16,16,0,0,0-6.23-12.66A87.59,87.59,0,0,1,40,104.49C39.74,56.83,78.26,17.14,125.88,16A88,88,0,0,1,216,104Zm-32.11-9.34a57.6,57.6,0,0,0-46.56-46.55,8,8,0,0,0-2.66,15.78c16.57,2.79,30.63,16.85,33.44,33.45A8,8,0,0,0,176,102a8.64,8.64,0,0,0,1.34-.11A8,8,0,0,0,183.89,94.66Z"/></svg>`;
+const fragBox=inner=>`<div class="fragment">${TIP}<div class="ft">${inner}</div></div>`;
 function useHtml(x,role){
-  if(role&&role!=="all")return x.r[role]?`<div class="fragment">${esc(x.r[role])}</div>`:"";
+  if(role&&role!=="all")return x.r[role]?fragBox(esc(x.r[role])):"";
   const rs=ROLES.filter(r=>x.r[r.id]);if(!rs.length)return "";
-  return `<div class="fragment">${rs.length===1?esc(x.r[rs[0].id]):`<ul class="uses">${rs.map(r=>`<li>${esc(x.r[r.id])}</li>`).join("")}</ul>`}</div>`}
+  return fragBox(rs.length===1?esc(x.r[rs[0].id]):`<ul class="uses">${rs.map(r=>`<li>${esc(x.r[r.id])}</li>`).join("")}</ul>`)}
 function post(x,role){
   const t=topicOf(x.t);const isRepo=x.kind==="repo",noLink=x.kind==="name";
   const [owner,name]=noLink?["저장소 없음",x.n]:isRepo?[x.sub?x.n:x.n.split("/")[0],shortName(x)]:[new URL(x.site).hostname.replace(/^www\./,""),x.n];
@@ -480,7 +487,7 @@ function post(x,role){
     <div class="meta">${meta}</div>
     ${thumbHtml(x,href,isRepo?"GitHub":"사이트",name)}
     <div class="body">
-      <div><h2>${noLink?esc(name):`<a href="${href}" target="_blank" rel="noopener">${esc(name)}</a>`}${recB(x)}</h2><div class="owner">${esc(owner)}</div></div>
+      <div><h2>${noLink?esc(name):`<a href="${href}" target="_blank" rel="noopener">${esc(name)}</a>`}${recB(x)}</h2></div>
       <p class="desc">${esc(x.d)}${noteHtml(x)}</p>${frag}
       <div class="tags">${roles}${tags}</div>
     </div>
