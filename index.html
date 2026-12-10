@@ -13,13 +13,13 @@
 /* Cal.com DESIGN.md 기준: 흰 바탕, 검정 주 버튼, 연회색 카드(12px), 제목은 Cal Sans 600 + 좁은 자간, 본문은 Inter(한글 Pretendard), 바닥글만 어둡게 */
 :root{
   --primary:#111111; --primary-active:#242424; --on-primary:#ffffff;
-  --ink:#111111; --body:#374151; --muted:#6b7280; --muted-soft:#898989;
+  --ink:#111111; --body:#374151; --muted:#6b7280; --muted-soft:#767676;
   --hairline:#e5e7eb; --hairline-soft:#f3f4f6;
   --canvas:#ffffff; --surface-soft:#f8f9fa; --surface-card:#f5f5f5; --surface-strong:#e5e7eb;
   --surface-dark:#101010; --surface-dark-el:#1a1a1a; --on-dark:#ffffff; --on-dark-soft:#a1a1aa;
   --link:#3b82f6; --star:#fb923c;
   --b-sk:#3b82f6; --b-ds:#34d399; --b-ft:#8b5cf6; --b-gr:#fb923c; --b-gd:#ec4899; --b-ui:#14b8a6; --b-rf:#64748b; --b-qa:#ef4444;
-  --r-dev-bg:#e8f0fe; --r-dev-fg:#1d4ed8; --r-dsn-bg:#f1ebfe; --r-dsn-fg:#6d28d9; --r-pm-bg:#e3f5ea; --r-pm-fg:#15803d; --r-mkt-bg:#fdf1d8; --r-mkt-fg:#a16207; --rec-bg:#ffedd5; --rec-fg:#c2410c;
+  --r-dev-bg:#e8f0fe; --r-dev-fg:#1d4ed8; --r-dsn-bg:#f1ebfe; --r-dsn-fg:#6d28d9; --r-pm-bg:#e3f5ea; --r-pm-fg:#166534; --r-mkt-bg:#fdf1d8; --r-mkt-fg:#92400e; --rec-bg:#ffedd5; --rec-fg:#c2410c;
   --shadow:0 1px 2px rgba(17,17,17,.06),0 1px 1px rgba(17,17,17,.04);
   --f-display:"Cal Sans","Pretendard Variable",Pretendard,Inter,system-ui,sans-serif;
   --f-body:Inter,"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
@@ -117,8 +117,12 @@ a.rb:hover{filter:brightness(.96)}
   .navgroup a[aria-current="true"]{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
   .navgroup a[aria-current="true"] .n{color:inherit;opacity:.7}
   .side .about{display:none}
-  .rank .tabs,.rank ol{display:none}
-  .rank .more{margin:0}
+  .rank{display:none}
+  .field{height:44px}
+  .seg button{height:40px}
+  .navgroup a{min-height:40px;padding:8px 14px}
+  .viewtabs a{min-height:44px;display:inline-flex;align-items:center}
+  .btn{height:40px}
 }
 
 /* 오른쪽 글 목록 */
@@ -126,8 +130,8 @@ a.rb:hover{filter:brightness(.96)}
 .feedhead .crumb{font:500 13px/1.4 var(--f-body);color:var(--muted);display:flex;align-items:center;gap:8px}
 .feedhead h1{font-size:clamp(24px,2.6vw,30px);line-height:1.2;letter-spacing:0;margin:8px 0 10px}
 .viewtabs{display:flex;align-items:center;gap:18px;margin-bottom:28px}
-.viewtabs a{font:800 clamp(28px,3.4vw,40px)/1.1 "Pretendard Variable",Pretendard,var(--f-body);letter-spacing:-1px;color:var(--surface-strong);text-decoration:none}
-.viewtabs a:hover{color:var(--muted)}
+.viewtabs a{font:800 clamp(28px,3.4vw,40px)/1.1 "Pretendard Variable",Pretendard,var(--f-body);letter-spacing:-1px;color:#949494;text-decoration:none}
+.viewtabs a:hover{color:var(--body)}
 .viewtabs a[aria-current="page"]{color:var(--ink)}
 .viewtabs i{width:1px;height:.9em;font-size:clamp(28px,3.4vw,40px);background:var(--hairline)}
 .feedhead p{margin:0;font-size:17px;color:var(--muted);max-width:36em}
@@ -179,7 +183,7 @@ a.rb:hover{filter:brightness(.96)}
 .rrow h2 a{color:inherit;text-decoration:none}
 .rrow h2 a:hover{text-decoration:underline;text-underline-offset:3px}
 .rec{display:inline-flex;align-items:center;vertical-align:middle;height:20px;padding:0 7px;margin-left:8px;border-radius:5px;font:600 11.5px/1 var(--f-body);background:var(--rec-bg);color:var(--rec-fg);letter-spacing:0}
-.rank .rec{height:16px;padding:0 5px;margin-left:5px;font-size:10.5px}
+.rank .rec{height:18px;padding:0 6px;margin-left:6px;font-size:11.5px}
 .note{display:block;margin-top:4px;font-size:12.5px;line-height:1.5;color:var(--muted-soft)}
 .rrow .rd{margin:8px 0 0;font-size:15px;line-height:1.65;color:var(--body);max-width:46em}
 .rrow .owner{font:400 12.5px/1.4 var(--f-code);color:var(--muted);margin-top:2px}
@@ -187,7 +191,7 @@ a.rb:hover{filter:brightness(.96)}
 .rrow .tp:hover{color:var(--ink)}
 .rrow .st{font:800 22px/1 "Pretendard Variable",Pretendard,var(--f-body);color:var(--ink);white-space:nowrap;text-align:right}
 .rrow .st b{color:var(--star);font-weight:400;margin-right:4px}
-@media (max-width:900px){.podium{grid-template-columns:1fr}.pd{min-height:0}.pd .no{font-size:44px}}
+@media (max-width:900px){.ranktabs a{height:40px}.podium{grid-template-columns:1fr}.pd{min-height:0}.pd .no{font-size:44px}}
 @media (max-width:640px){.rrow{grid-template-columns:36px minmax(0,1fr) auto;gap:12px;padding:18px 4px}.rrow .meter .bar{display:none}.rrow .no{font-size:22px}.rrow .st{font-size:16px}}
 
 footer{background:var(--surface-dark);color:var(--on-dark-soft);font-size:14px}
@@ -198,7 +202,7 @@ footer a:hover{text-decoration:underline}
 footer .cols{display:flex;gap:48px;flex-wrap:wrap}
 footer .cols div{display:flex;flex-direction:column;gap:8px}
 footer .cols b{color:var(--on-dark);font-weight:600;margin-bottom:4px}
-footer small{display:block;margin-top:12px;color:var(--muted-soft)}
+footer small{display:block;margin-top:12px;font-size:13px;color:var(--on-dark-soft)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
