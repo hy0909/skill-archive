@@ -23,7 +23,7 @@
 /* Cal.com DESIGN.md 기준: 흰 바탕, 검정 주 버튼, 연회색 카드(12px), 제목은 Cal Sans 600 + 좁은 자간, 본문은 Inter(한글 Pretendard), 바닥글만 어둡게 */
 :root{
   --primary:#111111; --primary-active:#242424; --on-primary:#ffffff;
-  --ink:#111111; --body:#374151; --muted:#6b7280; --muted-soft:#767676;--faint:#a3a8b0;
+  --ink:#111111; --body:#374151; --muted:#6b7280; --muted-soft:#767676;--faint:#a3a8b0;--use-fg:#8b9099;
   --hairline:#e5e7eb; --hairline-soft:#f3f4f6;
   --canvas:#ffffff; --surface-soft:#f8f9fa; --surface-card:#f5f5f5; --surface-strong:#e5e7eb;
   --surface-dark:#101010; --surface-dark-el:#1a1a1a; --on-dark:#ffffff; --on-dark-soft:#a1a1aa;
@@ -37,14 +37,14 @@
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --primary:#ffffff; --primary-active:#e5e7eb; --on-primary:#111111;
-  --ink:#f5f5f5; --body:#d1d5db; --muted:#9ca3af; --muted-soft:#8b8b8b;--faint:#6b6f76;
+  --ink:#f5f5f5; --body:#d1d5db; --muted:#9ca3af; --muted-soft:#8b8b8b;--faint:#6b6f76;--use-fg:#8b8b8b;
   --hairline:#262626; --hairline-soft:#1c1c1c;
   --canvas:#0b0b0b; --surface-soft:#151515; --surface-card:#161616; --surface-strong:#262626;
   --surface-dark:#000000; --surface-dark-el:#141414; --link:#60a5fa;
   --shadow:0 1px 2px rgba(0,0,0,.5); --r-dev-bg:#16264a; --r-dev-fg:#93c5fd; --r-dsn-bg:#2a1a4a; --r-dsn-fg:#c4b5fd; --r-pm-bg:#10301e; --r-pm-fg:#86efac; --r-mkt-bg:#3a2a0c; --r-mkt-fg:#fcd34d; --rec-bg:#3b1f0a; --rec-fg:#fdba74; color-scheme:dark}}
 :root[data-theme="dark"]{
   --primary:#ffffff; --primary-active:#e5e7eb; --on-primary:#111111;
-  --ink:#f5f5f5; --body:#d1d5db; --muted:#9ca3af; --muted-soft:#8b8b8b;--faint:#6b6f76;
+  --ink:#f5f5f5; --body:#d1d5db; --muted:#9ca3af; --muted-soft:#8b8b8b;--faint:#6b6f76;--use-fg:#8b8b8b;
   --hairline:#262626; --hairline-soft:#1c1c1c;
   --canvas:#0b0b0b; --surface-soft:#151515; --surface-card:#161616; --surface-strong:#262626;
   --surface-dark:#000000; --surface-dark-el:#141414; --link:#60a5fa;
@@ -188,9 +188,9 @@ a.rb:hover{filter:brightness(.96)}
 .post .owner{font:400 13px/1.4 var(--f-code);color:var(--faint);margin-top:4px;overflow-wrap:anywhere}
 .post .body{grid-column:1;min-width:0;display:flex;flex-direction:column;gap:14px}
 .post .desc{margin:0;font-size:16px;line-height:1.7;color:var(--body);max-width:40em}
-.fragment{background:var(--surface-card);border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.6;color:var(--muted);max-width:40em}
+.fragment{background:var(--surface-card);border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.6;color:var(--use-fg);max-width:40em}
 .fragment .who{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);margin-bottom:4px}
-.fragment .uses{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.fragment .uses{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
 .fragment .uses li{position:relative;padding-left:14px}
 .fragment .uses li::before{content:"·";position:absolute;left:2px;top:0;font-weight:700;color:var(--muted)}
 .rrow .fragment{margin-top:12px;font-size:14px}
