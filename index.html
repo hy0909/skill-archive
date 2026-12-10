@@ -339,18 +339,18 @@ a.chip{text-decoration:none}a.chip:hover{color:var(--ink);background:var(--surfa
 /* 추천: 검정 바탕(다크 모드는 흰 바탕) + 엄지 아이콘. 다른 태그와 달리 유일하게 진한 바탕·아이콘을 가진다 */
 .rec,.rank .rec{gap:2px;height:18px;padding:0 6px;margin-left:7px;border-radius:4px;font:700 10.5px/1 "Pretendard Variable",Pretendard,var(--f-body);background:var(--primary);color:var(--on-primary)}
 .rec svg{width:10px;height:10px;flex:none}
-.top{display:inline-flex;align-items:center;vertical-align:middle;gap:2px;height:18px;padding:0 6px;margin-left:4px;border-radius:4px;font:700 10.5px/1 var(--f-body);background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px #d4d4d8;white-space:nowrap}
+.top{display:inline-flex;align-items:center;vertical-align:middle;gap:2px;height:18px;padding:0 6px;margin-left:4px;border-radius:4px;font:700 10.5px/1 var(--f-body);background:transparent;color:var(--muted);box-shadow:inset 0 0 0 1px #d4d4d8;white-space:nowrap}
 .top svg{width:10px;height:10px;flex:none;color:#E9A100}
 h2>.top:first-of-type:not(.rec+.top){margin-left:7px}
 .rank .top,.rrow .top{display:none!important}
-.top b{font-weight:inherit;color:var(--faint);margin-right:3px}
+.top b{font-weight:inherit;color:inherit;margin-right:3px}
 .rank .top{gap:1.5px;height:15px;padding:0 4px 0 3px;margin-left:3px;border-radius:3.5px;font-size:9px}
 .rank .rec+.top{margin-left:3px}
 .rank .top svg{width:8.5px;height:8.5px}
 :root[data-theme="dark"]{--frag-bg:#18191b}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--frag-bg:#18191b}}
-:root[data-theme="dark"] .top{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px #4a4b50}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .top{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px #4a4b50}}
+:root[data-theme="dark"] .top{background:transparent;color:var(--muted);box-shadow:inset 0 0 0 1px #4a4b50}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .top{background:transparent;color:var(--muted);box-shadow:inset 0 0 0 1px #4a4b50}}
 /* 좁은 곳(사이드 순위)에서는 한 단계 작게 */
 .rank .rec{gap:1.5px;height:15px;padding:0 4px;margin-left:5px;border-radius:3.5px;font-size:9px}
 .rank .rec svg{width:8.5px;height:8.5px}
@@ -400,8 +400,8 @@ footer small{display:block;margin-top:12px;font-size:13px;color:var(--on-dark-so
 .rb.L{transition:transform .2s ease}
 #nav-role a:hover,#nav-role a[aria-current="true"]{background:none}
 #nav-role .rb.L{transition:background-color .15s,box-shadow .15s,transform .15s}
-#nav-role a:hover .rb.L{background:color-mix(in srgb,var(--rb-bg),var(--rb-fg) 14%)}
-#nav-role a[aria-current="true"] .rb.L{background:color-mix(in srgb,var(--rb-bg),var(--rb-fg) 20%);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--rb-fg) 45%,transparent)}
+#nav-role a:hover .rb.L{background:color-mix(in srgb,var(--rb-bg),var(--rb-fg) 7%)}
+#nav-role a[aria-current="true"] .rb.L{background:color-mix(in srgb,var(--rb-bg),var(--rb-fg) 10%)}
 /* 사이드 메뉴·태그·칩 */
 .navgroup a,.rank li a,.chip,a.rb,.rb{transition:background-color .15s,color .15s,transform .15s}
 a.chip:hover,.post a.rb:hover,.rrow a.rb:hover{transform:translateY(-1px)}
