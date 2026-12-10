@@ -97,7 +97,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:600;color:var(--ink);margin:0;
 /* 왼쪽 사이드바 */
 .side{display:flex;flex-direction:column;gap:30px;padding-right:4px}
 #nav-role a{gap:6px;padding-block:3px}
-@media (min-width:901px){#nav-role{flex-direction:column;align-items:flex-start;flex-wrap:nowrap;gap:6px;padding-left:10px}#nav-role a{padding:0}}
+@media (min-width:901px){#nav-role{flex-direction:row;flex-wrap:wrap;gap:6px;padding-left:10px}#nav-role a{padding:0}}
 #nav-topic .navgroup a{padding-block:8px}
 /* 데스크톱: 오른쪽 목록은 페이지 스크롤(창 오른쪽 스크롤바 하나), 왼쪽 사이드바는 화면에 고정된 채 따로 스크롤된다.
    사이드바 스크롤바는 평소 숨기고 마우스를 올렸을 때만 얇게 보인다. 끝까지 내려도 페이지가 따라 움직이지 않는다 */
@@ -150,7 +150,7 @@ a.rb:hover{filter:brightness(.96)}
 .tabs [aria-pressed="true"],.tabs [aria-current="true"],.tabs [aria-pressed="true"]:hover,.tabs [aria-current="true"]:hover{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
 .pcount{margin-left:8px;font:600 18px/1 var(--f-body);--ls:-.3px;letter-spacing:calc(var(--ls) - .01em);color:color-mix(in srgb,var(--faint) 50%,var(--canvas))}
 .pcount:empty{display:none}
-.pagetitle{font:600 18px/1.2 "Pretendard Variable",Pretendard,var(--f-body);--ls:-.3px;letter-spacing:calc(var(--ls) - .01em);color:var(--ink);margin:0;display:flex;align-items:center}
+.pagetitle{font:600 18px/1.2 "Pretendard Variable",Pretendard,var(--f-body);--ls:-.3px;letter-spacing:calc(var(--ls) - .01em);color:color-mix(in srgb,var(--ink) 72%,var(--canvas));margin:0;display:flex;align-items:center}
 .pagehead{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;margin:0 0 20px}
 .headctl{display:flex;align-items:center;gap:10px;flex:none}
 @media (max-width:640px){.pagehead{flex-wrap:wrap;row-gap:14px}.headctl{width:100%;justify-content:space-between}}
