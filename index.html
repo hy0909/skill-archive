@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08090a" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0c0e" media="(prefers-color-scheme: dark)">
 <title>스킬 아카이브 · AI 에이전트 스킬 모음</title>
 <meta name="description" content="Claude Code와 Codex에서 쓰는 스킬, 디자인과 개발에 필요한 웹 도구를 주제별로 모았습니다.">
 <meta name="keywords" content="스킬 모음, 스킬모음, AI 스킬 모음, 에이전트 스킬, Claude Code 스킬, 클로드 스킬, Codex 스킬, MCP 모음, 스킬 순위, 스킬 아카이브">
@@ -536,6 +538,7 @@ a.chip:hover,.post a.rb:hover,.rrow a.rb:hover{transform:translateY(-1px)}
   radial-gradient(20% 90% at 66% 120%,color-mix(in srgb,var(--glow) 80%,transparent) 0%,transparent 70%)}
 /* 맨 위에서 더 끌어올릴 때 배너 빛이 위로 이어져 보이게 */
 body{position:relative}
+@media (max-width:900px){body::before{height:200vh}}
 body::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100vh;pointer-events:none;background:radial-gradient(42vw 442px at 92% calc(100% - 88px),var(--hero-glow,transparent) 0%,transparent 70%),#08090a;transition:background .7s}
 :root[data-theme="dark"] body::before{background:radial-gradient(42vw 442px at 92% calc(100% - 88px),var(--hero-glow,transparent) 0%,transparent 70%),#0b0c0e}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body::before{background:radial-gradient(42vw 442px at 92% calc(100% - 88px),var(--hero-glow,transparent) 0%,transparent 70%),#0b0c0e}}
