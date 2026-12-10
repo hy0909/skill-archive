@@ -103,7 +103,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:600;color:var(--ink);margin:0;
 .side{display:flex;flex-direction:column;gap:30px;padding-right:4px}
 #nav-role a{gap:6px;padding-block:3px}
 @media (min-width:901px){#nav-role{flex-direction:row;flex-wrap:wrap;gap:6px;padding-left:10px}#nav-role a{padding:0}}
-#nav-topic .navgroup a{padding-block:8px}
+#nav-topic .navgroup a{padding-block:6px}
 /* 데스크톱: 오른쪽 목록은 페이지 스크롤(창 오른쪽 스크롤바 하나), 왼쪽 사이드바는 화면에 고정된 채 따로 스크롤된다.
    사이드바 스크롤바는 평소 숨기고 마우스를 올렸을 때만 얇게 보인다. 끝까지 내려도 페이지가 따라 움직이지 않는다 */
 @media (min-width:901px){
@@ -129,7 +129,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:600;color:var(--ink);margin:0;
 .navgroup h2{font:600 12px/1.4 var(--f-body);--ls:.04em;letter-spacing:calc(var(--ls) - .01em);color:var(--faint);margin:0 0 6px 10px;font-family:var(--f-body)}
 .topicgroups{display:flex;flex-direction:column;gap:32px}
 @media (min-width:901px){.layout>.side{padding-right:18px;margin-right:-14px;scrollbar-gutter:stable}}
-@media (min-width:901px){.layout>main{padding-left:10px}main .post,main .rrow{padding-left:0}main>.pagehead{margin-top:0;margin-bottom:37px}#feed .rows:has(>.rrow){padding-top:10px}#feed .rows:has(>.post){padding-top:7px}#nav-topic{margin-top:12px}#nav-topic .navgroup li+li{margin-top:-2px}}
+@media (min-width:901px){.layout>main{padding-left:10px}main .post,main .rrow{padding-left:0}main>.pagehead{margin-top:0;margin-bottom:37px}#feed .rows:has(>.rrow){padding-top:2px}#feed .rows:has(>.post){padding-top:0;margin-top:-1px}#nav-topic{margin-top:8px}#nav-topic .navgroup li+li{margin-top:-2px}}
 .navgroup ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1px}
 .navgroup a{display:flex;align-items:center;gap:8px;padding:5px 10px;border-radius:8px;font:500 16px/1.4 var(--f-body);color:var(--body);text-decoration:none}
 .navgroup a:hover{background:var(--surface-soft);color:var(--ink)}
@@ -248,7 +248,7 @@ a.rb:hover{filter:brightness(.96)}
 .viewtabs a[aria-current="page"]{color:var(--ink)}
 .viewtabs i{width:1px;height:.9em;font-size:clamp(28px,3.4vw,40px);background:var(--hairline)}
 .feedhead p{margin:0;font-size:17px;color:var(--muted);max-width:36em}
-.post{position:relative;z-index:0;padding:22px 0 22px 4px;border-bottom:0;display:grid;grid-template-columns:minmax(0,1fr) 208px;gap:8px 32px}
+.post{position:relative;z-index:0;padding:26px 0 26px 4px;border-bottom:0;display:grid;grid-template-columns:minmax(0,1fr) 208px;gap:8px 32px}
 .thumb{grid-column:2;grid-row:1;width:208px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--surface-card);position:relative;align-self:center}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .thumb .th-ic{display:none}
@@ -282,7 +282,7 @@ a.rb:hover{filter:brightness(.96)}
 .post h2 a{color:inherit;text-decoration:none}
 /* 글 어디를 눌러도 스킬 링크로 간다. 마우스를 올리면 밑선 안쪽에 바탕이 깔린다(밑선은 직선 그대로) */
 .post h2 a::after{content:"";position:absolute;inset:0;z-index:1}
-.post::before{content:"";position:absolute;inset:4px -14px 5px -10px;z-index:-1;border-radius:14px;background:transparent;transition:background .15s}
+.post::before{content:"";position:absolute;inset:12px -14px 13px -10px;z-index:-1;border-radius:14px;background:transparent;transition:background .15s}
 .post:hover::before{background:var(--surface-soft)}
 .post .tags,.post .thumb{position:relative;z-index:2}
 
@@ -292,7 +292,7 @@ a.rb:hover{filter:brightness(.96)}
 .post .body{grid-column:1;grid-row:1;align-self:center;min-width:0;display:flex;flex-direction:column;gap:14px}
 .post .desc,.rrow .desc{margin:0;font-size:16px;line-height:1.45;color:color-mix(in srgb,var(--body) 86%,var(--canvas));max-width:40em}
 .post .desc,.rrow .desc{font-weight:600}
-@media (max-width:640px){.post,.rrow{padding-top:26px;padding-bottom:26px}}
+@media (max-width:640px){.post,.rrow{padding-top:30px;padding-bottom:30px}}
 @media (max-width:640px){.post .tags>:nth-child(n+5),.rrow .tags>:nth-child(n+5){display:none}}
 .fragment{display:flex;align-items:flex-start;gap:5px;background:none;border-radius:0;padding:0;font-size:15px;line-height:1.55;color:var(--faint);max-width:40em}
 .fragment .tip{flex:none;width:14px;height:14px;margin-top:2px;color:var(--faint)}
@@ -350,9 +350,9 @@ a.chip{text-decoration:none}a.chip:hover{color:var(--ink);background:var(--surfa
 .pd:hover h2{text-decoration:underline;text-underline-offset:4px}
 .rows{border-top:0}
 .ranktabs a{height:32px;padding:0 14px;font-size:14px}
-.rrow{position:relative;z-index:0;display:grid;grid-template-columns:52px minmax(0,1fr) 180px;align-items:center;gap:20px;padding:22px 0 22px 4px;border-bottom:0}
+.rrow{position:relative;z-index:0;display:grid;grid-template-columns:52px minmax(0,1fr) 180px;align-items:center;gap:20px;padding:26px 0 26px 4px;border-bottom:0}
 /* 밑선은 곧은 직선 그대로, 마우스를 올리면 그 안쪽에만 둥근 바탕이 깔린다 */
-.rrow::before{content:"";position:absolute;inset:3px -14px 4px -10px;z-index:-1;border-radius:12px;background:transparent;transition:background .15s}
+.rrow::before{content:"";position:absolute;inset:11px -14px 12px -10px;z-index:-1;border-radius:12px;background:transparent;transition:background .15s}
 .rrow:hover::before{background:var(--surface-soft)}
 .rrow .meta2{display:flex;flex-wrap:wrap;align-items:center;gap:2px 0;margin-top:4px;font:400 12.5px/1.4 var(--f-body);color:var(--faint)}
 .rrow .meta2 .owner{margin:0}
