@@ -385,9 +385,9 @@ a.chip{text-decoration:none}a.chip:hover{color:var(--ink);background:var(--surfa
 .rec{display:inline-flex;align-items:center;vertical-align:middle;height:20px;padding:0 7px;margin-left:8px;border-radius:5px;font:600 11.5px/1 var(--f-body);background:var(--rec-bg);color:var(--rec-fg);--ls:0px;letter-spacing:calc(var(--ls) - .01em)}
 .rank .rec{height:18px;padding:0 6px;margin-left:6px;font-size:11.5px}
 /* 추천: 검정 바탕(다크 모드는 흰 바탕) + 엄지 아이콘. 다른 태그와 달리 유일하게 진한 바탕·아이콘을 가진다 */
-.rec,.rank .rec{gap:2px;height:18px;padding:0 6px;margin-left:7px;border-radius:4px;font:700 10.5px/1 "Pretendard Variable",Pretendard,var(--f-body);background:var(--primary);color:var(--on-primary)}
+.rec,.rank .rec{gap:2px;height:18px;padding:0 6px .5px;margin-left:7px;border-radius:4px;font:700 10.5px/1 "Pretendard Variable",Pretendard,var(--f-body);background:var(--primary);color:var(--on-primary)}
 .rec svg{width:10px;height:10px;flex:none}
-.top{display:inline-flex;align-items:center;vertical-align:middle;gap:2px;height:18px;padding:0 6px;margin-left:4px;border-radius:4px;font:700 10.5px/1 var(--f-body);background:transparent;color:var(--faint);box-shadow:inset 0 0 0 1px #d4d4d8;white-space:nowrap}
+.top{display:inline-flex;align-items:center;vertical-align:middle;gap:2px;height:18px;padding:0 5.5px .5px 6px;margin-left:4px;border-radius:4px;font:700 10.5px/1 var(--f-body);background:transparent;color:var(--faint);box-shadow:inset 0 0 0 1px #d4d4d8;white-space:nowrap}
 .top svg{width:10px;height:10px;flex:none;color:#E9A100}
 h2>.top:first-of-type:not(.rec+.top){margin-left:9px}
 .rank .top,.rrow .top{display:none!important}
@@ -535,6 +535,13 @@ a.chip:hover,.post a.rb:hover,.rrow a.rb:hover{transform:translateY(-1px)}
 .hero{position:relative;margin-top:calc(-1 * var(--nav-h,65px));height:calc(230px + var(--nav-h,65px));overflow:hidden;background:#08090a;color:#fff;isolation:isolate}
 .hero-slide{position:absolute;inset:0;display:block;text-decoration:none;color:inherit;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility .7s}
 .hero-slide.on{opacity:1;visibility:visible}
+.hero{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}.hero.dragging{cursor:grabbing}
+.hero-slide .tx{will-change:transform}
+.hero.dragging .hero-slide.on .tx{transition:none}
+.hero-slide.on .tx{transition:transform .35s ease,opacity .35s ease}
+.hero-slide.in-l.on .tx{animation:heroInL .45s ease both}.hero-slide.in-r.on .tx{animation:heroInR .45s ease both}
+@keyframes heroInL{from{transform:translateX(-48px);opacity:0}to{transform:none;opacity:1}}
+@keyframes heroInR{from{transform:translateX(48px);opacity:0}to{transform:none;opacity:1}}
 .hero-slide::before{content:"";position:absolute;inset:0;z-index:-1;background:
   radial-gradient(42% 150% at 92% -30%,var(--glow) 0%,transparent 70%),
   radial-gradient(20% 90% at 66% 120%,color-mix(in srgb,var(--glow) 80%,transparent) 0%,transparent 70%)}
@@ -672,7 +679,9 @@ pm:`<svg viewBox="0 0 24 24"><rect x="4.5" y="4" width="15" height="17.5" rx="2.
 mkt:`<svg viewBox="0 0 24 24"><path d="M6.5 9.2 16.6 4.4a1.1 1.1 0 0 1 1.6 1v13.2a1.1 1.1 0 0 1-1.6 1L6.5 14.8z" fill="#F7735F"/><rect x="2.8" y="8.6" width="5.2" height="6.8" rx="1.8" fill="#FDBA4D"/><path d="M7.4 14.6 8.9 19.4a1.3 1.3 0 0 0 1.2.9h.5a1 1 0 0 0 1-1.3l-1.2-3.8z" fill="#A7B3C4"/><path d="M20.6 9.6v4.8" stroke="#F7735F" stroke-width="1.8" stroke-linecap="round"/></svg>`};
 const roleName=id=>ROLES.find(r=>r.id===id).name;
 let src="all",rankRole="all",lastList="#all",pin=null;
-let listSort=(()=>{try{const v=localStorage.getItem("listSort");return ["star","less","rec","new","old"].includes(v)?v:"star"}catch(e){return "star"}})();
+// 처음 온 사람은 스타 많은 순, 다시 온 사람은 최근 등록순. 이번 방문 중 고른 정렬은 새로고침해도 유지.
+const DEF_SORT=(()=>{try{const seen=localStorage.getItem("visited");if(!seen)localStorage.setItem("visited","1");return seen?"new":"star"}catch(e){return "star"}})();
+let listSort=(()=>{try{const v=sessionStorage.getItem("listSort");return ["star","less","rec","new","old"].includes(v)?v:DEF_SORT}catch(e){return DEF_SORT}})();
 const RT=[{id:"all",name:"전체"},...ROLES];
 const ranked=role=>ITEMS.filter(x=>x.s!=null&&(role==="all"||x.r[role]));
 // 출처 탭(전체/GitHub/웹사이트) 조건. 목록·순위 화면이 같이 씀
@@ -809,7 +818,7 @@ addEventListener("popstate",e=>{const st=e.state||{};popping=true;setTimeout(()=
   render();if(typeof st.y==="number")requestAnimationFrame(()=>scrollTo({top:st.y,behavior:"auto"}))});
 addEventListener("hashchange",()=>{if(popping)return;render();const b=matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";$("main").scrollTo({top:0,behavior:b});scrollTo({top:0,behavior:b})});
 $("#bar").addEventListener("click",e=>{const b=e.target.closest("[data-src]");if(b){src=b.dataset.src;render()}});
-function resetDefaults(){src="all";pin=null;const q=$("#q");if(q)q.value="";listSort="star";try{localStorage.setItem("listSort","star")}catch(_){}}
+function resetDefaults(){src="all";pin=null;const q=$("#q");if(q)q.value="";listSort=DEF_SORT;try{sessionStorage.removeItem("listSort")}catch(_){}}
 document.querySelectorAll("#vt-list,#vt-rank,.topnav .wordmark").forEach(a=>a.addEventListener("click",()=>{resetDefaults();const to=a.id==="vt-rank"?"#rank":"#all";if(location.hash===to)render();document.querySelector(".layout>.side")?.scrollTo({top:0})}));
 $("#q").addEventListener("input",()=>{pin=null;bannerQ=null;if(parseHash()?.type==="rank")location.hash="#all";render()});
 $("#rank-tabs").addEventListener("click",e=>{const b=e.target.closest("[data-rr]");if(b){rankRole=b.dataset.rr;renderRank()}});
@@ -817,7 +826,7 @@ const ddOpen=(open,focusSel)=>{const dd=$("#bar .dd");if(!dd)return;const b=dd.q
   l.hidden=!open;b.setAttribute("aria-expanded",open);if(open&&focusSel)(l.querySelector('[aria-selected="true"]')||l.firstElementChild).focus()};
 const ddPick=v=>{ddOpen(false);const sel=parseHash();
   if(sel&&sel.type==="rank"){location.hash=rankHref(sel.id,v);return}
-  listSort=v;try{localStorage.setItem("listSort",listSort)}catch(_){}render();$("#sort")?.focus()};
+  listSort=v;try{sessionStorage.setItem("listSort",listSort)}catch(_){}render();$("#sort")?.focus()};
 $("#bar").addEventListener("click",e=>{if(e.target.closest(".dd-btn")){ddOpen($("#bar .dd-list").hidden,false);return}
   const o=e.target.closest(".dd-list [data-v]");if(o)ddPick(o.dataset.v)});
 $("#bar").addEventListener("keydown",e=>{const dd=e.target.closest(".dd");if(!dd)return;const l=dd.querySelector(".dd-list");
@@ -865,6 +874,19 @@ render();
   const pause=on=>box.classList.toggle("paused",on);
   box.addEventListener("mouseenter",()=>pause(true));box.addEventListener("mouseleave",()=>pause(false));
   box.addEventListener("focusin",()=>pause(true));box.addEventListener("focusout",()=>pause(false));
+  sl.forEach(a=>{a.setAttribute("draggable","false");a.querySelectorAll("img").forEach(m=>m.setAttribute("draggable","false"))});
+  let sx=null,sy=0,dx=0,moved=false,pid=null;
+  const tx=()=>sl[i].querySelector(".tx");
+  const go=(k,dir)=>{sl.forEach(e=>e.classList.remove("in-l","in-r"));const n=(k+N)%N;sl[n].classList.add(dir>0?"in-r":"in-l");show(n);setTimeout(()=>sl[n].classList.remove("in-l","in-r"),500)};
+  box.addEventListener("pointerdown",e=>{if(e.button!==0||e.target.closest(".hero-ctl"))return;sx=e.clientX;sy=e.clientY;dx=0;moved=false;pid=e.pointerId});
+  box.addEventListener("pointermove",e=>{if(sx===null||e.pointerId!==pid)return;dx=e.clientX-sx;
+    if(!moved){if(Math.abs(dx)<6)return;if(Math.abs(e.clientY-sy)>Math.abs(dx)){sx=null;return}moved=true;box.classList.add("dragging");pause(true);try{box.setPointerCapture(pid)}catch(_){}}
+    const t=tx();if(t){t.style.transform=`translateX(${dx*.6}px)`;t.style.opacity=String(Math.max(.3,1-Math.abs(dx)/400))}});
+  const end=e=>{if(sx===null)return;sx=null;if(!moved)return;box.classList.remove("dragging");const t=tx();if(t){t.style.transform="";t.style.opacity=""}
+    if(Math.abs(dx)>50)go(dx<0?i+1:i-1,dx<0?1:-1);if(!box.matches(":hover"))pause(false)};
+  box.addEventListener("pointerup",end);box.addEventListener("pointercancel",end);
+  box.addEventListener("click",e=>{if(moved){e.preventDefault();e.stopImmediatePropagation();moved=false}},true);
+  bars.forEach((b,n)=>b.addEventListener("click",()=>sl.forEach(e=>e.classList.remove("in-l","in-r"))));
   show(0);
 })();
 
