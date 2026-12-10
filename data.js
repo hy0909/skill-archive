@@ -22,11 +22,11 @@ const ROLES=[
   {id:"mkt",name:"마케터",desc:"랜딩 페이지, 배너, 콘텐츠 비주얼을 만들 때 쓰는 것"}
 ];
 const ITEMS=[
-  {n:"nextlevelbuilder/ui-ux-pro-max-skill",t:"sk",s:161416,l:"Python",
+  {n:"nextlevelbuilder/ui-ux-pro-max-skill",t:"ux",s:161416,l:"Python",
    d:"웹·앱 화면을 만들 때 스타일, 색 조합, 폰트 짝, UX 가이드를 찾아 골라 주는 스킬.",
    tags:["claude-code","cursor","ui-design","landing-page"],
    r:{dsn:"스타일·색 조합·폰트 짝 후보를 뽑아 시안 방향을 빠르게 정한다.",dev:"화면 코드를 짤 때 스타일과 색 조합을 정해 준다.",mkt:"랜딩 페이지 시안을 빠르게 뽑을 때 쓴다.",pm:"화면 기획 단계에서 참고할 UX 가이드가 들어 있다."}},
-  {n:"pbakaus/impeccable",t:"sk",s:124307,l:"Rust",
+  {n:"pbakaus/impeccable",t:"ux",s:124307,l:"Rust",
    d:"코딩 에이전트용 디자인 어휘 모음. 다듬기·비평·점검 명령으로 AI 티 나는 화면을 내보내기 전에 걸러 낸다.",
    tags:["agent-skills","design","anti-slop"],
    r:{dsn:"AI가 만든 화면에서 어색한 패턴을 걸러 내고 다듬는 기준으로 쓴다.",dev:"만든 화면을 에이전트에게 다시 다듬게 할 때 쓴다.",pm:"결과물 비평·점검 명령을 검토 기준으로 쓸 수 있다."}},
@@ -709,7 +709,7 @@ const ITEMS=[
    d:"Roblox Studio에서 도는 게임을 AI가 디버그하고 플레이테스트를 조작하도록 연결하는 MCP 서버다. 스크린샷, 로그, 프로파일링 결과도 가져온다.",
    tags:["roblox","mcp","playtest"],
    r:{dev:"서버와 클라이언트 실행 환경에서 Luau 코드를 돌려 버그를 찾는다."}},
-  {n:"google-labs-code/design.md",t:"ds",s:29816,l:"TypeScript",
+  {n:"google-labs-code/design.md",t:"ux",s:29816,l:"TypeScript",
    d:"디자인 시스템을 코딩 에이전트에게 알려 주는 문서 형식. DESIGN.md 파일 하나로 브랜드 규칙을 계속 기억하게 한다.",
    tags:["design-system","spec"],
    r:{dsn:"디자인 시스템 규칙을 에이전트가 읽는 문서로 정리한다.",dev:"에이전트가 화면을 만들 때 디자인 규칙을 지키게 한다.",pm:"브랜드·화면 규칙을 문서 한 장으로 정리하는 틀로 쓴다.",mkt:"채널마다 브랜드 톤을 똑같이 맞출 때 기준 문서가 된다."}},
