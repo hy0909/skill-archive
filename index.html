@@ -67,10 +67,10 @@ h1,h2,h3{font-family:var(--f-display);font-weight:600;color:var(--ink);margin:0;
 .topnav .inner{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .wordmark{font-family:"Cal Sans",var(--f-display);font-size:22px;letter-spacing:0;color:var(--ink);text-decoration:none;white-space:nowrap}
 
-/* 12칼럼 그리드: 사이드바 4칸, 본문 8칸 (1440px 기준 칸 너비 약 93px, 칸 사이 24px) */
+/* 12칼럼 그리드: 사이드바 3칸, 본문 9칸 (1440px 기준 칸 너비 약 93px, 칸 사이 24px) */
 .layout{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;padding-block:48px 96px}
-.layout>.side{grid-column:1/span 4}
-.layout>main{grid-column:5/span 8;padding-left:clamp(0px,2vw,32px)}
+.layout>.side{grid-column:1/span 3}
+.layout>main{grid-column:4/span 9;padding-left:clamp(0px,2vw,32px)}
 @media (max-width:1200px) and (min-width:901px){.layout>.side{grid-column:1/span 4}.layout>main{grid-column:5/span 8;padding-left:0}}
 .layout>*{min-width:0}
 @media (max-width:900px){.layout{grid-template-columns:1fr;gap:24px;padding-block:24px 64px}.layout>.side,.layout>main{grid-column:1;padding-left:0}}
