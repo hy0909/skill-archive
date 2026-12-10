@@ -89,6 +89,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:600;color:var(--ink);margin:0;
 /* 왼쪽 사이드바 */
 .side{display:flex;flex-direction:column;gap:22px;padding-right:4px}
 #nav-role a{gap:6px;padding-block:3px}
+@media (min-width:901px){#nav-role{flex-direction:row;flex-wrap:wrap;gap:6px;padding-left:10px}#nav-role a{padding:0}}
 #nav-topic .navgroup a{padding-block:4px}
 /* 데스크톱: 오른쪽 목록은 페이지 스크롤(창 오른쪽 스크롤바 하나), 왼쪽 사이드바는 화면에 고정된 채 따로 스크롤된다.
    사이드바 스크롤바는 평소 숨기고 마우스를 올렸을 때만 얇게 보인다. 끝까지 내려도 페이지가 따라 움직이지 않는다 */
