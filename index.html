@@ -130,6 +130,7 @@ a.rb:hover{filter:brightness(.96)}
 .tabs button,.tabs a{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;border:1px solid var(--hairline);background:var(--canvas);color:var(--muted);font:500 12.5px/1 var(--f-body);cursor:pointer;text-decoration:none;white-space:nowrap}
 .tabs button:hover,.tabs a:hover{color:var(--ink)}
 .tabs [aria-pressed="true"],.tabs [aria-current="true"],.tabs [aria-pressed="true"]:hover,.tabs [aria-current="true"]:hover{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.pcount{margin-left:10px;font:500 14px/1 var(--f-body);letter-spacing:0;color:var(--faint);vertical-align:.35em}
 .pagetitle{font:800 clamp(28px,3.4vw,40px)/1.1 "Pretendard Variable",Pretendard,var(--f-body);letter-spacing:-1px;color:var(--ink);margin:0}
 .pagehead{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;margin:0 0 20px}
 .headctl{display:flex;align-items:center;gap:10px;flex:none}
@@ -279,7 +280,7 @@ a.chip{text-decoration:none}a.chip:hover{color:var(--ink);background:var(--surfa
 .chip{font:500 11px/1.4 var(--f-body);background:var(--surface-card);color:var(--body);border-radius:999px;padding:2px 8px}
 .post .tags,.rrow .tags{gap:5px}
 .post .tags .rb,.rrow .tags .rb{height:22px;padding:0 8px;border-radius:5px;font-size:12px}
-.rb.L{gap:5px;height:30px;padding:0 11px 0 8px;border-radius:8px;font-size:15px}
+.rb.L{flex:1;min-width:0;gap:5px;height:30px;padding:0 11px 0 8px;border-radius:8px;font-size:15px}
 .ri{width:18px;height:18px;flex:none;display:inline-flex}
 .ri svg{width:100%;height:100%}
 .post h2,.rrow h2{display:flex;flex-wrap:wrap;align-items:center;row-gap:4px}
@@ -427,7 +428,7 @@ a.chip:hover,.post a.rb:hover,.rrow a.rb:hover{transform:translateY(-1px)}
 /* 로고 왼쪽 끝을 사이드바 글자 시작(항목 안쪽 여백 10px)에 맞춘다 */
 @media (min-width:901px){.brand{padding-left:10px}}
 .mainnav{display:flex;align-items:center;gap:24px}
-.mainnav a{font:700 19px/1 "Pretendard Variable",Pretendard,var(--f-body);color:#949494;text-decoration:none;padding:6px 0;position:relative}
+.mainnav a{font:800 19px/1 "Pretendard Variable",Pretendard,var(--f-body);color:#949494;text-decoration:none;padding:6px 0;position:relative}
 .mainnav a:hover{color:var(--body)}
 .mainnav a[aria-current="page"]{color:var(--ink)}
 .mainnav a[aria-current="page"]::after{content:"";position:absolute;left:0;right:0;bottom:-19px;height:2px;background:var(--ink)}
@@ -551,6 +552,7 @@ function rankPage(role,sort){
   const rows=list.slice(usePod?3:0).map((x,i)=>{const t=topicOf(x.t);const no=i+(usePod?4:1);
     return `<div class="rrow"><span class="no">${no}</span><div class="rbody"><h2><a href="${ghHref(x)}" target="_blank" rel="noopener">${esc(shortName(x))}</a>${recB(x)}</h2><p class="desc">${esc(x.d)}${noteHtml(x)}</p>${useHtml(x,role)}${tagsHtml(x)}${(sort==="new"||sort==="old")&&x.added?`<span class="added">${fmtDate(x.added)} 등록</span>`:""}</div><div class="meter"><span class="st">${STAR}${fmt(x.s)}</span><div class="bar"><i style="width:${Math.max(2,Math.round(x.s/top*100))}%"></i></div></div></div>`}).join("");
   $("#feed").innerHTML=(usePod?`<div class="podium">${pod}</div>`:"")+`<div class="rows">${rows||`<p class="empty">맞는 항목이 없습니다.</p>`}</div>`;
+  $("#pcount").textContent=list.length+"개";
 }
 
 // 언어 태그: 언어가 없거나 "웹"인 웹사이트 항목은 "웹사이트"로 묶는다
@@ -599,19 +601,20 @@ function render(){
   const base=ITEMS.filter(x=>match(x,q)&&srcOk(x));
   document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.src===src));
   const cur=(t,id)=>sel?(sel.type===t&&sel.id===id):(t==="all");
-  const tli=t=>`<li><a href="#topic-${t.id}" aria-current="${cur("topic",t.id)}">${t.name}<span class="n">${base.filter(x=>inT(x,t.id)).length}</span></a></li>`;
-  $("#nav-all").innerHTML=`<nav class="navgroup" aria-label="전체"><ul><li><a href="#all" aria-current="${cur("all")}">전체<span class="n">${base.length}</span></a></li></ul></nav>`;
+  const tli=t=>`<li><a href="#topic-${t.id}" aria-current="${cur("topic",t.id)}">${t.name}</a></li>`;
+  $("#nav-all").innerHTML=`<nav class="navgroup" aria-label="전체"><ul><li><a href="#all" aria-current="${cur("all")}">전체</a></li></ul></nav>`;
   $("#nav-topic").innerHTML=    TOPIC_GROUPS.map(g=>`<nav class="navgroup" aria-label="${g.name}"><h2>${g.name}</h2><ul>${g.ids.map(id=>tli(topicOf(id))).join("")}</ul></nav>`).join("");
   const onRank=sel&&sel.type==="rank";
   $("#nav-role").innerHTML=ROLES.map(r=>{const on=onRank?sel.id===r.id:cur("role",r.id);
     const href=onRank?rankHref(on?"all":r.id,sel.sort):(on?"#all":"#role-"+r.id);
-    return `<li><a href="${href}" aria-current="${on}"><span class="rb L ${r.id}"><span class="ri" aria-hidden="true">${RICON[r.id]}</span>${r.name}</span><span class="n">${(onRank?ranked(r.id):base.filter(x=>x.r[r.id])).length}</span></a></li>`}).join("");
+    return `<li><a href="${href}" aria-current="${on}"><span class="rb L ${r.id}"><span class="ri" aria-hidden="true">${RICON[r.id]}</span>${r.name}</span></a></li>`}).join("");
   const isRank=sel&&sel.type==="rank";
   // 목록 ↔ 순위로 바뀌면 왼쪽 영역 스크롤도 맨 위로
   if(document.body.dataset.view&&document.body.dataset.view!==(isRank?"rank":"list")){const sd=$(".layout>.side");if(sd)sd.scrollTop=0}
   document.body.dataset.view=isRank?"rank":"list";
   // 목록 제목은 왼쪽에서 고른 카테고리 이름을 따른다 (전체 / 주제 / 직군)
   $("#ptitle").textContent=isRank?"순위":sel&&sel.type==="topic"?topicOf(sel.id).name:sel&&sel.type==="role"?roleName(sel.id):sel&&sel.type==="lang"?"#"+sel.id:"전체";
+  $("#ptitle").insertAdjacentHTML("beforeend",`<span class="pcount" id="pcount"></span>`);
   if(!isRank)lastList=location.hash||"#all";
   $("#vt-list").href=lastList;$("#vt-list").setAttribute("aria-current",isRank?"false":"page");$("#vt-rank").setAttribute("aria-current",isRank?"page":"false");
   if(isRank){rankRole=sel.id;renderRank();rankPage(sel.id,sel.sort);return}
@@ -626,6 +629,7 @@ function render(){
   $("#bar").innerHTML=barHtml(listSort,segHtml());
   items=sortList(items,listSort);
   $("#feed").innerHTML=`<div class="rows">${q?`<p class="qnote">“${esc(q)}” 검색 결과 ${items.length}개</p>`:""}${items.map(x=>post(x,role)).join("")||`<p class="empty">맞는 항목이 없습니다.</p>`}</div>`;
+  $("#pcount").textContent=items.length+"개";
 }
 addEventListener("hashchange",()=>{render();const b=matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";$("main").scrollTo({top:0,behavior:b});scrollTo({top:0,behavior:b})});
 $("#bar").addEventListener("click",e=>{const b=e.target.closest("[data-src]");if(b){src=b.dataset.src;render()}});
