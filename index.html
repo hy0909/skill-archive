@@ -66,8 +66,16 @@ h1,h2,h3{font-family:var(--f-display);font-weight:600;color:var(--ink);margin:0;
 @media (max-width:900px){.layout{grid-template-columns:1fr;gap:24px;padding-block:24px 64px}.layout>.side,.layout>main{grid-column:1;padding-left:0}}
 
 /* 왼쪽 사이드바 */
-/* 사이드바 안에 따로 스크롤을 두지 않는다. 화면보다 길면 페이지와 함께 내려가다 바닥이 보이면 멈춘다 */
-.side{position:sticky;top:var(--side-top,96px);align-self:start;display:flex;flex-direction:column;gap:20px;padding-right:4px}
+.side{display:flex;flex-direction:column;gap:20px;padding-right:4px}
+/* 데스크톱: 왼쪽 사이드바와 오른쪽 목록이 각자 스크롤된다. 마우스가 있는 쪽만 움직인다 */
+@media (min-width:901px){
+  html,body{height:100%}
+  body{display:flex;flex-direction:column;overflow:hidden}
+  .topnav{flex:none}
+  .layout{flex:1;min-height:0;width:100%;padding-block:0;grid-template-rows:minmax(0,1fr)}
+  .layout>.side,.layout>main{height:100%;overflow-y:auto;overscroll-behavior:contain;padding-top:40px;padding-bottom:48px}
+  .layout>.side{scrollbar-width:thin}
+}
 @media (max-width:900px){.side{position:static;max-height:none;overflow:visible;gap:16px;padding:0}}
 .field{display:flex;align-items:center;gap:10px;height:40px;border:1px solid var(--hairline);border-radius:8px;padding:0 12px;background:var(--canvas);color:var(--muted)}
 .field:focus-within{border-color:var(--ink);box-shadow:0 0 0 3px var(--hairline)}
@@ -197,7 +205,8 @@ a.rb:hover{filter:brightness(.96)}
 @media (max-width:640px){.rrow{grid-template-columns:36px minmax(0,1fr) auto;gap:12px;padding:18px 4px}.rrow .meter .bar{display:none}.rrow .no{font-size:22px}.rrow .st{font-size:16px}}
 
 footer{background:var(--surface-dark);color:var(--on-dark-soft);font-size:14px}
-footer .inner{padding-block:56px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
+footer{margin-top:64px;border-radius:12px}
+footer .foot-in{padding:40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
 footer .wordmark{color:var(--on-dark)}
 footer a{color:var(--on-dark);text-decoration:none}
 footer a:hover{text-decoration:underline}
@@ -239,15 +248,15 @@ footer small{display:block;margin-top:12px;font-size:13px;color:var(--on-dark-so
       <p id="lede"></p>
     </header>
     <div id="feed"></div>
-  </main>
-</div>
-
-<footer><div class="inner">
+    <footer><div class="foot-in">
   <div><span class="wordmark">Skill Archive</span><small>hy0909 · 스타 수는 2026-12-09 기준</small></div>
   <div class="cols">
     <div><b>링크</b><a href="https://github.com/hy0909/skill-archive" target="_blank" rel="noopener">저장소</a><a href="https://github.com/hy0909?tab=stars" target="_blank" rel="noopener">GitHub 스타</a></div>
   </div>
 </div></footer>
+  </main>
+</div>
+
 
 <script src="data.js"></script>
 <script>
@@ -331,11 +340,7 @@ function render(){
   $("#title").textContent=title;$("#title").hidden=!title;$("#lede").innerHTML=lede;$("#lede").hidden=!lede;$(".feedhead").hidden=!title&&!lede;
   $("#feed").innerHTML=items.map(x=>post(x,role)).join("")||`<p class="empty">맞는 항목이 없습니다.</p>`;
 }
-/* 사이드바가 화면보다 길면 아래쪽 끝에 맞춰 고정한다 */
-const side=$(".side");
-function fitSide(){const top=96,gap=24;const t=Math.min(top,innerHeight-side.offsetHeight-gap);document.documentElement.style.setProperty("--side-top",t+"px")}
-new ResizeObserver(fitSide).observe(side);addEventListener("resize",fitSide);
-addEventListener("hashchange",()=>{render();scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
+addEventListener("hashchange",()=>{render();const b=matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";$("main").scrollTo({top:0,behavior:b});scrollTo({top:0,behavior:b})});
 document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{src=b.dataset.src;render()}));
 $("#q").addEventListener("input",()=>{if(parseHash()?.type==="rank")location.hash="#all";render()});
 $("#rank-tabs").addEventListener("click",e=>{const b=e.target.closest("[data-rr]");if(b){rankRole=b.dataset.rr;renderRank()}});
