@@ -132,6 +132,7 @@ a.rb:hover{filter:brightness(.96)}
 .rb.pm{--rb-bg:var(--r-pm-bg);--rb-fg:var(--r-pm-fg)}
 .rb.mkt{--rb-bg:var(--r-mkt-bg);--rb-fg:var(--r-mkt-fg)}
 .rb.all{--rb-bg:var(--surface-card);--rb-fg:var(--ink)}
+.rb.L.all{padding:0 12px}
 #nav-all:empty{display:none}
 /* 스타 순위 */
 .tabs{display:flex;flex-wrap:wrap;gap:4px}
@@ -686,7 +687,7 @@ function render(){
   $("#nav-topic").innerHTML=    TOPIC_GROUPS.map(g=>`<nav class="navgroup" aria-label="${g.name}"><h2>${g.name}</h2><ul>${g.ids.map(id=>tli(topicOf(id))).join("")}</ul></nav>`).join("");
   const onRank=sel&&sel.type==="rank";
   const allOn=onRank?sel.id==="all":cur("all");
-  $("#nav-role").innerHTML=`<li><a href="${onRank?rankHref("all",sel.sort):"#all"}" aria-current="${allOn}"><span class="rb L all"><span class="ri" aria-hidden="true">${RICON.all}</span>전체</span></a></li>`+ROLES.map(r=>{const on=onRank?sel.id===r.id:cur("role",r.id);
+  $("#nav-role").innerHTML=`<li><a href="${onRank?rankHref("all",sel.sort):"#all"}" aria-current="${allOn}"><span class="rb L all">전체</span></a></li>`+ROLES.map(r=>{const on=onRank?sel.id===r.id:cur("role",r.id);
     const href=onRank?rankHref(on?"all":r.id,sel.sort):(on?"#all":"#role-"+r.id);
     return `<li><a href="${href}" aria-current="${on}"><span class="rb L ${r.id}"><span class="ri" aria-hidden="true">${RICON[r.id]}</span>${r.name}</span></a></li>`}).join("");
   const isRank=sel&&sel.type==="rank";
