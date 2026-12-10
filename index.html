@@ -507,6 +507,8 @@ let src="all",rankRole="all",lastList="#all";
 let listSort=(()=>{try{const v=localStorage.getItem("listSort");return ["star","less","rec","new","old"].includes(v)?v:"star"}catch(e){return "star"}})();
 const RT=[{id:"all",name:"전체"},...ROLES];
 const ranked=role=>ITEMS.filter(x=>x.s!=null&&(role==="all"||x.r[role]));
+// 출처 탭(전체/GitHub/웹사이트) 조건. 목록·순위 화면이 같이 씀
+const srcOk=x=>src==="all"||x.kind===src||(src==="site"&&!!x.site);
 const SORTS=[{id:"star",name:"스타 많은 순"},{id:"less",name:"스타 적은 순"},{id:"rec",name:"추천 먼저"},{id:"new",name:"최근 등록순"},{id:"old",name:"오래된 등록순"}];
 const sortOpts=cur=>SORTS.map(o=>`<option value="${o.id}"${o.id===cur?" selected":""}>${o.name}</option>`).join("");
 const sortList=(l,s)=>{const a=[...l];
@@ -527,8 +529,8 @@ const shortName=x=>x.sub||(x.kind==="repo"?x.n.split("/")[1]:x.n);
 const brief=x=>x.d.split(/(?<=[.다])\s/)[0].replace(/\.$/,"");
 const recB0=x=>x.rec?`<span class="rec">추천</span>`:"";
 // TOP 100: 전체 스타 수 상위 100개에 붙는 태그 (추천 태그 오른쪽)
-const TOP100=new Set(ITEMS.filter(x=>x.kind==="repo"&&x.s!=null).sort((a,b)=>b.s-a.s).slice(0,100));
-const recB=x=>recB0(x)+(TOP100.has(x)?`<span class="top">TOP 100</span>`:"");
+const TOP100=new Map(ITEMS.filter(x=>x.kind==="repo"&&x.s!=null).sort((a,b)=>b.s-a.s).slice(0,100).map((x,i)=>[x,i+1]));
+const recB=x=>recB0(x)+(TOP100.has(x)?`<span class="top" title="전체 스타 수 ${TOP100.get(x)}위">TOP ${TOP100.get(x)}</span>`:"");
 const noteHtml=x=>x.note?`<span class="note">${esc(x.note)}</span>`:"";
 const inT=(x,id)=>x.t===id||(x.also||[]).includes(id);
 const ghHref=x=>x.href||"https://github.com/"+x.n;
@@ -538,14 +540,14 @@ function renderRank(){
   $("#rank-more").href="#rank"+(rankRole==="all"?"":"-"+rankRole);
 }
 function rankPage(role,sort){
-  sort=sort||"star";const list=sortList(ranked(role),sort);const rn=role==="all"?"전체":roleName(role);const top=list[0]?list[0].s:1;
-  $("#bar").innerHTML=barHtml(sort);
+  sort=sort||"star";const list=sortList(ranked(role).filter(srcOk),sort);const rn=role==="all"?"전체":roleName(role);const top=list[0]?list[0].s:1;
+  $("#bar").innerHTML=barHtml(sort,segHtml());
   const own=x=>x.sub?x.n:x.n.split("/")[0];
   const usePod=false;
   const pod=!usePod?"":list.slice(0,3).map((x,i)=>`<a class="pd" href="${ghHref(x)}" target="_blank" rel="noopener"><span class="no">${i+1}</span><h2>${esc(shortName(x))}</h2><div class="ow">${esc(own(x))} · ${topicOf(x.t).name}</div><p>${esc(brief(x))}</p><div class="ft">${recB(x)}<span class="big">${STAR}${fmt(x.s)}</span></div></a>`).join("");
   const rows=list.slice(usePod?3:0).map((x,i)=>{const t=topicOf(x.t);const no=i+(usePod?4:1);
     return `<div class="rrow"><span class="no">${no}</span><div class="rbody"><h2><a href="${ghHref(x)}" target="_blank" rel="noopener">${esc(shortName(x))}</a>${recB(x)}</h2><p class="desc">${esc(x.d)}${noteHtml(x)}</p>${useHtml(x,role)}${tagsHtml(x)}${(sort==="new"||sort==="old")&&x.added?`<span class="added">${fmtDate(x.added)} 등록</span>`:""}</div><div class="meter"><span class="st">${STAR}${fmt(x.s)}</span><div class="bar"><i style="width:${Math.max(2,Math.round(x.s/top*100))}%"></i></div></div></div>`}).join("");
-  $("#feed").innerHTML=(usePod?`<div class="podium">${pod}</div>`:"")+`<div class="rows">${rows}</div>`;
+  $("#feed").innerHTML=(usePod?`<div class="podium">${pod}</div>`:"")+`<div class="rows">${rows||`<p class="empty">맞는 항목이 없습니다.</p>`}</div>`;
 }
 
 // 언어 태그: 언어가 없거나 "웹"인 웹사이트 항목은 "웹사이트"로 묶는다
@@ -591,7 +593,7 @@ function post(x,role){
 
 function render(){
   const sel=parseHash();const q=$("#q").value.trim();
-  const base=ITEMS.filter(x=>match(x,q)&&(src==="all"||x.kind===src||(src==="site"&&x.site)));
+  const base=ITEMS.filter(x=>match(x,q)&&srcOk(x));
   document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.src===src));
   const cur=(t,id)=>sel?(sel.type===t&&sel.id===id):(t==="all");
   const tli=t=>`<li><a href="#topic-${t.id}" aria-current="${cur("topic",t.id)}">${t.name}<span class="n">${base.filter(x=>inT(x,t.id)).length}</span></a></li>`;
