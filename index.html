@@ -398,7 +398,10 @@ footer small{display:block;margin-top:12px;font-size:13px;color:var(--on-dark-so
 @keyframes ri-check{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg) scale(1.08)}55%{transform:rotate(9deg)}80%{transform:rotate(-4deg)}}
 @keyframes ri-shout{0%,100%{transform:scale(1) rotate(0)}20%{transform:scale(1.15) rotate(-10deg)}40%{transform:scale(1.1) rotate(8deg)}60%{transform:scale(1.12) rotate(-6deg)}80%{transform:scale(1.05) rotate(3deg)}}
 .rb.L{transition:transform .2s ease}
-#nav-role a:hover .rb.L{transform:translateX(2px)}
+#nav-role a:hover,#nav-role a[aria-current="true"]{background:none}
+#nav-role .rb.L{transition:background-color .15s,box-shadow .15s,transform .15s}
+#nav-role a:hover .rb.L{background:color-mix(in srgb,var(--rb-bg),var(--rb-fg) 14%)}
+#nav-role a[aria-current="true"] .rb.L{background:color-mix(in srgb,var(--rb-bg),var(--rb-fg) 20%);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--rb-fg) 45%,transparent)}
 /* 사이드 메뉴·태그·칩 */
 .navgroup a,.rank li a,.chip,a.rb,.rb{transition:background-color .15s,color .15s,transform .15s}
 a.chip:hover,.post a.rb:hover,.rrow a.rb:hover{transform:translateY(-1px)}
