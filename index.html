@@ -288,7 +288,7 @@ a.rb:hover{filter:brightness(.96)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--frag-hover:#222326}}
 .post .owner{font:400 13px/1.4 var(--f-code);color:var(--faint);margin-top:4px;overflow-wrap:anywhere}
 .post .body{grid-column:1;grid-row:1;align-self:center;min-width:0;display:flex;flex-direction:column;gap:14px}
-.post .desc,.rrow .desc{margin:0;font-size:16px;line-height:1.45;color:var(--body);max-width:40em}
+.post .desc,.rrow .desc{margin:0;font-size:16px;line-height:1.45;color:color-mix(in srgb,var(--body) 72%,var(--canvas));max-width:40em}
 .post .desc,.rrow .desc{font-weight:600}
 @media (max-width:640px){.post,.rrow{padding-top:24px;padding-bottom:24px}}
 @media (max-width:640px){.post .tags>:nth-child(n+5),.rrow .tags>:nth-child(n+5){display:none}}
