@@ -451,7 +451,7 @@ a.chip:hover,.post a.rb:hover,.rrow a.rb:hover{transform:translateY(-1px)}
 @media (max-width:640px){#bar .seg button{padding:0 10px}}
 
 /* 메인 슬라이드 배너 (화면 전체 폭) */
-.hero{position:relative;height:200px;overflow:hidden;background:#111214;color:#fff;isolation:isolate}
+.hero{position:relative;margin-top:calc(-1 * var(--nav-h,65px));height:calc(200px + var(--nav-h,65px));overflow:hidden;background:#111214;color:#fff;isolation:isolate}
 .hero-slide{position:absolute;inset:0;display:block;text-decoration:none;color:inherit;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility .7s}
 .hero-slide.on{opacity:1;visibility:visible}
 .hero-slide::before{content:"";position:absolute;inset:0;z-index:-1;background:
@@ -481,27 +481,29 @@ a.chip:hover,.post a.rb:hover,.rrow a.rb:hover{transform:translateY(-1px)}
 :root[data-theme="dark"] .hero{background:#17181b;border-bottom:1px solid #26272b}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero{background:#17181b;border-bottom:1px solid #26272b}}
 @media (max-width:640px){
-  .hero{height:170px}
+  .hero{height:calc(170px + var(--nav-h,65px))}
   .hero-slide .go{display:none}
   .hero-slide strong{font-size:21px;white-space:normal;letter-spacing:-.4px}
   .hero-slide span.sub{font-size:15px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-  .hero-in{padding-bottom:24px}.hero-slide .tx{max-width:100%}.hero-ctl{bottom:auto;top:20px}.hero-ctl .bars button{width:20px}
+  .hero-in{padding-bottom:24px}.hero-slide .tx{max-width:100%}.hero-ctl{bottom:20px;top:auto}.hero-in{padding-bottom:52px}.hero-ctl .bars button{width:20px}
 }
 @media (prefers-reduced-motion:reduce){.hero-slide{transition:none}}
 
 /* 헤더: 검정 바탕 (라이트·다크 공통) */
-.topnav{background:rgba(13,14,16,.92);border-bottom-color:rgba(255,255,255,.08);color:#fff}
+.topnav{background:transparent;border-bottom-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;color:#fff;transition:background .25s,border-color .25s}
+.topnav.solid{background:rgba(13,14,16,.92);border-bottom-color:rgba(255,255,255,.08);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px)}
 .topnav .wordmark{color:#fff}
-.topnav .mainnav a{color:rgba(255,255,255,.38)}
+.topnav .mainnav a{color:rgba(255,255,255,.38);font-weight:500}
+.topnav .mainnav a[aria-current="page"]{font-weight:800}
 .topnav .mainnav a:hover{color:rgba(255,255,255,.75)}
 .topnav .mainnav a[aria-current="page"]{color:#fff}
-.topnav .field{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);color:rgba(255,255,255,.55)}
+.topnav .field{background:transparent;border-color:rgba(255,255,255,.12);color:rgba(255,255,255,.55)}
 .topnav .field:hover{border-color:rgba(255,255,255,.45)}
 .topnav .field:focus-within{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.12)}
 .topnav .field input{color:#fff}
 .topnav .field input::placeholder{color:rgba(255,255,255,.4)}
-.topnav .themebtn{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);color:rgba(255,255,255,.6)}
-.topnav .themebtn:hover{background:rgba(255,255,255,.12);color:#fff}
+.topnav .themebtn{background:transparent;border-color:rgba(255,255,255,.12);color:rgba(255,255,255,.6)}
+.topnav .themebtn:hover{background:transparent;border-color:rgba(255,255,255,.45);color:#fff}
 .hero{border-top:0}
 </style>
 </head>
@@ -727,6 +729,11 @@ themeBtn.addEventListener("click",()=>{const t=isDark()?"light":"dark";document.
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",syncTheme);syncTheme();
 render();
 
+(()=>{const nav=document.querySelector(".topnav"),hero=document.getElementById("hero");if(!nav||!hero)return;
+  const fit=()=>document.documentElement.style.setProperty("--nav-h",nav.offsetHeight+"px");
+  const solid=()=>nav.classList.toggle("solid",hero.getBoundingClientRect().bottom<=nav.offsetHeight+1);
+  fit();solid();addEventListener("resize",()=>{fit();solid()});addEventListener("scroll",solid,{passive:true});
+})();
 (()=>{const box=document.getElementById("hero");if(!box)return;
   const sl=[...box.querySelectorAll(".hero-slide")],ctl=document.getElementById("hero-ctl"),N=sl.length,pad=n=>String(n).padStart(2,"0");
   box.querySelectorAll(".hero-n").forEach(b=>b.textContent=ITEMS.length);
