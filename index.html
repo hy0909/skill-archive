@@ -120,7 +120,12 @@ a.rb:hover{filter:brightness(.96)}
 /* 오른쪽 글 목록 */
 .feedhead{padding-bottom:28px;border-bottom:1px solid var(--hairline)}
 .feedhead .crumb{font:500 13px/1.4 var(--f-body);color:var(--muted);display:flex;align-items:center;gap:8px}
-.feedhead h1{font-size:clamp(34px,4.4vw,48px);line-height:1.1;letter-spacing:0;margin:10px 0 12px}
+.feedhead h1{font-size:clamp(24px,2.6vw,30px);line-height:1.2;letter-spacing:0;margin:8px 0 10px}
+.viewtabs{display:flex;align-items:center;gap:18px;margin-bottom:28px}
+.viewtabs a{font:800 clamp(28px,3.4vw,40px)/1.1 "Pretendard Variable",Pretendard,var(--f-body);letter-spacing:-1px;color:var(--surface-strong);text-decoration:none}
+.viewtabs a:hover{color:var(--muted)}
+.viewtabs a[aria-current="page"]{color:var(--ink)}
+.viewtabs i{width:1px;height:.9em;font-size:clamp(28px,3.4vw,40px);background:var(--hairline)}
 .feedhead p{margin:0;font-size:17px;color:var(--muted);max-width:36em}
 .post{padding:32px 0;border-bottom:1px solid var(--hairline);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 32px}
 .post .meta{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font:500 13px/1.4 var(--f-body);color:var(--muted)}
@@ -140,12 +145,27 @@ a.rb:hover{filter:brightness(.96)}
 .post .links{grid-column:2;grid-row:2/4;display:flex;flex-direction:column;gap:8px;align-self:start;padding-top:4px}
 @media (max-width:640px){.post{grid-template-columns:1fr}.post .links{grid-column:1;grid-row:auto;flex-direction:row}}
 .empty{padding:64px 0;color:var(--muted)}
-.ranktabs{margin:24px 0 8px}
+.ranktabs{margin:24px 0 20px}
+.podium{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px;margin-bottom:12px}
+.pd{position:relative;padding:24px;min-height:250px;display:flex;flex-direction:column;color:#111;text-decoration:none}
+.pd:nth-child(1){background:#5865F2;color:#fff}.pd:nth-child(2){background:#57F287}.pd:nth-child(3){background:#FEE75C}
+.pd:nth-child(1) h2{color:#fff}.pd:nth-child(1) .ow{color:rgba(255,255,255,.75)}.pd:nth-child(1) p{color:#fff}
+.pd .no{font:900 64px/1 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:-2px}
+.pd h2{font:800 24px/1.25 "Pretendard Variable",Pretendard,sans-serif;color:#111;margin:18px 0 4px;overflow-wrap:anywhere}
+.pd .ow{font:400 13px/1.4 var(--f-body);color:rgba(0,0,0,.62)}
+.pd p{font-size:15px;line-height:1.6;margin:12px 0 0;flex:1;color:#1f1f1f}
+.pd .ft{display:flex;justify-content:space-between;align-items:end;margin-top:16px}
+.pd .ft .rec{background:#111;color:#fff}.pd:nth-child(1) .ft .rec{background:#fff;color:#5865F2}
+.pd .big{font:800 26px/1 "Pretendard Variable",Pretendard,sans-serif;margin-left:auto}
+.pd:hover h2{text-decoration:underline;text-underline-offset:4px}
+.rows{border-top:2px solid var(--ink)}
 .ranktabs a{height:32px;padding:0 14px;font-size:14px}
-.rrow{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--hairline)}
-.rrow .no{font:600 18px/1 var(--f-code);color:var(--muted-soft);text-align:center}
+.rrow{display:grid;grid-template-columns:56px minmax(0,1fr) 200px 96px;align-items:center;gap:20px;padding:20px 4px;border-bottom:1px solid var(--hairline)}
+.rrow .no{font:900 28px/1 "Pretendard Variable",Pretendard,sans-serif;color:var(--ink);text-align:center}
+.bar{height:8px;background:var(--surface-strong)}.bar i{display:block;height:100%;background:#5865F2}
+.rrow .tp{display:block;margin-top:8px}
 .rrow.top .no{color:var(--ink)}
-.rrow h2{font:600 17px/1.35 var(--f-body);color:var(--ink);overflow-wrap:anywhere}
+.rrow h2{font:800 18px/1.35 "Pretendard Variable",Pretendard,var(--f-body);color:var(--ink);overflow-wrap:anywhere}
 .rrow h2 a{color:inherit;text-decoration:none}
 .rrow h2 a:hover{text-decoration:underline;text-underline-offset:3px}
 .rec{display:inline-flex;align-items:center;vertical-align:middle;height:20px;padding:0 7px;margin-left:8px;border-radius:5px;font:600 11.5px/1 var(--f-body);background:var(--rec-bg);color:var(--rec-fg);letter-spacing:0}
@@ -153,11 +173,12 @@ a.rb:hover{filter:brightness(.96)}
 .note{display:block;margin-top:4px;font-size:12.5px;line-height:1.5;color:var(--muted-soft)}
 .rrow .rd{margin:6px 0 0;font-size:14px;line-height:1.6;color:var(--body);max-width:40em}
 .rrow .owner{font:400 12.5px/1.4 var(--f-code);color:var(--muted);margin-top:2px}
-.rrow .tp{font:500 13px/1.4 var(--f-body);color:var(--muted);text-decoration:none;white-space:nowrap}
+.rrow .tp{font:500 12.5px/1.4 var(--f-body);color:var(--muted);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rrow .tp:hover{color:var(--ink)}
-.rrow .st{font:500 14px/1 var(--f-body);color:var(--ink);white-space:nowrap;min-width:72px;text-align:right}
+.rrow .st{font:800 20px/1 "Pretendard Variable",Pretendard,var(--f-body);color:var(--ink);white-space:nowrap;text-align:right}
 .rrow .st b{color:var(--star);font-weight:400;margin-right:4px}
-@media (max-width:640px){.rrow{grid-template-columns:32px minmax(0,1fr) auto;gap:12px}.rrow .tp{display:none}}
+@media (max-width:900px){.podium{grid-template-columns:1fr}.pd{min-height:0}.pd .no{font-size:44px}}
+@media (max-width:640px){.rrow{grid-template-columns:36px minmax(0,1fr) auto;gap:12px}.rrow .meter{display:none}.rrow .no{font-size:22px}.rrow .st{font-size:16px}}
 
 footer{background:var(--surface-dark);color:var(--on-dark-soft);font-size:14px}
 footer .inner{padding-block:56px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
@@ -197,6 +218,7 @@ footer small{display:block;margin-top:12px;color:var(--muted-soft)}
   </aside>
 
   <main>
+    <nav class="viewtabs" aria-label="보기"><a href="#all" id="vt-list">전체 보기</a><i aria-hidden="true"></i><a href="#rank" id="vt-rank">스킬 순위</a></nav>
     <header class="feedhead">
       <div class="crumb" id="crumb">스킬 아카이브</div>
       <h1 id="title">전체 글</h1>
@@ -220,7 +242,7 @@ const fmt=n=>n>=1000?(n/1000).toFixed(n>=100000?0:1).replace(/\.0$/,"")+"k":Stri
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const topicOf=id=>TOPICS.find(t=>t.id===id);
 const roleName=id=>ROLES.find(r=>r.id===id).name;
-let src="all",rankRole="all";
+let src="all",rankRole="all",lastList="#all";
 const RT=[{id:"all",name:"전체"},...ROLES];
 const ranked=role=>ITEMS.filter(x=>x.s!=null&&(role==="all"||x.r[role]));
 const shortName=x=>x.sub||(x.kind==="repo"?x.n.split("/")[1]:x.n);
@@ -235,12 +257,15 @@ function renderRank(){
   $("#rank-more").href="#rank"+(rankRole==="all"?"":"-"+rankRole);
 }
 function rankPage(role){
-  const list=ranked(role);const rn=role==="all"?"전체":roleName(role);
-  $("#crumb").textContent="스타 순위";$("#title").textContent=rn+" 스킬 순위";
-  $("#lede").textContent=`GitHub 스타가 많은 순서로 ${list.length}개를 줄 세웠습니다. 웹사이트는 스타가 없어 뺐습니다. 스타 수는 2026-12-09 기준입니다.`;
-  const tabs=`<div class="tabs ranktabs">${RT.map(r=>`<a href="#rank${r.id==="all"?"":"-"+r.id}" aria-current="${r.id===role}">${r.name}</a>`).join("")}</div>`;
-  $("#feed").innerHTML=tabs+list.map((x,i)=>{const o=x.sub?x.n:x.n.split("/")[0],nm=shortName(x);const t=topicOf(x.t);
-    return `<div class="rrow${i<3?" top":""}"><span class="no">${i+1}</span><div><h2><a href="${ghHref(x)}" target="_blank" rel="noopener">${esc(nm)}</a>${recB(x)}</h2><div class="owner">${esc(o)}</div><p class="rd">${esc(x.d)}${noteHtml(x)}</p></div><a class="tp" href="#topic-${x.t}">${t.name}</a><span class="st"><b>★</b>${fmt(x.s)}</span></div>`}).join("");
+  const list=ranked(role);const rn=role==="all"?"전체":roleName(role);const top=list[0]?list[0].s:1;
+  $("#crumb").textContent="스킬 순위";$("#title").textContent=rn+" 스킬 순위";
+  $("#lede").textContent=`${role==="all"?"":rn+"가 쓰는 "}스킬 ${list.length}개를 GitHub 스타가 많은 순서로 줄 세웠습니다. 웹사이트는 스타가 없어 뺐습니다. 스타 수는 2026-12-09 기준입니다.`;
+  const tabs=`<div class="tabs ranktabs">${RT.map(r=>`<a href="#rank${r.id==="all"?"":"-"+r.id}" aria-current="${r.id===role}">${r.name}<span style="opacity:.6;margin-left:5px">${ranked(r.id).length}</span></a>`).join("")}</div>`;
+  const own=x=>x.sub?x.n:x.n.split("/")[0];
+  const pod=list.slice(0,3).map((x,i)=>`<a class="pd" href="${ghHref(x)}" target="_blank" rel="noopener"><span class="no">${i+1}</span><h2>${esc(shortName(x))}</h2><div class="ow">${esc(own(x))} · ${topicOf(x.t).name}</div><p>${esc(brief(x))}.</p><div class="ft">${recB(x)}<span class="big">★ ${fmt(x.s)}</span></div></a>`).join("");
+  const rows=list.slice(3).map((x,i)=>{const t=topicOf(x.t);
+    return `<div class="rrow"><span class="no">${i+4}</span><div><h2><a href="${ghHref(x)}" target="_blank" rel="noopener">${esc(shortName(x))}</a>${recB(x)}</h2><div class="owner">${esc(own(x))}</div><p class="rd">${esc(x.d)}${noteHtml(x)}</p></div><div class="meter"><div class="bar"><i style="width:${Math.max(2,Math.round(x.s/top*100))}%"></i></div><a class="tp" href="#topic-${x.t}">${t.name}${x.l?" · "+esc(x.l):""}</a></div><span class="st">★ ${fmt(x.s)}</span></div>`}).join("");
+  $("#feed").innerHTML=tabs+`<div class="podium">${pod}</div><div class="rows">${rows}</div>`;
 }
 
 function parseHash(){const h=location.hash.slice(1);
@@ -281,7 +306,10 @@ function render(){
   $("#nav-topic").innerHTML=`<li><a href="#all" aria-current="${cur("all")}">전체<span class="n">${base.length}</span></a></li>`+
     TOPICS.map(t=>`<li><a href="#topic-${t.id}" aria-current="${cur("topic",t.id)}">${t.name}<span class="n">${base.filter(x=>inT(x,t.id)).length}</span></a></li>`).join("");
   $("#nav-role").innerHTML=ROLES.map(r=>`<li><a href="#role-${r.id}" aria-current="${cur("role",r.id)}"><span class="rb ${r.id}">${r.name}</span><span class="n">${base.filter(x=>x.r[r.id]).length}</span></a></li>`).join("");
-  if(sel&&sel.type==="rank"){rankRole=sel.id;renderRank();rankPage(sel.id);return}
+  const isRank=sel&&sel.type==="rank";
+  if(!isRank)lastList=location.hash||"#all";
+  $("#vt-list").href=lastList;$("#vt-list").setAttribute("aria-current",isRank?"false":"page");$("#vt-rank").setAttribute("aria-current",isRank?"page":"false");
+  if(isRank){rankRole=sel.id;renderRank();rankPage(sel.id);return}
   renderRank();
   let items=base,title="전체 글",lede="스타를 누른 GitHub 저장소와 자주 쓰는 웹 도구입니다. 주제나 직군을 골라 보세요.",crumb="스킬 아카이브",role=null;
   if(sel&&sel.type==="topic"){const t=topicOf(sel.id);items=base.filter(x=>inT(x,sel.id));title=t.name;lede=t.desc;crumb="주제"}
