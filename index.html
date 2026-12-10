@@ -224,13 +224,11 @@ footer small{display:block;margin-top:12px;color:var(--muted-soft)}
     <nav class="navgroup" aria-label="주제"><h2>주제</h2><ul id="nav-topic"></ul></nav>
     <nav class="navgroup" aria-label="직군"><h2>직군</h2><ul id="nav-role"></ul></nav>
     <section class="navgroup rank" aria-label="스타 순위"><h2>스타 순위</h2><div class="tabs" id="rank-tabs"></div><ol id="rank-list"></ol><a class="more" id="rank-more" href="#rank">전체보기 →</a></section>
-    <p class="about">GitHub에서 스타를 누른 저장소와 자주 쓰는 웹 도구를 모았습니다. 스타 수는 2026-12-09 기준입니다.</p>
   </aside>
 
   <main>
     <nav class="viewtabs" aria-label="보기"><a href="#all" id="vt-list">전체 보기</a><i aria-hidden="true"></i><a href="#rank" id="vt-rank">스킬 순위</a></nav>
     <header class="feedhead">
-      <div class="crumb" id="crumb">스킬 아카이브</div>
       <h1 id="title">전체 글</h1>
       <p id="lede"></p>
     </header>
@@ -268,8 +266,7 @@ function renderRank(){
 }
 function rankPage(role){
   const list=ranked(role);const rn=role==="all"?"전체":roleName(role);const top=list[0]?list[0].s:1;
-  $("#crumb").textContent="스킬 순위";$("#title").textContent=rn+" 스킬 순위";
-  $("#lede").textContent=`${role==="all"?"":rn+"가 쓰는 "}스킬 ${list.length}개를 GitHub 스타가 많은 순서로 줄 세웠습니다. 웹사이트는 스타가 없어 뺐습니다. 스타 수는 2026-12-09 기준입니다.`;
+  $(".feedhead").hidden=true;
   const tabs=`<div class="tabs ranktabs">${RT.map(r=>`<a href="#rank${r.id==="all"?"":"-"+r.id}" aria-current="${r.id===role}">${r.name}<span style="opacity:.6;margin-left:5px">${ranked(r.id).length}</span></a>`).join("")}</div>`;
   const own=x=>x.sub?x.n:x.n.split("/")[0];
   const pod=list.slice(0,3).map((x,i)=>`<a class="pd" href="${ghHref(x)}" target="_blank" rel="noopener"><span class="no">${i+1}</span><h2>${esc(shortName(x))}</h2><div class="ow">${esc(own(x))} · ${topicOf(x.t).name}</div><p>${esc(brief(x))}.</p><div class="ft">${recB(x)}<span class="big">★ ${fmt(x.s)}</span></div></a>`).join("");
@@ -321,12 +318,12 @@ function render(){
   $("#vt-list").href=lastList;$("#vt-list").setAttribute("aria-current",isRank?"false":"page");$("#vt-rank").setAttribute("aria-current",isRank?"page":"false");
   if(isRank){rankRole=sel.id;renderRank();rankPage(sel.id);return}
   renderRank();
-  let items=base,title="전체 글",lede="스타를 누른 GitHub 저장소와 자주 쓰는 웹 도구입니다. 주제나 직군을 골라 보세요.",crumb="스킬 아카이브",role=null;
-  if(sel&&sel.type==="topic"){const t=topicOf(sel.id);items=base.filter(x=>inT(x,sel.id));title=t.name;lede=t.desc;crumb="주제"}
-  if(sel&&sel.type==="role"){const r=ROLES.find(r=>r.id===sel.id);items=base.filter(x=>x.r[sel.id]);title=r.name+"를 위한 도구";lede=r.desc+"입니다. 항목마다 어떻게 쓰는지 적어 두었습니다.";crumb="직군";role=sel.id}
+  let items=base,title="",lede="",role=null;
+  if(sel&&sel.type==="topic"){const t=topicOf(sel.id);items=base.filter(x=>inT(x,sel.id));title=t.name;lede=t.desc}
+  if(sel&&sel.type==="role"){const r=ROLES.find(r=>r.id===sel.id);items=base.filter(x=>x.r[sel.id]);title=r.name;lede=r.desc;role=sel.id}
   if(q)lede=`“${esc(q)}” 검색 결과 ${items.length}개`;
-  $("#crumb").innerHTML=crumb;$("#title").textContent=title;$("#lede").innerHTML=lede;
-  $("#feed").innerHTML=items.map(x=>post(x,role)).join("")||`<p class="empty">맞는 항목이 없습니다. 다른 낱말로 찾거나 「전체」를 눌러 보세요.</p>`;
+  $("#title").textContent=title;$("#title").hidden=!title;$("#lede").innerHTML=lede;$("#lede").hidden=!lede;$(".feedhead").hidden=!title&&!lede;
+  $("#feed").innerHTML=items.map(x=>post(x,role)).join("")||`<p class="empty">맞는 항목이 없습니다.</p>`;
 }
 addEventListener("hashchange",()=>{render();scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
 document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{src=b.dataset.src;render()}));
