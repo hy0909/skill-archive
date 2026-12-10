@@ -107,8 +107,8 @@ h1,h2,h3{font-family:var(--f-display);font-weight:600;color:var(--ink);margin:0;
 .field:focus-within{border-color:var(--ink);box-shadow:0 0 0 3px var(--hairline)}
 .field input{flex:1;min-width:0;border:0;background:transparent;font:400 15px/1.5 var(--f-body);color:var(--ink);outline:none}
 .field input::placeholder{color:var(--faint);opacity:1}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--surface-soft);border:1px solid var(--hairline-soft);border-radius:999px;padding:3px}
-.seg button{font:500 13px/1.4 var(--f-body);border:0;background:transparent;color:var(--muted);height:30px;border-radius:999px;cursor:pointer}
+.seg{display:inline-flex;background:var(--surface-soft);border:1px solid var(--hairline-soft);border-radius:999px;padding:3px}
+.seg button{font:500 13px/1.4 var(--f-body);border:0;background:transparent;color:var(--muted);height:30px;padding:0 12px;border-radius:999px;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--canvas);color:var(--ink);box-shadow:var(--shadow)}
 .navgroup h2{font:600 12px/1.4 var(--f-body);letter-spacing:.04em;color:var(--faint);margin:0 0 4px 10px;font-family:var(--f-body)}
 .topicgroups{display:flex;flex-direction:column;gap:22px}
@@ -195,7 +195,7 @@ a.rb:hover{filter:brightness(.96)}
 .feedhead.bare{padding-bottom:16px;justify-content:flex-end}
 .feedhead.bare .fh-text{display:none}
 .dd{position:relative;flex:none}
-.dd-btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px 0 14px;border:1px solid var(--hairline);border-radius:999px;background:var(--canvas);color:var(--muted);font:500 14px/1 var(--f-body);cursor:pointer;white-space:nowrap;transition:color .15s,border-color .15s}
+.dd-btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px 0 14px;border:1px solid var(--hairline);border-radius:999px;background:var(--canvas);color:var(--muted);font:500 13px/1 var(--f-body);cursor:pointer;white-space:nowrap;transition:color .15s,border-color .15s}
 .dd-btn:hover,.dd-btn[aria-expanded="true"]{border-color:var(--muted-soft);color:var(--ink)}
 .dd-btn:focus-visible{outline:2px solid #4752C4;outline-offset:2px}
 .dd-chev{width:14px;height:14px;color:var(--faint);transition:transform .15s}
@@ -235,7 +235,7 @@ a.rb:hover{filter:brightness(.96)}
 .thumb .th-star .ico-star{color:#F5B301;margin-right:3px}
 @media (max-width:640px){.thumb .th-star{right:5px;top:5px;height:18px;padding:0 6px 0 5px;font-size:10px}}
 .thumb .th-site:hover{background:#f3f4f6}
-.thumb:hover .th-go,.thumb:focus-within .th-go{background:rgba(0,0,0,.32)}
+.thumb:hover .th-go,.thumb:focus-within .th-go{background:color-mix(in srgb,var(--ic-fg,#111) 38%,transparent)}
 .thumb:hover .th-go::after,.thumb:focus-within .th-go::after{opacity:1;transform:none}
 .thumb:hover .th-site,.thumb:focus-within .th-site{opacity:1}
 .thumb a:focus-visible{outline:2px solid #4752C4;outline-offset:-2px;border-radius:12px}
@@ -256,7 +256,7 @@ a.rb:hover{filter:brightness(.96)}
 .post .owner{font:400 13px/1.4 var(--f-code);color:var(--faint);margin-top:4px;overflow-wrap:anywhere}
 .post .body{grid-column:1;grid-row:1;min-width:0;display:flex;flex-direction:column;gap:14px}
 .post .desc{margin:0;font-size:16px;line-height:1.7;color:var(--body);max-width:40em}
-.fragment{display:flex;align-items:flex-start;gap:5px;background:var(--surface-card);border-radius:9px;padding:6px 12px;font-size:12px;line-height:1.5;color:var(--use-fg);max-width:40em}
+.fragment{display:flex;align-items:flex-start;gap:5px;background:var(--frag-bg,#f8f8f9);border-radius:9px;padding:6px 12px;font-size:12px;line-height:1.5;color:var(--use-fg);max-width:40em}
 .fragment .tip{flex:none;width:14px;height:14px;margin-top:2px;color:var(--faint)}
 .fragment .ft{min-width:0}
 .fragment .who{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);margin-bottom:4px}
@@ -332,6 +332,8 @@ h2>.top:first-of-type:not(.rec+.top){margin-left:7px}
 .rank .top{gap:1.5px;height:15px;padding:0 4px 0 3px;margin-left:3px;border-radius:3.5px;font-size:9px}
 .rank .rec+.top{margin-left:3px}
 .rank .top svg{width:8.5px;height:8.5px}
+:root[data-theme="dark"]{--frag-bg:#18191b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--frag-bg:#18191b}}
 :root[data-theme="dark"] .top{background:rgba(245,179,1,.16);color:#F7C948}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .top{background:rgba(245,179,1,.16);color:#F7C948}}
 /* 좁은 곳(사이드 순위)에서는 한 단계 작게 */
@@ -354,6 +356,19 @@ footer .wordmark{color:var(--on-dark)}
 footer a{color:var(--on-dark);text-decoration:none}
 footer a:hover{text-decoration:underline}
 footer small{display:block;margin-top:12px;font-size:13px;color:var(--on-dark-soft)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sk{display:block;border-radius:8px;background:linear-gradient(90deg,var(--surface-card) 0%,var(--surface-soft) 40%,var(--surface-card) 80%) 0 0/300% 100%;animation:shimmer 1.3s ease-in-out infinite}
+@keyframes shimmer{from{background-position:100% 0}to{background-position:0 0}}
+.sk-post{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:32px;padding:32px 0;border-bottom:1px solid var(--hairline)}
+.sk-post>div{display:flex;flex-direction:column;gap:12px}
+.sk.w40{width:40%;height:24px}.sk.w70{width:70%;height:16px}.sk.w55{width:55%;height:16px}.sk.tall{height:30px}.sk.w30{width:30%;height:18px}
+.sk.th{aspect-ratio:16/9;border-radius:12px}
+@media (max-width:1200px){.sk-post{grid-template-columns:minmax(0,1fr) 200px}}
+@media (max-width:640px){.sk-post{grid-template-columns:minmax(0,1fr) 112px;gap:16px}}
+/* 썸네일 그림이 오는 동안 같은 회색 반짝임 */
+.thumb:not(.noimg){background:linear-gradient(90deg,var(--surface-card) 0%,var(--surface-soft) 40%,var(--surface-card) 80%) 0 0/300% 100%;animation:shimmer 1.3s ease-in-out infinite}
+.thumb:not(.noimg) img{position:relative}
+.thumb.ok{animation:none;background:var(--surface-card)}
 /* ── 움직임: 은은하게, 짧게 ── */
 /* 직군 아이콘: 마우스를 올리면 직군마다 다르게 움직인다 */
 .ri{transform-origin:50% 60%}
@@ -407,9 +422,9 @@ a.chip:hover,.post a.rb:hover{transform:translateY(-1px)}
   .topnav .navtools{grid-column:1/-1;max-width:none}
 }
 .topnav .inner{grid-template-columns:minmax(0,1fr) minmax(0,340px)}
-#bar .seg{flex:none;width:228px;margin:0;padding:3px}
+#bar .seg{flex:none;width:auto;margin:0;padding:3px}
 #bar .seg button{height:32px}
-@media (max-width:640px){#bar .seg{width:200px}}
+@media (max-width:640px){#bar .seg button{padding:0 10px}}
 </style>
 </head>
 <body>
@@ -437,7 +452,7 @@ a.chip:hover,.post a.rb:hover{transform:translateY(-1px)}
 
   <main>
     <div class="pagehead"><h1 class="pagetitle" id="ptitle">목록</h1><div class="headctl" id="bar"></div></div>
-    <div id="feed"></div>
+    <div id="feed"><div class="rows skel" aria-hidden="true"><div class="sk-post"><div><i class="sk w40"></i><i class="sk w70"></i><i class="sk w55 tall"></i><i class="sk w30"></i></div><i class="sk th"></i></div><div class="sk-post"><div><i class="sk w40"></i><i class="sk w70"></i><i class="sk w55 tall"></i><i class="sk w30"></i></div><i class="sk th"></i></div><div class="sk-post"><div><i class="sk w40"></i><i class="sk w70"></i><i class="sk w55 tall"></i><i class="sk w30"></i></div><i class="sk th"></i></div><div class="sk-post"><div><i class="sk w40"></i><i class="sk w70"></i><i class="sk w55 tall"></i><i class="sk w30"></i></div><i class="sk th"></i></div></div><p class="sr-only">불러오는 중…</p></div>
   </main>
 </div>
 
@@ -457,8 +472,8 @@ const TICON={"sk": "<path d=\"M200,48H136V16a8,8,0,0,0-16,0V48H56A32,32,0,0,0,24
 const thumbHtml=(x,href,label,name)=>{const ic=`<span class="th-ic t-${x.t}" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor">${TICON[x.t]||""}</svg></span>`;
   const go=href?`<a class="th-go" href="${href}" target="_blank" rel="noopener" aria-label="${esc(name)} ${label} 열기"></a>`:"";
   const stb=x.kind==="repo"&&x.s!=null?`<span class="th-star" aria-label="GitHub 스타 ${fmt(x.s)}">${STAR}${fmt(x.s)}</span>`:"";
-  const site=href&&x.kind==="repo"&&x.site?`<a class="th-site" href="${x.site}" target="_blank" rel="noopener">사이트 ↗</a>`:"";
-  return x.thumb?`<div class="thumb t-${x.t}"><img src="${x.thumb}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()">${ic}${stb}${go}${site}</div>`:`<div class="thumb noimg t-${x.t}">${ic}${stb}${go}${site}</div>`};
+  const site="";
+  return x.thumb?`<div class="thumb t-${x.t}"><img src="${x.thumb}" alt="" loading="lazy" decoding="async" onload="this.parentNode.classList.add('ok')" onerror="this.parentNode.classList.add('noimg');this.remove()">${ic}${stb}${go}${site}</div>`:`<div class="thumb noimg t-${x.t}">${ic}${stb}${go}${site}</div>`};
 const STAR=`<svg class="ico-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.5 5.1 5.6.8-4.1 4 1 5.6L12 16.4l-5 2.7 1-5.6-4.1-4 5.6-.8z" fill="currentColor" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>`;
 const TOPIC_GROUPS=[
   {name:"에이전트·개발",ids:["sk","dv","qa"]},
