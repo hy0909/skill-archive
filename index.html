@@ -532,6 +532,11 @@ a.chip:hover,.post a.rb:hover,.rrow a.rb:hover{transform:translateY(-1px)}
 .hero-slide::before{content:"";position:absolute;inset:0;z-index:-1;background:
   radial-gradient(42% 150% at 92% -30%,var(--glow) 0%,transparent 70%),
   radial-gradient(20% 90% at 66% 120%,color-mix(in srgb,var(--glow) 80%,transparent) 0%,transparent 70%)}
+/* 맨 위에서 더 끌어올릴 때 배너 빛이 위로 이어져 보이게 */
+body{position:relative}
+body::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100vh;pointer-events:none;background:radial-gradient(42vw 442px at 92% calc(100% - 88px),var(--hero-glow,transparent) 0%,transparent 70%),#08090a;transition:background .7s}
+:root[data-theme="dark"] body::before{background:radial-gradient(42vw 442px at 92% calc(100% - 88px),var(--hero-glow,transparent) 0%,transparent 70%),#0b0c0e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body::before{background:radial-gradient(42vw 442px at 92% calc(100% - 88px),var(--hero-glow,transparent) 0%,transparent 70%),#0b0c0e}}
 .hero-in{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding-bottom:42px}
 .hero-slide .tx{min-width:0;max-width:calc(100% - 220px);display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding-left:var(--brand-pad,0px)}
 .hero-slide .ey{font:700 10.5px/1 var(--f-body);--ls:.08em;letter-spacing:calc(var(--ls) - .01em);color:rgba(255,255,255,.6);padding:5px 9px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
@@ -846,7 +851,7 @@ render();
   box.querySelectorAll(".hero-n").forEach(b=>b.textContent=ITEMS.length);
   ctl.innerHTML=`<div class="pg"><span class="num"><b id="hero-i">01</b> / ${pad(N)}</span><div class="bars">${sl.map((_,k)=>`<button type="button" aria-label="${k+1}번째 배너"><i></i></button>`).join("")}</div></div>`;
   const bars=[...ctl.querySelectorAll(".bars button")];let i=0;
-  const show=k=>{i=(k+N)%N;sl.forEach((e,n)=>{e.classList.toggle("on",n===i);e.tabIndex=n===i?0:-1;e.setAttribute("aria-hidden",n!==i)});
+  const show=k=>{i=(k+N)%N;document.documentElement.style.setProperty("--hero-glow",sl[i].style.getPropertyValue("--glow")||"transparent");sl.forEach((e,n)=>{e.classList.toggle("on",n===i);e.tabIndex=n===i?0:-1;e.setAttribute("aria-hidden",n!==i)});
     bars.forEach((b,n)=>{b.classList.remove("on");b.setAttribute("aria-current",n===i)});void ctl.offsetWidth;bars[i].classList.add("on");
     document.getElementById("hero-i").textContent=pad(i+1)};
   bars.forEach((b,n)=>{b.onclick=e=>{e.preventDefault();show(n)};b.querySelector("i").addEventListener("animationend",()=>{if(n===i)show(i+1)})});
