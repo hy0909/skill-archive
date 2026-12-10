@@ -8,6 +8,7 @@ const TOPICS=[
   {id:"gm",code:"GM",name:"모바일 게임 스킬",desc:"모바일 게임을 만들고 출시할 때 쓰는 스킬"},
   {id:"gp",code:"GP",name:"PC 게임 스킬",desc:"게임 엔진 에디터를 에이전트로 다루는 스킬"},
   {id:"ic",code:"IC",name:"아이콘·로고 도구",desc:"아이콘과 로고를 만들고 SVG를 정리하는 도구"},
+  {id:"kr",code:"KR",name:"한국 스킬",desc:"한국 서비스와 한국어 문서를 다루는 스킬"},
   {id:"ds",code:"DS",name:"디자인 시스템·규격",desc:"사람과 에이전트가 같이 읽는 디자인 규칙"},
   {id:"ft",code:"FT",name:"폰트",desc:"프리텐다드와 파생 한글 서체"},
   {id:"gr",code:"GR",name:"그래픽·편집 도구",desc:"화면 효과와 이미지 편집 도구"},
@@ -23,6 +24,10 @@ const ROLES=[
   {id:"mkt",name:"마케터",desc:"랜딩 페이지, 배너, 콘텐츠 비주얼을 만들 때 쓰는 것"}
 ];
 const ITEMS=[
+  {n:"NomaDamas/k-skill",t:"kr",s:8662,l:"JavaScript",site:"https://k-skill.nomadamas.org",
+   d:"KTX, 택배, 로또, 정부24 같은 한국 서비스 일을 에이전트에 맡기는 스킬 134개 모음",
+   tags:["agent-skills","korea","mcp"],
+   r:{dev:"한국 공공 API와 서비스 조회를 에이전트 작업에 붙인다",pm:"교통, 공공데이터 조회를 말로 시켜 자료를 모은다",mkt:"한국 지도·장소·쇼핑 정보를 바로 찾는다"}},
   {n:"svg/svgo",t:"ic",s:22867,l:"JavaScript",site:"https://svgo.dev",
    d:"SVG의 쓸데없는 코드를 지워 가볍게 만드는 도구",
    tags:["svg","optimize","cli"],
@@ -919,5 +924,5 @@ ITEMS.sort((a,b)=>(b.s??-1)-(a.s??-1));
 TOPICS.forEach(t=>{let i=0;ITEMS.filter(x=>x.t===t.id).forEach(x=>x.call=t.code+"-"+String(++i).padStart(2,"0"))});
 
 // 다른 주제에도 함께 보이는 항목
-const ALSO={"ic":["kubai087/kubai-icons"],"ux":["frontend-design", "theme-factory", "Leonxlnx/taste-skill", "Nutlope/hallmark", "animate", "emil-design-eng", "web-design-guidelines", "alchaincyf/huashu-design", "heydamir/unslop", "google-labs-code/stitch-skills", "Owl-Listener/designer-skills", "figma-design-to-code", "kylezantos/design-motion-principles", "abdiraimov-otabek/dashboard-design-skill", "brandkit", "dongdongdongdongding/product_design_dongh"],"sk":["nextlevelbuilder/ui-ux-pro-max-skill","pbakaus/impeccable"],"ds":["google-labs-code/design.md"]};
+const ALSO={"kr":["Giting"],"ic":["kubai087/kubai-icons"],"ux":["frontend-design", "theme-factory", "Leonxlnx/taste-skill", "Nutlope/hallmark", "animate", "emil-design-eng", "web-design-guidelines", "alchaincyf/huashu-design", "heydamir/unslop", "google-labs-code/stitch-skills", "Owl-Listener/designer-skills", "figma-design-to-code", "kylezantos/design-motion-principles", "abdiraimov-otabek/dashboard-design-skill", "brandkit", "dongdongdongdongding/product_design_dongh"],"sk":["nextlevelbuilder/ui-ux-pro-max-skill","pbakaus/impeccable"],"ds":["google-labs-code/design.md"]};
 Object.entries(ALSO).forEach(([t,ns])=>ns.forEach(n=>{const x=ITEMS.find(x=>x.sub===n||x.n===n||x.n.startsWith(n));if(!x)throw new Error("ALSO 항목 없음: "+n);(x.also=x.also||[]).push(t)}));
