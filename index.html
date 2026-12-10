@@ -68,8 +68,8 @@ h1,h2,h3{font-family:var(--f-display);font-weight:600;color:var(--ink);margin:0;
 .navtools{display:flex;align-items:center;gap:8px;flex:0 1 340px;min-width:0}
 .navtools .field{flex:1;min-width:0;height:38px}
 .navtools .field input{width:100%}
-.themebtn{flex:none;width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--hairline);border-radius:8px;background:var(--canvas);color:var(--ink);cursor:pointer}
-.themebtn:hover{background:var(--surface-soft)}
+.themebtn{flex:none;width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--hairline);border-radius:8px;background:var(--canvas);color:var(--faint);cursor:pointer;transition:color .15s,background .15s}
+.themebtn:hover{background:var(--surface-soft);color:var(--muted)}
 .themebtn svg{width:18px;height:18px}
 .themebtn .i-sun{display:none}
 :root[data-theme="dark"] .themebtn .i-sun{display:block}:root[data-theme="dark"] .themebtn .i-moon{display:none}
@@ -518,7 +518,9 @@ function render(){
   $("#nav-role").innerHTML=ROLES.map(r=>{const on=onRank?sel.id===r.id:cur("role",r.id);
     const href=onRank?rankHref(on?"all":r.id,sel.sort):(on?"#all":"#role-"+r.id);
     return `<li><a href="${href}" aria-current="${on}"><span class="rb L ${r.id}"><span class="ri" aria-hidden="true">${RICON[r.id]}</span>${r.name}</span><span class="n">${(onRank?ranked(r.id):base.filter(x=>x.r[r.id])).length}</span></a></li>`}).join("");
-  const isRank=sel&&sel.type==="rank";document.body.dataset.view=isRank?"rank":"list";$("#ptitle").textContent=isRank?"순위":"목록";
+  const isRank=sel&&sel.type==="rank";document.body.dataset.view=isRank?"rank":"list";
+  // 목록 제목은 왼쪽에서 고른 카테고리 이름을 따른다 (전체 / 주제 / 직군)
+  $("#ptitle").textContent=isRank?"순위":sel&&sel.type==="topic"?topicOf(sel.id).name:sel&&sel.type==="role"?roleName(sel.id):"전체";
   if(!isRank)lastList=location.hash||"#all";
   $("#vt-list").href=lastList;$("#vt-list").setAttribute("aria-current",isRank?"false":"page");$("#vt-rank").setAttribute("aria-current",isRank?"page":"false");
   if(isRank){rankRole=sel.id;renderRank();rankPage(sel.id,sel.sort);return}
