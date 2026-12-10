@@ -139,8 +139,9 @@ a.rb:hover{filter:brightness(.96)}
 .tabs button,.tabs a{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;border:1px solid var(--hairline);background:var(--canvas);color:var(--muted);font:500 12.5px/1 var(--f-body);cursor:pointer;text-decoration:none;white-space:nowrap}
 .tabs button:hover,.tabs a:hover{color:var(--ink)}
 .tabs [aria-pressed="true"],.tabs [aria-current="true"],.tabs [aria-pressed="true"]:hover,.tabs [aria-current="true"]:hover{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
-.pcount{margin-left:12px;font:500 22px/1 var(--f-body);letter-spacing:-.2px;color:color-mix(in srgb,var(--faint) 70%,var(--canvas));vertical-align:.12em}
-.pagetitle{font:800 clamp(28px,3.4vw,40px)/1.1 "Pretendard Variable",Pretendard,var(--f-body);letter-spacing:-1px;color:var(--ink);margin:0}
+.pcount{margin-left:12px;font:600 26px/1 var(--f-body);letter-spacing:-.3px;color:color-mix(in srgb,var(--faint) 50%,var(--canvas))}
+.pcount:empty{display:none}
+.pagetitle{font:800 clamp(28px,3.4vw,40px)/1.1 "Pretendard Variable",Pretendard,var(--f-body);letter-spacing:-1px;color:var(--ink);margin:0;display:flex;align-items:center}
 .pagehead{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;margin:0 0 20px}
 .headctl{display:flex;align-items:center;gap:10px;flex:none}
 @media (max-width:640px){.pagehead{flex-wrap:wrap;row-gap:14px}.headctl{width:100%;justify-content:space-between}}
@@ -232,7 +233,7 @@ a.rb:hover{filter:brightness(.96)}
 .viewtabs a[aria-current="page"]{color:var(--ink)}
 .viewtabs i{width:1px;height:.9em;font-size:clamp(28px,3.4vw,40px);background:var(--hairline)}
 .feedhead p{margin:0;font-size:17px;color:var(--muted);max-width:36em}
-.post{position:relative;z-index:0;padding:20px 0;border-bottom:0;display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:8px 32px}
+.post{position:relative;z-index:0;padding:20px 0 20px 4px;border-bottom:0;display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:8px 32px}
 .thumb{grid-column:2;grid-row:1;width:240px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--surface-card);position:relative;align-self:center}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .thumb .th-ic{display:none}
@@ -266,7 +267,7 @@ a.rb:hover{filter:brightness(.96)}
 .post h2 a{color:inherit;text-decoration:none}
 /* 글 어디를 눌러도 스킬 링크로 간다. 마우스를 올리면 밑선 안쪽에 바탕이 깔린다(밑선은 직선 그대로) */
 .post h2 a::after{content:"";position:absolute;inset:0;z-index:1}
-.post::before{content:"";position:absolute;inset:4px -14px 5px;z-index:-1;border-radius:14px;background:transparent;transition:background .15s}
+.post::before{content:"";position:absolute;inset:4px -14px 5px -10px;z-index:-1;border-radius:14px;background:transparent;transition:background .15s}
 .post:hover::before{background:var(--surface-soft)}
 .post .tags,.post .thumb{position:relative;z-index:2}
 
@@ -324,9 +325,9 @@ a.chip{text-decoration:none}a.chip:hover{color:var(--ink);background:var(--surfa
 .pd:hover h2{text-decoration:underline;text-underline-offset:4px}
 .rows{border-top:0}
 .ranktabs a{height:32px;padding:0 14px;font-size:14px}
-.rrow{position:relative;z-index:0;display:grid;grid-template-columns:32px minmax(0,1fr) 180px;align-items:center;gap:20px;padding:20px 0;border-bottom:0}
+.rrow{position:relative;z-index:0;display:grid;grid-template-columns:32px minmax(0,1fr) 180px;align-items:center;gap:20px;padding:20px 0 20px 4px;border-bottom:0}
 /* 밑선은 곧은 직선 그대로, 마우스를 올리면 그 안쪽에만 둥근 바탕이 깔린다 */
-.rrow::before{content:"";position:absolute;inset:3px -14px 4px;z-index:-1;border-radius:12px;background:transparent;transition:background .15s}
+.rrow::before{content:"";position:absolute;inset:3px -14px 4px -10px;z-index:-1;border-radius:12px;background:transparent;transition:background .15s}
 .rrow:hover::before{background:var(--surface-soft)}
 .rrow .meta2{display:flex;flex-wrap:wrap;align-items:center;gap:2px 0;margin-top:4px;font:400 12.5px/1.4 var(--f-body);color:var(--faint)}
 .rrow .meta2 .owner{margin:0}
