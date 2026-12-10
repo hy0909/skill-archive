@@ -68,7 +68,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:600;color:var(--ink);margin:0;
 .navtools{display:flex;align-items:center;gap:8px;flex:0 1 340px;min-width:0}
 .navtools .field{flex:1;min-width:0;height:38px}
 .navtools .field input{width:100%}
-.themebtn{flex:none;width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--hairline);border-radius:8px;background:var(--canvas);color:var(--faint);cursor:pointer;transition:color .15s,background .15s}
+.themebtn{flex:none;width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--hairline);border-radius:8px;background:var(--canvas);color:var(--muted-soft);cursor:pointer;transition:color .15s,background .15s}
 .themebtn:hover{background:var(--surface-soft);color:var(--muted)}
 .themebtn svg{width:18px;height:18px}
 .themebtn .i-sun{display:none}
@@ -104,9 +104,10 @@ h1,h2,h3{font-family:var(--f-display);font-weight:600;color:var(--ink);margin:0;
   .layout>.side:hover::-webkit-scrollbar-thumb{background:var(--surface-strong)}
 }
 @media (max-width:900px){.side{position:static;max-height:none;overflow:visible;gap:16px;padding:0}}
-.field{display:flex;align-items:center;gap:10px;height:40px;border:1px solid var(--hairline);border-radius:8px;padding:0 12px;background:var(--canvas);color:var(--muted)}
+.field{display:flex;align-items:center;gap:2px;height:40px;border:1px solid var(--hairline);border-radius:8px;padding:0 12px;background:var(--canvas);color:var(--muted)}
+.field{transition:border-color .15s}.field:hover{border-color:var(--ink)}
 .field:focus-within{border-color:var(--ink);box-shadow:0 0 0 3px var(--hairline)}
-.field input{flex:1;min-width:0;border:0;background:transparent;font:400 15px/1.5 var(--f-body);color:var(--ink);outline:none}
+.field input{flex:1;min-width:0;border:0;background:transparent;font:400 14px/1.5 var(--f-body);color:var(--ink);outline:none}
 .field input::placeholder{color:var(--faint);opacity:1}
 .seg{display:inline-flex;background:var(--surface-soft);border:1px solid var(--hairline-soft);border-radius:999px;padding:3px}
 .seg button{font:500 13px/1.4 var(--f-body);border:0;background:transparent;color:var(--muted);height:30px;padding:0 12px;border-radius:999px;cursor:pointer}
@@ -232,7 +233,7 @@ a.rb:hover{filter:brightness(.96)}
 .thumb .th-go{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0);transition:background .18s}
 .thumb .th-go::after{content:"";width:40px;height:40px;border-radius:999px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E") center/18px no-repeat;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:0;transform:scale(.85);transition:opacity .18s,transform .18s}
 .thumb .th-site{position:absolute;left:8px;bottom:8px;z-index:2;display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 10px;border-radius:999px;background:#fff;color:#111;font:600 12px/1 var(--f-body);text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:0;transition:opacity .18s}
-.thumb .th-star{position:absolute;right:8px;top:8px;z-index:2;display:inline-flex;align-items:center;height:22px;padding:0 8px 0 6px;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 0 0 1px rgba(0,0,0,.06);color:#8b919b;font:600 11.5px/1 var(--f-body);font-variant-numeric:tabular-nums;pointer-events:none}
+.thumb .th-star{position:absolute;right:8px;top:8px;z-index:2;display:inline-flex;align-items:center;height:22px;padding:0 8px 0 6px;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 0 0 1px rgba(0,0,0,.06);color:#737a85;font:600 11.5px/1 var(--f-body);font-variant-numeric:tabular-nums;pointer-events:none}
 .thumb .th-star .ico-star{color:#F5B301;margin-right:3px}
 @media (max-width:640px){.thumb .th-star{right:5px;top:5px;height:18px;padding:0 6px 0 5px;font-size:10px}}
 .thumb .th-site:hover{background:#f3f4f6}
@@ -446,7 +447,7 @@ a.chip:hover,.post a.rb:hover,.rrow a.rb:hover{transform:translateY(-1px)}
   <div class="brand"><a class="wordmark" href="#all">Skill Archive</a><nav class="mainnav" aria-label="보기"><a href="#all" id="vt-list">목록</a><a href="#rank" id="vt-rank">순위</a></nav></div>
   <div class="navtools">
     <label class="field">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="q" type="search" placeholder="이름, 설명, 태그로 찾기" aria-label="검색">
     </label>
     <button type="button" class="themebtn" id="theme" aria-label="다크 모드로 바꾸기" title="화면 밝기 바꾸기">
