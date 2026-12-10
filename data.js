@@ -198,7 +198,7 @@ const ITEMS=[
    tags:["agent-skills","art-direction","anti-slop"],
    r:{dsn:"서비스 업종에 맞는 디자인 방향을 에이전트와 먼저 정하기 좋아요",dev:"범용 템플릿처럼 보이지 않는 화면을 만들기 좋아요",mkt:"브랜드 분위기에 맞는 랜딩 페이지 방향을 잡기 좋아요"}},
   {n:"anthropics/skills",sub:"frontend-design",href:"https://github.com/anthropics/skills/tree/main/skills/frontend-design",t:"sk",s:206127,l:"Python",
-   d:"템플릿 티가 나지 않는 화면을 만드는 프런트엔드 디자인 스킬",
+   d:"템플릿 티가 나지 않는 화면을 만드는 프론트엔드 디자인 스킬",
    tags:["agent-skills","frontend","official"],
    r:{dev:"Claude Code로 화면을 만들 때 기본으로 켜 두기 좋아요",dsn:"시안의 첫 방향을 여러 개 빠르게 뽑아 비교하기 좋아요"}},
   {n:"vercel-labs/agent-skills",sub:"web-design-guidelines",href:"https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines",t:"sk",s:35697,l:"JavaScript",site:"https://skills.sh/vercel-labs/agent-skills",

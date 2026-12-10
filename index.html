@@ -6,7 +6,7 @@
 <title>스킬 아카이브 · AI 에이전트 스킬 모음</title>
 <meta name="description" content="Claude Code, Codex 같은 AI 에이전트 스킬 모음. GitHub 스타 순위와 주제별·직군별로 스킬과 웹 도구를 모아 둔 스킬 아카이브">
 <meta name="keywords" content="스킬 모음, 스킬모음, AI 스킬 모음, 에이전트 스킬, Claude Code 스킬, 클로드 스킬, Codex 스킬, MCP 모음, 스킬 순위, 스킬 아카이브">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='7.5 7.5 17 17'><rect x='11' y='10.4' width='13' height='4.6' rx='2.3' fill='%23111'/><rect x='8' y='17' width='13' height='4.6' rx='2.3' fill='%23111'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='7.5 7.5 17 17'><rect x='11' y='9.9' width='13' height='4.6' rx='2.3' fill='%23111'/><rect x='8' y='17.3' width='13' height='4.6' rx='2.3' fill='%23111'/></svg>">
 <link rel="canonical" href="https://hy0909.github.io/skill-archive/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="스킬 아카이브">
@@ -78,9 +78,9 @@ h1,h2,h3{font-family:var(--f-display);font-weight:600;color:var(--ink);margin:0;
 @media (max-width:900px){.topnav .seg{width:260px}}
 @media (max-width:640px){.topnav .inner{height:auto;grid-template-columns:auto minmax(0,1fr);gap:10px;padding-block:10px}.topnav .seg{grid-column:1/-1;grid-row:2;width:100%}.wordmark{font-size:18px}.navtools{flex:1}.navtools .field{height:40px}.navtools .field svg{display:none}.themebtn{width:40px;height:40px}}
 .wordmark{font-family:var(--f-display);font-weight:800;font-size:21px;letter-spacing:-.4px;color:var(--ink);text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
-.logo-mark{width:17px;height:17px;flex:none;transition:transform .25s}
+.logo-mark{width:20px;height:20px;flex:none;transition:transform .25s}
 .wordmark:hover .logo-mark{transform:rotate(-6deg) scale(1.05)}
-@media (max-width:640px){.logo-mark{width:16px;height:16px}.wordmark{gap:7px}}
+@media (max-width:640px){.logo-mark{width:18px;height:18px}.wordmark{gap:7px}}
 @media (min-width:641px) and (max-width:1100px){.topnav .navtools{max-width:256px}}
 
 /* 12칼럼 그리드: 사이드바 3칸, 본문 9칸 (1440px 기준 칸 너비 약 93px, 칸 사이 24px) */
@@ -144,7 +144,7 @@ a.rb:hover{filter:brightness(.96)}
 .pagehead{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;margin:0 0 20px}
 .headctl{display:flex;align-items:center;gap:10px;flex:none}
 @media (max-width:640px){.pagehead{flex-wrap:wrap;row-gap:14px}.headctl{width:100%;justify-content:space-between}}
-.post .desc+.fragment,.rrow .desc+.fragment{margin-top:-10px}
+.post .desc+.fragment,.rrow .desc+.fragment{margin-top:-8px}
 .post .body>div:first-child+.desc{margin-top:-13px}
 .rank{--rk:var(--ink);padding:14px 12px 6px;border-radius:14px;border:1px solid var(--hairline);background:var(--canvas)}
 .rank .rankhd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 4px 8px}
@@ -237,7 +237,7 @@ a.rb:hover{filter:brightness(.96)}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .thumb .th-ic{display:none}
 .thumb.noimg{display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--ic-fg,#888) 9%,#fff)}
-.thumb.noimg .th-ic{display:flex;width:40px;height:40px;color:var(--ic-fg,var(--ink))}
+.thumb.noimg .th-ic{display:flex;width:50px;height:50px;color:var(--ic-fg,var(--ink))}
 .th-ic svg{width:100%;height:100%}
 /* 썸네일이 곧 링크: 올리면 살짝 어두워지고 가운데 화살표가 뜬다. 저장소+사이트가 둘 다 있으면 왼쪽 아래에 '사이트' 단추가 함께 뜬다 */
 .thumb .th-go{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0);transition:background .18s}
@@ -262,7 +262,7 @@ a.rb:hover{filter:brightness(.96)}
 .post .meta .sep{color:var(--hairline)}
 .post .meta .code{font-family:var(--f-code);font-weight:400}
 .post .meta .star{color:var(--muted-soft)}
-.post h2{font-family:var(--f-body);font-weight:800;font-size:clamp(16px,1.8vw,18px);line-height:1.3;letter-spacing:0;overflow-wrap:anywhere}
+.post h2{font-family:var(--f-body);font-weight:800;font-size:clamp(18px,2vw,20px);line-height:1.3;letter-spacing:0;overflow-wrap:anywhere}
 .post h2 a{color:inherit;text-decoration:none}
 /* 글 어디를 눌러도 스킬 링크로 간다. 마우스를 올리면 밑선 안쪽에 바탕이 깔린다(밑선은 직선 그대로) */
 .post h2 a::after{content:"";position:absolute;inset:0;z-index:1}
@@ -297,7 +297,7 @@ a.chip{text-decoration:none}a.chip:hover{color:var(--ink);background:var(--surfa
 .post h2,.rrow h2{display:flex;flex-wrap:wrap;align-items:center;row-gap:4px}
 .post h2 .rec,.post h2 .top,.rrow h2 .rec,.rrow h2 .top{vertical-align:0;flex:none}
 @media (max-width:1200px){.post{grid-template-columns:minmax(0,1fr) 200px;gap:8px 24px}.thumb{width:200px}}
-@media (max-width:640px){.post{grid-template-columns:minmax(0,1fr) 112px;gap:8px 14px}.thumb{width:112px;border-radius:10px}.thumb.noimg .th-ic{width:28px;height:28px}.thumb .th-site{display:none}}
+@media (max-width:640px){.post{grid-template-columns:minmax(0,1fr) 112px;gap:8px 14px}.thumb{width:112px;border-radius:10px}.thumb.noimg .th-ic{width:34px;height:34px}.thumb .th-site{display:none}}
 .empty{padding:64px 0;color:var(--muted)}
 .rankbar{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:12px;height:40px;margin:0 0 20px}
 .rankbar .ranktabs{margin:0;flex:1;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
@@ -342,7 +342,7 @@ a.chip{text-decoration:none}a.chip:hover{color:var(--ink);background:var(--surfa
 .rrow .rbody{min-width:0;display:flex;flex-direction:column;gap:14px}
 .rrow .rbody>h2+.desc{margin-top:-13px}
 .rrow .added{font:400 12px/1.4 var(--f-body);color:var(--faint);margin-top:-6px}
-.rrow h2{font:800 clamp(16px,1.8vw,18px)/1.3 var(--f-body);color:var(--ink);overflow-wrap:anywhere}
+.rrow h2{font:800 clamp(18px,2vw,20px)/1.3 var(--f-body);color:var(--ink);overflow-wrap:anywhere}
 .rrow h2 a{color:inherit;text-decoration:none}
 .rrow h2 a:hover{text-decoration:none}
 .rec{display:inline-flex;align-items:center;vertical-align:middle;height:20px;padding:0 7px;margin-left:8px;border-radius:5px;font:600 11.5px/1 var(--f-body);background:var(--rec-bg);color:var(--rec-fg);letter-spacing:0}
@@ -543,7 +543,7 @@ a.chip:hover,.post a.rb:hover,.rrow a.rb:hover{transform:translateY(-1px)}
 </head>
 <body>
 <nav class="topnav"><div class="inner">
-  <div class="brand"><a class="wordmark" href="#all" aria-label="Skill Archive 처음으로"><svg class="logo-mark" viewBox="7.5 7.5 17 17" aria-hidden="true"><rect x="11" y="10.4" width="13" height="4.6" rx="2.3" fill="#fff"/><rect x="8" y="17" width="13" height="4.6" rx="2.3" fill="#fff"/></svg>Skill Archive</a></div><nav class="mainnav" aria-label="보기"><a href="#all" id="vt-list">전체</a><a href="#rank" id="vt-rank">TOP 100</a></nav>
+  <div class="brand"><a class="wordmark" href="#all" aria-label="Skill Archive 처음으로"><svg class="logo-mark" viewBox="7.5 7.5 17 17" aria-hidden="true"><rect x="11" y="9.9" width="13" height="4.6" rx="2.3" fill="#fff"/><rect x="8" y="17.3" width="13" height="4.6" rx="2.3" fill="#fff"/></svg>Skill Archive</a></div><nav class="mainnav" aria-label="보기"><a href="#all" id="vt-list">전체</a><a href="#rank" id="vt-rank">TOP 100</a></nav>
   <button type="button" class="menubtn" id="menubtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mmenu"><svg class="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <div class="navtools">
     <label class="field">
@@ -581,11 +581,11 @@ a.chip:hover,.post a.rb:hover,.rrow a.rb:hover{transform:translateY(-1px)}
 </div>
 
 <footer><div class="inner">
-  <div><span class="wordmark"><svg class="logo-mark" viewBox="7.5 7.5 17 17" aria-hidden="true"><rect x="11" y="10.4" width="13" height="4.6" rx="2.3" fill="#fff"/><rect x="8" y="17" width="13" height="4.6" rx="2.3" fill="#fff"/></svg>Skill Archive</span><small>2026년 12월 9일 기준 스타 수</small></div>
+  <div><span class="wordmark"><svg class="logo-mark" viewBox="7.5 7.5 17 17" aria-hidden="true"><rect x="11" y="9.9" width="13" height="4.6" rx="2.3" fill="#fff"/><rect x="8" y="17.3" width="13" height="4.6" rx="2.3" fill="#fff"/></svg>Skill Archive</span><small>2026년 12월 9일 기준 스타 수</small></div>
 </div></footer>
 
 
-<script src="data.js?v=20261211a"></script>
+<script src="data.js?v=20261211b"></script>
 <script>
 const $=s=>document.querySelector(s);
 const fmt=n=>n>=1000?(n/1000).toFixed(n>=100000?0:1).replace(/\.0$/,"")+"k":String(n);
