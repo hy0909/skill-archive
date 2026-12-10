@@ -65,7 +65,9 @@ h1,h2,h3{font-family:var(--f-display);font-weight:600;color:var(--ink);margin:0;
 .btn-secondary:hover{background:var(--surface-soft)}
 
 .topnav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--canvas) 90%,transparent);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--hairline)}
-.topnav .inner{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.topnav .inner{height:64px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px}
+.topnav .seg{width:300px}
+.topnav .navtools{justify-self:end;width:100%;max-width:340px}
 .navtools{display:flex;align-items:center;gap:8px;flex:0 1 340px;min-width:0}
 .navtools .field{flex:1;min-width:0;height:38px}
 .navtools .field input{width:100%}
@@ -75,7 +77,8 @@ h1,h2,h3{font-family:var(--f-display);font-weight:600;color:var(--ink);margin:0;
 .themebtn .i-sun{display:none}
 :root[data-theme="dark"] .themebtn .i-sun{display:block}:root[data-theme="dark"] .themebtn .i-moon{display:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .themebtn .i-sun{display:block}:root:not([data-theme="light"]) .themebtn .i-moon{display:none}}
-@media (max-width:640px){.topnav .inner{gap:10px}.wordmark{font-size:18px}.navtools{flex:1}.navtools .field{height:40px}.navtools .field svg{display:none}.themebtn{width:40px;height:40px}}
+@media (max-width:900px){.topnav .seg{width:260px}}
+@media (max-width:640px){.topnav .inner{height:auto;grid-template-columns:auto minmax(0,1fr);gap:10px;padding-block:10px}.topnav .seg{grid-column:1/-1;grid-row:2;width:100%}.wordmark{font-size:18px}.navtools{flex:1}.navtools .field{height:40px}.navtools .field svg{display:none}.themebtn{width:40px;height:40px}}
 .wordmark{font-family:"Cal Sans",var(--f-display);font-size:22px;letter-spacing:0;color:var(--ink);text-decoration:none;white-space:nowrap}
 
 /* 12칼럼 그리드: 사이드바 3칸, 본문 9칸 (1440px 기준 칸 너비 약 93px, 칸 사이 24px) */
@@ -232,8 +235,12 @@ a.rb:hover{filter:brightness(.96)}
 @media (max-width:1200px){.post{grid-template-columns:minmax(0,1fr) 160px;gap:8px 24px}.thumb{width:160px}}
 @media (max-width:640px){.post{grid-template-columns:minmax(0,1fr) 96px;gap:8px 14px}.thumb{width:96px;border-radius:10px}.thumb.noimg .th-ic{width:28px;height:28px}.thumb .th-site{display:none}}
 .empty{padding:64px 0;color:var(--muted)}
-.rankbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 20px}
-.rankbar .ranktabs{margin:0}
+.rankbar{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:12px;height:40px;margin:0 0 20px}
+.rankbar .ranktabs{margin:0;flex:1;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.rankbar .ranktabs::-webkit-scrollbar{display:none}
+.rankbar .ranktabs a{flex:none}
+.rankbar .sortsel{margin-top:0}
+.qnote{margin:20px 0 0;font:500 14px/1.4 var(--f-body);color:var(--muted)}
 .sortseg{display:inline-flex;padding:3px;border-radius:999px;background:var(--surface-soft);gap:2px}
 .sortseg a{display:inline-flex;align-items:center;height:30px;padding:0 14px;border-radius:999px;font:600 13.5px/1 var(--f-body);color:var(--muted);text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}
 .sortseg a:hover{color:var(--ink)}
@@ -277,7 +284,7 @@ a.rb:hover{filter:brightness(.96)}
 .rrow .tp:hover{color:var(--ink)}
 .rrow .st{font:800 22px/1 "Pretendard Variable",Pretendard,var(--f-body);color:var(--ink);white-space:nowrap;text-align:right}
 .rrow .st b{color:var(--star);font-weight:400;margin-right:4px}
-@media (max-width:900px){.ranktabs a{height:40px}.podium{grid-template-columns:1fr}.pd{min-height:0}.pd .no{font-size:44px}}
+@media (max-width:900px){.ranktabs a{height:36px}.podium{grid-template-columns:1fr}.pd{min-height:0}.pd .no{font-size:44px}}
 @media (max-width:640px){.rrow{grid-template-columns:36px minmax(0,1fr) auto;gap:12px;padding:18px 4px}.rrow .meter .bar{display:none}.rrow .no{font-size:22px}.rrow .st{font-size:16px}}
 
 footer{background:var(--surface-dark);color:var(--on-dark-soft);font-size:14px}
@@ -292,6 +299,11 @@ footer small{display:block;margin-top:12px;font-size:13px;color:var(--on-dark-so
 <body>
 <nav class="topnav"><div class="inner">
   <a class="wordmark" href="#all">Skill Archive</a>
+  <div class="seg" role="group" aria-label="출처">
+    <button id="src-all" data-src="all" aria-pressed="true">전체</button>
+    <button id="src-repo" data-src="repo" aria-pressed="false">GitHub</button>
+    <button id="src-site" data-src="site" aria-pressed="false">웹사이트</button>
+  </div>
   <div class="navtools">
     <label class="field">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -306,13 +318,6 @@ footer small{display:block;margin-top:12px;font-size:13px;color:var(--on-dark-so
 
 <div class="inner layout">
   <aside class="side" aria-label="카테고리">
-    <div>
-      <div class="seg" aria-label="출처">
-        <button id="src-all" data-src="all" aria-pressed="true">전체</button>
-        <button id="src-repo" data-src="repo" aria-pressed="false">GitHub</button>
-        <button id="src-site" data-src="site" aria-pressed="false">웹사이트</button>
-      </div>
-    </div>
     <div class="topicgroups" id="nav-topic"></div>
     <nav class="navgroup" aria-label="직군"><h2>직군</h2><ul id="nav-role"></ul></nav>
     <section class="navgroup rank" aria-label="스타 순위"><h2>스타 순위</h2><div class="tabs" id="rank-tabs"></div><ol id="rank-list"></ol><a class="more" id="rank-more" href="#rank">전체 보기 →</a></section>
@@ -320,10 +325,7 @@ footer small{display:block;margin-top:12px;font-size:13px;color:var(--on-dark-so
 
   <main>
     <nav class="viewtabs" aria-label="보기"><a href="#all" id="vt-list">전체 보기</a><i aria-hidden="true"></i><a href="#rank" id="vt-rank">스킬 순위</a></nav>
-    <header class="feedhead">
-      <div class="fh-text"><h1 id="title"></h1><p id="lede"></p></div>
-      <label class="sortsel"><span class="sr">정렬</span><select id="sort" aria-label="정렬"></select></label>
-    </header>
+    <div class="rankbar" id="bar"></div>
     <div id="feed"></div>
   </main>
 </div>
@@ -370,6 +372,7 @@ const sortList=(l,s)=>{const a=[...l];
   else if(s==="name"){const nm=x=>(x.sub||(x.kind==="repo"?x.n.split("/").pop():x.n)).toLowerCase();a.sort((x,y)=>nm(x).localeCompare(nm(y),"ko"))}
   else a.sort(st);
   return a};
+const barHtml=(tabs,sort)=>`<div class="tabs ranktabs" role="group" aria-label="직군">${tabs}</div><label class="sortsel"><span class="sr">정렬</span><select id="sort" aria-label="정렬">${sortOpts(sort)}</select></label>`;
 const rankHref=(role,sort)=>"#rank"+(role==="all"?"":"-"+role)+(sort&&sort!=="star"?"/"+sort:"");
 const fmtDate=d=>d?`${+d.slice(5,7)}월 ${+d.slice(8,10)}일 등록`:"";
 const shortName=x=>x.sub||(x.kind==="repo"?x.n.split("/")[1]:x.n);
@@ -385,18 +388,17 @@ function renderRank(){
 }
 function rankPage(role,sort){
   sort=sort||"star";const list=sortList(ranked(role),sort);const rn=role==="all"?"전체":roleName(role);const top=list[0]?list[0].s:1;
-  $(".feedhead").hidden=true;
-  const tabs=`<div class="rankbar"><div class="tabs ranktabs" role="group" aria-label="직군">${RT.map(r=>`<a href="${rankHref(r.id,sort)}" aria-current="${r.id===role}">${r.name}<span style="opacity:.6;margin-left:5px">${ranked(r.id).length}</span></a>`).join("")}</div><label class="sortsel"><span class="sr">정렬</span><select id="rank-sort" aria-label="정렬" data-role="${role}">${sortOpts(sort)}</select></label></div>`;
+  $("#bar").innerHTML=barHtml(RT.map(r=>`<a href="${rankHref(r.id,sort)}" aria-current="${r.id===role}">${r.name}</a>`).join(""),sort);
   const own=x=>x.sub?x.n:x.n.split("/")[0];
   const usePod=false;
   const pod=!usePod?"":list.slice(0,3).map((x,i)=>`<a class="pd" href="${ghHref(x)}" target="_blank" rel="noopener"><span class="no">${i+1}</span><h2>${esc(shortName(x))}</h2><div class="ow">${esc(own(x))} · ${topicOf(x.t).name}</div><p>${esc(brief(x))}</p><div class="ft">${recB(x)}<span class="big">${STAR}${fmt(x.s)}</span></div></a>`).join("");
   const rows=list.slice(usePod?3:0).map((x,i)=>{const t=topicOf(x.t);const no=i+(usePod?4:1);
     return `<div class="rrow"><span class="no">${no}</span><div><h2><a href="${ghHref(x)}" target="_blank" rel="noopener">${esc(shortName(x))}</a>${recB(x)}</h2><div class="meta2"><span class="owner">${esc(own(x))}</span><a class="tp" href="#topic-${x.t}">${t.name}</a>${x.l?`<span>${esc(x.l)}</span>`:""}${(sort==="new"||sort==="old")&&x.added?`<span>${fmtDate(x.added)}</span>`:""}</div><p class="rd">${esc(x.d)}${noteHtml(x)}</p>${useHtml(x,role)}</div><div class="meter"><span class="st">${STAR}${fmt(x.s)}</span><div class="bar"><i style="width:${Math.max(2,Math.round(x.s/top*100))}%"></i></div></div></div>`}).join("");
-  $("#feed").innerHTML=tabs+(usePod?`<div class="podium">${pod}</div>`:"")+`<div class="rows">${rows}</div>`;
+  $("#feed").innerHTML=(usePod?`<div class="podium">${pod}</div>`:"")+`<div class="rows">${rows}</div>`;
 }
 
 function parseHash(){const h=location.hash.slice(1);
-  let m=h.match(/^topic-(\w+)$/);if(m&&topicOf(m[1]))return{type:"topic",id:m[1]};
+  let m=h.match(/^topic-(\w+)(?:\/(\w+))?$/);if(m&&topicOf(m[1]))return{type:"topic",id:m[1],role:ROLES.find(r=>r.id===m[2])?m[2]:null};
   m=h.match(/^role-(\w+)$/);if(m&&ROLES.find(r=>r.id===m[1]))return{type:"role",id:m[1]};
   m=h.match(/^rank(?:-(\w+))?(?:\/(\w+))?$/);if(m&&RT.find(r=>r.id===(m[1]||"all")))return{type:"rank",id:m[1]||"all",sort:SORTS.find(o=>o.id===m[2])?m[2]:"star"};
   return null;}
@@ -443,20 +445,23 @@ function render(){
   $("#vt-list").href=lastList;$("#vt-list").setAttribute("aria-current",isRank?"false":"page");$("#vt-rank").setAttribute("aria-current",isRank?"page":"false");
   if(isRank){rankRole=sel.id;renderRank();rankPage(sel.id,sel.sort);return}
   renderRank();
-  let items=base,title="",lede="",role=null;
-  if(sel&&sel.type==="topic"){const t=topicOf(sel.id);items=base.filter(x=>inT(x,sel.id));title=t.name;lede=t.desc}
-  if(sel&&sel.type==="role"){const r=ROLES.find(r=>r.id===sel.id);items=base.filter(x=>x.r[sel.id]);title=r.name;lede=r.desc;role=sel.id}
-  if(q)lede=`“${esc(q)}” 검색 결과 ${items.length}개`;
-  $("#title").textContent=title;$("#title").hidden=!title;$("#lede").innerHTML=lede;$("#lede").hidden=!lede;$(".feedhead").hidden=false;$(".feedhead").classList.toggle("bare",!title&&!lede);
-  $("#sort").innerHTML=sortOpts(listSort);items=sortList(items,listSort);
-  $("#feed").innerHTML=items.map(x=>post(x,role)).join("")||`<p class="empty">맞는 항목이 없습니다.</p>`;
+  let items=base,role=null;
+  const tid=sel&&sel.type==="topic"?sel.id:null;
+  if(tid){items=base.filter(x=>inT(x,tid));role=sel.role}
+  if(sel&&sel.type==="role")role=sel.id;
+  if(role)items=items.filter(x=>x.r[role]);
+  const lhref=rid=>tid?`#topic-${tid}`+(rid==="all"?"":"/"+rid):(rid==="all"?"#all":"#role-"+rid);
+  $("#bar").innerHTML=barHtml(RT.map(r=>`<a href="${lhref(r.id)}" aria-current="${r.id===(role||"all")}">${r.name}</a>`).join(""),listSort);
+  items=sortList(items,listSort);
+  $("#feed").innerHTML=`<div class="rows">${q?`<p class="qnote">“${esc(q)}” 검색 결과 ${items.length}개</p>`:""}${items.map(x=>post(x,role)).join("")||`<p class="empty">맞는 항목이 없습니다.</p>`}</div>`;
 }
 addEventListener("hashchange",()=>{render();const b=matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";$("main").scrollTo({top:0,behavior:b});scrollTo({top:0,behavior:b})});
 document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{src=b.dataset.src;render()}));
 $("#q").addEventListener("input",()=>{if(parseHash()?.type==="rank")location.hash="#all";render()});
 $("#rank-tabs").addEventListener("click",e=>{const b=e.target.closest("[data-rr]");if(b){rankRole=b.dataset.rr;renderRank()}});
-$("#feed").addEventListener("change",e=>{if(e.target.id==="rank-sort")location.hash=rankHref(e.target.dataset.role,e.target.value)});
-$("#sort").addEventListener("change",e=>{listSort=e.target.value;try{localStorage.setItem("listSort",listSort)}catch(_){}render()});
+$("#bar").addEventListener("change",e=>{if(e.target.id!=="sort")return;const sel=parseHash();
+  if(sel&&sel.type==="rank"){location.hash=rankHref(sel.id,e.target.value);return}
+  listSort=e.target.value;try{localStorage.setItem("listSort",listSort)}catch(_){}render()});
 const themeBtn=$("#theme");
 const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches};
 const syncTheme=()=>themeBtn.setAttribute("aria-label",isDark()?"라이트 모드로 바꾸기":"다크 모드로 바꾸기");
