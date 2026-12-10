@@ -343,6 +343,7 @@ a.chip{text-decoration:none}a.chip:hover{color:var(--ink);background:var(--surfa
 .top svg{width:10px;height:10px;flex:none;color:#E9A100}
 h2>.top:first-of-type:not(.rec+.top){margin-left:7px}
 .rank .top,.rrow .top{display:none!important}
+.top b{font-weight:inherit;color:var(--faint);margin-right:3px}
 .rank .top{gap:1.5px;height:15px;padding:0 4px 0 3px;margin-left:3px;border-radius:3.5px;font-size:9px}
 .rank .rec+.top{margin-left:3px}
 .rank .top svg{width:8.5px;height:8.5px}
@@ -534,7 +535,7 @@ const brief=x=>x.d.split(/(?<=[.다])\s/)[0].replace(/\.$/,"");
 const recB0=x=>x.rec?`<span class="rec">추천</span>`:"";
 // TOP 100: 전체 스타 수 상위 100개에 붙는 태그 (추천 태그 오른쪽)
 const TOP100=new Map(ITEMS.filter(x=>x.kind==="repo"&&x.s!=null).sort((a,b)=>b.s-a.s).slice(0,100).map((x,i)=>[x,i+1]));
-const recB=x=>recB0(x)+(TOP100.has(x)?`<span class="top" title="전체 스타 수 ${TOP100.get(x)}위">TOP ${TOP100.get(x)}</span>`:"");
+const recB=x=>recB0(x)+(TOP100.has(x)?`<span class="top" title="전체 스타 수 ${TOP100.get(x)}위"><b>TOP</b>${TOP100.get(x)}</span>`:"");
 const noteHtml=x=>x.note?`<span class="note">${esc(x.note)}</span>`:"";
 const inT=(x,id)=>x.t===id||(x.also||[]).includes(id);
 const ghHref=x=>x.href||"https://github.com/"+x.n;
