@@ -325,6 +325,14 @@ a.chip{text-decoration:none}a.chip:hover{color:var(--ink);background:var(--surfa
 /* 추천: 검정 바탕(다크 모드는 흰 바탕) + 엄지 아이콘. 다른 태그와 달리 유일하게 진한 바탕·아이콘을 가진다 */
 .rec,.rank .rec{gap:2px;height:18px;padding:0 6px 0 4px;margin-left:7px;border-radius:4px;font:700 10.5px/1 "Pretendard Variable",Pretendard,var(--f-body);background:var(--primary);color:var(--on-primary)}
 .rec svg{width:10px;height:10px;flex:none}
+.top{display:inline-flex;align-items:center;vertical-align:middle;gap:2px;height:18px;padding:0 6px 0 4px;margin-left:4px;border-radius:4px;font:700 10.5px/1 var(--f-body);background:#FFF1C2;color:#8A5300;white-space:nowrap}
+.top svg{width:10px;height:10px;flex:none;color:#E9A100}
+h2>.top:first-of-type:not(.rec+.top){margin-left:7px}
+.rank .top{gap:1.5px;height:15px;padding:0 4px 0 3px;margin-left:3px;border-radius:3.5px;font-size:9px}
+.rank .rec+.top{margin-left:3px}
+.rank .top svg{width:8.5px;height:8.5px}
+:root[data-theme="dark"] .top{background:rgba(245,179,1,.16);color:#F7C948}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .top{background:rgba(245,179,1,.16);color:#F7C948}}
 /* 좁은 곳(사이드 순위)에서는 한 단계 작게 */
 .rank .rec{gap:1.5px;height:15px;padding:0 4px 0 3px;margin-left:5px;border-radius:3.5px;font-size:9px}
 .rank .rec svg{width:8.5px;height:8.5px}
@@ -452,7 +460,10 @@ const rankHref=(role,sort)=>"#rank"+(role==="all"?"":"-"+role)+(sort&&sort!=="st
 const fmtDate=d=>d?`${+d.slice(5,7)}월 ${+d.slice(8,10)}일 등록`:"";
 const shortName=x=>x.sub||(x.kind==="repo"?x.n.split("/")[1]:x.n);
 const brief=x=>x.d.split(/(?<=[.다])\s/)[0].replace(/\.$/,"");
-const recB=x=>x.rec?`<span class="rec"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 10v11H4.5A1.5 1.5 0 0 1 3 19.5v-8A1.5 1.5 0 0 1 4.5 10zm2 11h8.2a2.2 2.2 0 0 0 2.2-1.8l1.3-6.6A2.2 2.2 0 0 0 18.5 10H14l.8-3.9a1.9 1.9 0 0 0-3.5-1.3L9 10z"/></svg>추천</span>`:"";
+const recB0=x=>x.rec?`<span class="rec"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 10v11H4.5A1.5 1.5 0 0 1 3 19.5v-8A1.5 1.5 0 0 1 4.5 10zm2 11h8.2a2.2 2.2 0 0 0 2.2-1.8l1.3-6.6A2.2 2.2 0 0 0 18.5 10H14l.8-3.9a1.9 1.9 0 0 0-3.5-1.3L9 10z"/></svg>추천</span>`:"";
+// TOP 100: 전체 스타 수 상위 100개에 붙는 태그 (추천 태그 오른쪽)
+const TOP100=new Set(ITEMS.filter(x=>x.kind==="repo"&&x.s!=null).sort((a,b)=>b.s-a.s).slice(0,100));
+const recB=x=>recB0(x)+(TOP100.has(x)?`<span class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.5 5.1 5.6.8-4.1 4 1 5.6L12 16.4l-5 2.7 1-5.6-4.1-4 5.6-.8z" fill="currentColor" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>TOP 100</span>`:"");
 const noteHtml=x=>x.note?`<span class="note">${esc(x.note)}</span>`:"";
 const inT=(x,id)=>x.t===id||(x.also||[]).includes(id);
 const ghHref=x=>x.href||"https://github.com/"+x.n;
