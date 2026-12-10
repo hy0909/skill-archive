@@ -157,6 +157,7 @@ a.rb:hover{filter:brightness(.96)}
 
 /* 오른쪽 글 목록 */
 .feedhead{padding-bottom:28px;border-bottom:1px solid var(--hairline);display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.feedhead[hidden]{display:none}
 .feedhead .fh-text{min-width:0}
 .feedhead.bare{padding-bottom:16px;justify-content:flex-end}
 .feedhead.bare .fh-text{display:none}
@@ -188,6 +189,10 @@ a.rb:hover{filter:brightness(.96)}
 .post .desc{margin:0;font-size:16px;line-height:1.7;color:var(--body);max-width:40em}
 .fragment{background:var(--surface-card);border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.6;color:var(--body);max-width:40em}
 .fragment .who{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);margin-bottom:4px}
+.fragment .uses{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.fragment .uses li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:baseline}
+.fragment .uses .rb{font-size:12px;padding:2px 8px;white-space:nowrap}
+.rrow .fragment{margin-top:12px;font-size:14px}
 .post .tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .chip{font:500 12px/1.4 var(--f-body);background:var(--surface-card);color:var(--body);border-radius:999px;padding:3px 10px}
 .post .links{grid-column:2;grid-row:2/4;display:flex;flex-direction:column;gap:8px;align-self:start;padding-top:4px}
@@ -331,10 +336,10 @@ function rankPage(role,sort){
   $(".feedhead").hidden=true;
   const tabs=`<div class="rankbar"><div class="tabs ranktabs" role="group" aria-label="직군">${RT.map(r=>`<a href="${rankHref(r.id,sort)}" aria-current="${r.id===role}">${r.name}<span style="opacity:.6;margin-left:5px">${ranked(r.id).length}</span></a>`).join("")}</div><div class="sortseg" role="group" aria-label="정렬">${SORTS.map(o=>`<a href="${rankHref(role,o.id)}" aria-current="${o.id===sort}">${o.name}</a>`).join("")}</div></div>`;
   const own=x=>x.sub?x.n:x.n.split("/")[0];
-  const usePod=sort==="star";
+  const usePod=false;
   const pod=!usePod?"":list.slice(0,3).map((x,i)=>`<a class="pd" href="${ghHref(x)}" target="_blank" rel="noopener"><span class="no">${i+1}</span><h2>${esc(shortName(x))}</h2><div class="ow">${esc(own(x))} · ${topicOf(x.t).name}</div><p>${esc(brief(x))}</p><div class="ft">${recB(x)}<span class="big">★ ${fmt(x.s)}</span></div></a>`).join("");
   const rows=list.slice(usePod?3:0).map((x,i)=>{const t=topicOf(x.t);const no=i+(usePod?4:1);
-    return `<div class="rrow"><span class="no">${no}</span><div><h2><a href="${ghHref(x)}" target="_blank" rel="noopener">${esc(shortName(x))}</a>${recB(x)}</h2><div class="meta2"><span class="owner">${esc(own(x))}</span><a class="tp" href="#topic-${x.t}">${t.name}</a>${x.l?`<span>${esc(x.l)}</span>`:""}${sort==="new"&&x.added?`<span>${fmtDate(x.added)}</span>`:""}</div><p class="rd">${esc(x.d)}${noteHtml(x)}</p></div><div class="meter"><span class="st">★ ${fmt(x.s)}</span><div class="bar"><i style="width:${Math.max(2,Math.round(x.s/top*100))}%"></i></div></div></div>`}).join("");
+    return `<div class="rrow"><span class="no">${no}</span><div><h2><a href="${ghHref(x)}" target="_blank" rel="noopener">${esc(shortName(x))}</a>${recB(x)}</h2><div class="meta2"><span class="owner">${esc(own(x))}</span><a class="tp" href="#topic-${x.t}">${t.name}</a>${x.l?`<span>${esc(x.l)}</span>`:""}${sort==="new"&&x.added?`<span>${fmtDate(x.added)}</span>`:""}</div><p class="rd">${esc(x.d)}${noteHtml(x)}</p>${useHtml(x,role)}</div><div class="meter"><span class="st">★ ${fmt(x.s)}</span><div class="bar"><i style="width:${Math.max(2,Math.round(x.s/top*100))}%"></i></div></div></div>`}).join("");
   $("#feed").innerHTML=tabs+(usePod?`<div class="podium">${pod}</div>`:"")+`<div class="rows">${rows}</div>`;
 }
 
@@ -348,13 +353,17 @@ function match(x,q){if(!q)return true;
   const hay=[x.n,x.sub||"",x.d,x.l,...x.tags,topicOf(x.t).name,...Object.keys(x.r).map(roleName), x.note||"",...Object.values(x.r)].join(" ").toLowerCase();
   return q.toLowerCase().split(/\s+/).every(w=>hay.includes(w));}
 
+function useHtml(x,role){
+  if(role&&role!=="all")return x.r[role]?`<div class="fragment"><div class="who">활용 목적</div>${esc(x.r[role])}</div>`:"";
+  const rs=ROLES.filter(r=>x.r[r.id]);if(!rs.length)return "";
+  return `<div class="fragment"><div class="who">활용 목적</div><ul class="uses">${rs.map(r=>`<li><span class="rb ${r.id}">${r.name}</span><span>${esc(x.r[r.id])}</span></li>`).join("")}</ul></div>`}
 function post(x,role){
   const t=topicOf(x.t);const isRepo=x.kind==="repo",noLink=x.kind==="name";
   const [owner,name]=noLink?["저장소 없음",x.n]:isRepo?[x.sub?x.n:x.n.split("/")[0],shortName(x)]:[new URL(x.site).hostname.replace(/^www\./,""),x.n];
   const href=noLink?"":isRepo?ghHref(x):x.site;
   const meta=[`<a href="#topic-${x.t}" style="color:inherit;text-decoration:none">${t.name}</a>`,`<span class="code">${x.call}</span>`,
     isRepo?`<span><span class="star">★</span> ${fmt(x.s)}</span>`:noLink?"이름만 기록":"웹사이트",esc(x.l)].filter(Boolean).join('<span class="sep">/</span>');
-  const frag=role?`<div class="fragment"><div class="who">활용 목적</div>${esc(x.r[role])}</div>`:"";
+  const frag=useHtml(x,role);
   const roles=ROLES.filter(r=>x.r[r.id]).map(r=>`<a class="rb ${r.id}" href="#role-${r.id}">${r.name}</a>`).join("");
   const tags=x.tags.slice(0,3).map(g=>`<span class="chip">#${esc(g)}</span>`).join("");
   return `<article class="post">
