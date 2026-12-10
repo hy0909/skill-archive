@@ -434,11 +434,11 @@ a.chip:hover,.post a.rb:hover,.rrow a.rb:hover{transform:translateY(-1px)}
 /* 로고 왼쪽 끝을 사이드바 글자 시작(항목 안쪽 여백 10px)에 맞춘다 */
 @media (min-width:901px){.brand{padding-left:10px}.hero{--brand-pad:10px}}
 .mainnav{display:flex;align-items:center;gap:28px}
-.mainnav a{font:800 19px/1 "Pretendard Variable",Pretendard,var(--f-body);color:#949494;text-decoration:none;padding:6px 0;position:relative;white-space:nowrap}
+.mainnav a{font:800 19px/1 "Pretendard Variable",Pretendard,var(--f-body);color:color-mix(in srgb,var(--ink) 28%,var(--canvas));text-decoration:none;padding:6px 0;position:relative;white-space:nowrap}
 @media (max-width:640px){.mainnav a{font-size:16px}.wordmark{font-size:17px}}
 .mainnav a:hover{color:var(--body)}
 .mainnav a[aria-current="page"]{color:var(--ink)}
-.mainnav a[aria-current="page"]::after{content:"";position:absolute;left:0;right:0;bottom:-19px;height:2px;background:var(--ink)}
+.mainnav a[aria-current="page"]::after{display:none}
 @media (max-width:640px){
   .topnav .inner{height:auto;padding-block:10px;grid-template-columns:minmax(0,1fr) auto;row-gap:10px}
   .topnav .brand{gap:16px}.mainnav{gap:14px}.mainnav a[aria-current="page"]::after{bottom:-4px}
@@ -450,17 +450,17 @@ a.chip:hover,.post a.rb:hover,.rrow a.rb:hover{transform:translateY(-1px)}
 @media (max-width:640px){#bar .seg button{padding:0 10px}}
 
 /* 메인 슬라이드 배너 (화면 전체 폭) */
-.hero{position:relative;height:120px;overflow:hidden;background:#111214;color:#fff;isolation:isolate}
+.hero{position:relative;height:200px;overflow:hidden;background:#111214;color:#fff;isolation:isolate}
 .hero-slide{position:absolute;inset:0;display:block;text-decoration:none;color:inherit;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility .7s}
 .hero-slide.on{opacity:1;visibility:visible}
 .hero-slide::before{content:"";position:absolute;inset:0;z-index:-1;background:
   radial-gradient(42% 150% at 92% -30%,var(--glow) 0%,transparent 70%),
   radial-gradient(20% 90% at 66% 120%,color-mix(in srgb,var(--glow) 80%,transparent) 0%,transparent 70%)}
 .hero-in{height:100%;display:flex;align-items:center;gap:24px}
-.hero-slide .tx{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding-left:var(--brand-pad,0px)}
+.hero-slide .tx{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding-left:var(--brand-pad,0px)}
 .hero-slide .ey{font:700 10.5px/1 var(--f-body);letter-spacing:.08em;color:rgba(255,255,255,.6);padding:5px 9px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
-.hero-slide strong{max-width:100%;font:800 clamp(20px,2.1vw,25px)/1.25 var(--f-body);letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hero-slide span.sub{max-width:100%;font:500 16px/1.35 var(--f-body);color:rgba(255,255,255,.66);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-slide strong{max-width:100%;font:800 clamp(30px,3.5vw,50px)/1.2 var(--f-body);letter-spacing:-1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-slide span.sub{max-width:100%;font:500 20px/1.4 var(--f-body);color:rgba(255,255,255,.66);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hero-slide .go{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 22px;border-radius:999px;background:#fff;color:#111;font:700 15px/1 var(--f-body);transition:transform .2s}
 .hero-slide:hover .go{transform:translateX(2px)}
 .hero-ctl{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:2;display:flex;justify-content:flex-end;pointer-events:none}
@@ -474,10 +474,10 @@ a.chip:hover,.post a.rb:hover,.rrow a.rb:hover{transform:translateY(-1px)}
 :root[data-theme="dark"] .hero{background:#17181b;border-bottom:1px solid #26272b}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero{background:#17181b;border-bottom:1px solid #26272b}}
 @media (max-width:640px){
-  .hero{height:128px}
+  .hero{height:170px}
   .hero-slide .go{display:none}
-  .hero-slide strong{font-size:19px;white-space:normal}
-  .hero-slide span.sub{font-size:13px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .hero-slide strong{font-size:26px;white-space:normal;letter-spacing:-.5px}
+  .hero-slide span.sub{font-size:16px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
   .hero-ctl{top:auto;bottom:10px;transform:none}.hero-ctl .pg{height:28px;font-size:11px}.hero-ctl button{width:22px;height:22px}.hero-slide .tx{padding-right:0}
 }
 @media (prefers-reduced-motion:reduce){.hero-slide{transition:none}}
