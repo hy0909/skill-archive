@@ -91,6 +91,9 @@ h1,h2,h3{font-family:var(--f-display);font-weight:600;color:var(--ink);margin:0;
 .layout>.side{grid-column:1/span 3}
 .layout>main{grid-column:4/span 9;padding-left:clamp(0px,2vw,32px)}
 @media (max-width:1200px) and (min-width:901px){.layout>.side{grid-column:1/span 4}.layout>main{grid-column:5/span 8;padding-left:0}}
+/* 사이드바를 오른쪽으로 */
+@media (min-width:901px){.layout>.side{grid-column:10/span 3;grid-row:1}.layout>main{grid-column:1/span 9;grid-row:1;padding-left:0;padding-right:clamp(0px,2vw,32px)}}
+@media (max-width:1200px) and (min-width:901px){.layout>.side{grid-column:9/span 4}.layout>main{grid-column:1/span 8;padding-right:0}}
 .layout>*{min-width:0}
 @media (max-width:900px){.layout{grid-template-columns:1fr;gap:24px;padding-block:24px 64px}.layout>.side,.layout>main{grid-column:1;padding-left:0}}
 
