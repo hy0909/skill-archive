@@ -133,7 +133,7 @@ a.rb:hover{filter:brightness(.96)}
 .headctl{display:flex;align-items:center;gap:10px;flex:none}
 @media (max-width:640px){.pagehead{flex-wrap:wrap;row-gap:14px}.headctl{width:100%;justify-content:space-between}}
 .post .desc+.fragment,.rrow .desc+.fragment{margin-top:-4px}
-.post .body>div:first-child+.desc{margin-top:-12px}
+.post .body>div:first-child+.desc{margin-top:-14px}
 .rank{--rk:var(--ink);padding:14px 12px 6px;border-radius:14px;border:1px solid var(--hairline);background:var(--canvas)}
 .rank .rankhd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 4px 8px}
 .rank .rankhd h2{margin:0;font:700 15px/1.3 var(--f-body);letter-spacing:0;color:var(--ink)}
@@ -220,7 +220,7 @@ a.rb:hover{filter:brightness(.96)}
 .viewtabs a[aria-current="page"]{color:var(--ink)}
 .viewtabs i{width:1px;height:.9em;font-size:clamp(28px,3.4vw,40px);background:var(--hairline)}
 .feedhead p{margin:0;font-size:17px;color:var(--muted);max-width:36em}
-.post{padding:32px 0;border-bottom:1px solid var(--hairline);display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:8px 32px}
+.post{position:relative;z-index:0;padding:32px 0;border-bottom:1px solid var(--hairline);display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:8px 32px}
 .thumb{grid-column:2;grid-row:1;width:240px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--surface-card);position:relative;align-self:start}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .thumb .th-ic{display:none}
@@ -252,7 +252,13 @@ a.rb:hover{filter:brightness(.96)}
 .post .meta .star{color:var(--muted-soft)}
 .post h2{font-family:var(--f-body);font-weight:800;font-size:clamp(18px,2vw,20px);line-height:1.3;letter-spacing:0;overflow-wrap:anywhere}
 .post h2 a{color:inherit;text-decoration:none}
-.post h2 a:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+/* 글 어디를 눌러도 스킬 링크로 간다. 마우스를 올리면 밑선 안쪽에 바탕이 깔린다(밑선은 직선 그대로) */
+.post h2 a::after{content:"";position:absolute;inset:0;z-index:1}
+.post::before{content:"";position:absolute;inset:4px -16px 5px;z-index:-1;border-radius:14px;background:transparent;transition:background .15s}
+.post:hover::before{background:var(--surface-soft)}
+.post:hover h2 a{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.post .tags,.post .thumb{position:relative;z-index:2}
+.post:hover .fragment,.rrow:hover .fragment{background:var(--surface-card)}
 .post .owner{font:400 13px/1.4 var(--f-code);color:var(--faint);margin-top:4px;overflow-wrap:anywhere}
 .post .body{grid-column:1;grid-row:1;min-width:0;display:flex;flex-direction:column;gap:14px}
 .post .desc,.rrow .desc{margin:0;font-size:16px;line-height:1.7;color:var(--body);max-width:40em}
@@ -318,7 +324,7 @@ a.chip{text-decoration:none}a.chip:hover{color:var(--ink);background:var(--surfa
 .rrow .tp{display:inline}
 .rrow.top .no{color:var(--ink)}
 .rrow .rbody{min-width:0;display:flex;flex-direction:column;gap:14px}
-.rrow .rbody>h2+.desc{margin-top:-12px}
+.rrow .rbody>h2+.desc{margin-top:-14px}
 .rrow .added{font:400 12px/1.4 var(--f-body);color:var(--faint);margin-top:-6px}
 .rrow h2{font:800 clamp(18px,2vw,20px)/1.3 var(--f-body);color:var(--ink);overflow-wrap:anywhere}
 .rrow h2 a{color:inherit;text-decoration:none}
@@ -394,7 +400,7 @@ a.chip:hover,.post a.rb:hover,.rrow a.rb:hover{transform:translateY(-1px)}
 .thumb img{transition:transform .45s cubic-bezier(.2,.7,.3,1)}
 .thumb:hover img{transform:scale(1.04)}
 .thumb.noimg .th-ic{transition:transform .35s cubic-bezier(.3,.7,.4,1.4)}
-.thumb.noimg:hover .th-ic{transform:scale(1.12) rotate(-6deg)}
+.thumb.noimg:hover .th-ic,.post:hover .thumb.noimg .th-ic{transform:scale(1.12)}
 /* 목록 글: 화면이 바뀔 때 아래에서 살짝 떠오른다 */
 .rows>.post,.rows>.rrow{animation:rise .35s cubic-bezier(.2,.7,.3,1) both}
 .rows>:nth-child(2){animation-delay:.03s}.rows>:nth-child(3){animation-delay:.06s}.rows>:nth-child(4){animation-delay:.09s}.rows>:nth-child(5){animation-delay:.12s}.rows>:nth-child(n+6){animation-delay:.15s}
