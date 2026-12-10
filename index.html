@@ -57,10 +57,10 @@ h1,h2,h3{font-family:var(--f-display);font-weight:600;color:var(--ink);margin:0;
 .topnav .inner{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .wordmark{font-family:"Cal Sans",var(--f-display);font-size:22px;letter-spacing:0;color:var(--ink);text-decoration:none;white-space:nowrap}
 
-/* 12칼럼 그리드: 사이드바 3칸, 본문 9칸 (1440px 기준 칸 너비 약 93px, 칸 사이 24px) */
+/* 12칼럼 그리드: 사이드바 4칸, 본문 8칸 (1440px 기준 칸 너비 약 93px, 칸 사이 24px) */
 .layout{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;padding-block:48px 96px}
-.layout>.side{grid-column:1/span 3}
-.layout>main{grid-column:4/span 9;padding-left:clamp(0px,2vw,32px)}
+.layout>.side{grid-column:1/span 4}
+.layout>main{grid-column:5/span 8;padding-left:clamp(0px,2vw,32px)}
 @media (max-width:1200px) and (min-width:901px){.layout>.side{grid-column:1/span 4}.layout>main{grid-column:5/span 8;padding-left:0}}
 .layout>*{min-width:0}
 @media (max-width:900px){.layout{grid-template-columns:1fr;gap:24px;padding-block:24px 64px}.layout>.side,.layout>main{grid-column:1;padding-left:0}}
@@ -91,21 +91,22 @@ a.rb:hover{filter:brightness(.96)}
 .tabs button,.tabs a{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;border:1px solid var(--hairline);background:var(--canvas);color:var(--muted);font:500 12.5px/1 var(--f-body);cursor:pointer;text-decoration:none;white-space:nowrap}
 .tabs button:hover,.tabs a:hover{color:var(--ink)}
 .tabs [aria-pressed="true"],.tabs [aria-current="true"]{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
-.rank .tabs{margin:0 0 8px 6px}
+.rank .tabs{margin:0 0 10px;gap:6px}
+.rank .tabs button{height:32px;padding:0 12px;font-size:13.5px}
 .rank ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.rank li a{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 8px;border-bottom:1px solid var(--hairline-soft);font:500 14px/1.4 var(--f-body);color:var(--body);text-decoration:none}
+.rank li a{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:start;gap:12px;padding:14px 8px;border-bottom:1px solid var(--hairline-soft);font:500 14px/1.4 var(--f-body);color:var(--body);text-decoration:none}
 .rank li a:hover{background:var(--surface-soft);color:var(--ink)}
-.rank .no{font:800 15px/1 "Pretendard Variable",Pretendard,sans-serif;color:var(--muted-soft);text-align:center}
+.rank .no{font:800 18px/22px "Pretendard Variable",Pretendard,sans-serif;color:var(--muted-soft);text-align:center}
 .rank li:nth-child(-n+3) .no{color:#5865F2}
-.rank .nm{min-width:0;display:flex;flex-direction:column;gap:1px}
+.rank .nm{min-width:0;display:flex;flex-direction:column;gap:3px}
 .rank .nm b{display:flex;align-items:center;min-width:0}
-.rank .nm b i{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank .nm b i{font-style:normal;overflow-wrap:anywhere}
 .rank .nm b .rec{flex:none}
-.rank .nm small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rank .nm b{font-weight:700;color:var(--ink);font-size:14.5px}
-.rank .nm small{font:400 12.5px/1.45 var(--f-body);color:var(--muted)}
-.rank .st{font:700 13px/1 "Pretendard Variable",Pretendard,sans-serif;color:var(--ink);white-space:nowrap}
-.rank .more{display:inline-flex;margin:12px 0 0 8px;font:600 13px/1.4 var(--f-body);color:var(--ink);text-decoration:none}
+.rank .nm small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.rank .nm b{font-weight:700;color:var(--ink);font-size:15.5px;line-height:22px}
+.rank .nm small{font:400 13.5px/1.5 var(--f-body);color:var(--body)}
+.rank .st{font:700 14.5px/22px "Pretendard Variable",Pretendard,sans-serif;color:var(--ink);white-space:nowrap}
+.rank .more{display:inline-flex;margin:14px 0 0 8px;font:600 14px/1.4 var(--f-body);color:var(--ink);text-decoration:none}
 .rank .more:hover{text-decoration:underline;text-underline-offset:3px}
 .side .about{font-size:13px;line-height:1.6;color:var(--muted);margin:0;padding:16px;background:var(--surface-soft);border-radius:12px}
 @media (max-width:900px){
@@ -273,7 +274,7 @@ function rankPage(role){
   $(".feedhead").hidden=true;
   const tabs=`<div class="tabs ranktabs">${RT.map(r=>`<a href="#rank${r.id==="all"?"":"-"+r.id}" aria-current="${r.id===role}">${r.name}<span style="opacity:.6;margin-left:5px">${ranked(r.id).length}</span></a>`).join("")}</div>`;
   const own=x=>x.sub?x.n:x.n.split("/")[0];
-  const pod=list.slice(0,3).map((x,i)=>`<a class="pd" href="${ghHref(x)}" target="_blank" rel="noopener"><span class="no">${i+1}</span><h2>${esc(shortName(x))}</h2><div class="ow">${esc(own(x))} · ${topicOf(x.t).name}</div><p>${esc(brief(x))}.</p><div class="ft">${recB(x)}<span class="big">★ ${fmt(x.s)}</span></div></a>`).join("");
+  const pod=list.slice(0,3).map((x,i)=>`<a class="pd" href="${ghHref(x)}" target="_blank" rel="noopener"><span class="no">${i+1}</span><h2>${esc(shortName(x))}</h2><div class="ow">${esc(own(x))} · ${topicOf(x.t).name}</div><p>${esc(brief(x))}</p><div class="ft">${recB(x)}<span class="big">★ ${fmt(x.s)}</span></div></a>`).join("");
   const rows=list.slice(3).map((x,i)=>{const t=topicOf(x.t);
     return `<div class="rrow"><span class="no">${i+4}</span><div><h2><a href="${ghHref(x)}" target="_blank" rel="noopener">${esc(shortName(x))}</a>${recB(x)}</h2><div class="meta2"><span class="owner">${esc(own(x))}</span><a class="tp" href="#topic-${x.t}">${t.name}</a>${x.l?`<span>${esc(x.l)}</span>`:""}</div><p class="rd">${esc(x.d)}${noteHtml(x)}</p></div><div class="meter"><span class="st">★ ${fmt(x.s)}</span><div class="bar"><i style="width:${Math.max(2,Math.round(x.s/top*100))}%"></i></div></div></div>`}).join("");
   $("#feed").innerHTML=tabs+`<div class="podium">${pod}</div><div class="rows">${rows}</div>`;
