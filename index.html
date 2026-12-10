@@ -149,13 +149,24 @@ a.rb:hover{filter:brightness(.96)}
   .field{height:44px}
   .seg button{height:40px}
   .navgroup a{min-height:40px;padding:8px 14px}
+  .sortsel select{height:40px}
   .sortseg{width:100%}.sortseg a{flex:1;justify-content:center;height:40px}
   .viewtabs a{min-height:44px;display:inline-flex;align-items:center}
   .btn{height:40px}
 }
 
 /* 오른쪽 글 목록 */
-.feedhead{padding-bottom:28px;border-bottom:1px solid var(--hairline)}
+.feedhead{padding-bottom:28px;border-bottom:1px solid var(--hairline);display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.feedhead .fh-text{min-width:0}
+.feedhead.bare{padding-bottom:16px;justify-content:flex-end}
+.feedhead.bare .fh-text{display:none}
+.sortsel{position:relative;flex:none;margin-top:6px}
+.feedhead.bare .sortsel{margin-top:0}
+.sortsel .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sortsel select{appearance:none;-webkit-appearance:none;height:36px;padding:0 34px 0 14px;border:1px solid var(--hairline);border-radius:999px;background:var(--canvas);color:var(--ink);font:600 14px/1 var(--f-body);cursor:pointer}
+.sortsel select:hover{border-color:var(--muted-soft)}
+.sortsel select:focus-visible{outline:2px solid #4752C4;outline-offset:2px}
+.sortsel::after{content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-70%) rotate(45deg);pointer-events:none}
 .feedhead .crumb{font:500 13px/1.4 var(--f-body);color:var(--muted);display:flex;align-items:center;gap:8px}
 .feedhead h1{font-size:clamp(24px,2.6vw,30px);line-height:1.2;letter-spacing:0;margin:8px 0 10px}
 .viewtabs{display:flex;align-items:center;gap:18px;margin-bottom:28px}
@@ -264,8 +275,8 @@ footer small{display:block;margin-top:12px;font-size:13px;color:var(--on-dark-so
   <main>
     <nav class="viewtabs" aria-label="보기"><a href="#all" id="vt-list">전체 보기</a><i aria-hidden="true"></i><a href="#rank" id="vt-rank">스킬 순위</a></nav>
     <header class="feedhead">
-      <h1 id="title">전체 글</h1>
-      <p id="lede"></p>
+      <div class="fh-text"><h1 id="title"></h1><p id="lede"></p></div>
+      <label class="sortsel"><span class="sr">정렬</span><select id="sort" aria-label="정렬"><option value="star">스타순</option><option value="rec">추천순</option><option value="new">최신 등록순</option></select></label>
     </header>
     <div id="feed"></div>
   </main>
@@ -292,12 +303,15 @@ const TOPIC_GROUPS=[
 ];
 const roleName=id=>ROLES.find(r=>r.id===id).name;
 let src="all",rankRole="all",lastList="#all";
+let listSort=(()=>{try{return localStorage.getItem("listSort")||"star"}catch(e){return "star"}})();
 const RT=[{id:"all",name:"전체"},...ROLES];
 const ranked=role=>ITEMS.filter(x=>x.s!=null&&(role==="all"||x.r[role]));
 const SORTS=[{id:"star",name:"스타순"},{id:"rec",name:"추천순"},{id:"new",name:"최신 등록순"}];
 const sortList=(l,s)=>{const a=[...l];
-  if(s==="rec")a.sort((x,y)=>(y.rec-x.rec)||(y.s-x.s));
-  else if(s==="new")a.sort((x,y)=>(y.added>x.added?1:y.added<x.added?-1:y.s-x.s));
+  const st=(x,y)=>(y.s??-1)-(x.s??-1);
+  if(s==="rec")a.sort((x,y)=>(y.rec-x.rec)||st(x,y));
+  else if(s==="new")a.sort((x,y)=>(y.added>x.added?1:y.added<x.added?-1:st(x,y)));
+  else a.sort(st);
   return a};
 const rankHref=(role,sort)=>"#rank"+(role==="all"?"":"-"+role)+(sort&&sort!=="star"?"/"+sort:"");
 const fmtDate=d=>d?`${+d.slice(5,7)}월 ${+d.slice(8,10)}일 등록`:"";
@@ -372,13 +386,15 @@ function render(){
   if(sel&&sel.type==="topic"){const t=topicOf(sel.id);items=base.filter(x=>inT(x,sel.id));title=t.name;lede=t.desc}
   if(sel&&sel.type==="role"){const r=ROLES.find(r=>r.id===sel.id);items=base.filter(x=>x.r[sel.id]);title=r.name;lede=r.desc;role=sel.id}
   if(q)lede=`“${esc(q)}” 검색 결과 ${items.length}개`;
-  $("#title").textContent=title;$("#title").hidden=!title;$("#lede").innerHTML=lede;$("#lede").hidden=!lede;$(".feedhead").hidden=!title&&!lede;
+  $("#title").textContent=title;$("#title").hidden=!title;$("#lede").innerHTML=lede;$("#lede").hidden=!lede;$(".feedhead").hidden=false;$(".feedhead").classList.toggle("bare",!title&&!lede);
+  $("#sort").value=listSort;items=sortList(items,listSort);
   $("#feed").innerHTML=items.map(x=>post(x,role)).join("")||`<p class="empty">맞는 항목이 없습니다.</p>`;
 }
 addEventListener("hashchange",()=>{render();const b=matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";$("main").scrollTo({top:0,behavior:b});scrollTo({top:0,behavior:b})});
 document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{src=b.dataset.src;render()}));
 $("#q").addEventListener("input",()=>{if(parseHash()?.type==="rank")location.hash="#all";render()});
 $("#rank-tabs").addEventListener("click",e=>{const b=e.target.closest("[data-rr]");if(b){rankRole=b.dataset.rr;renderRank()}});
+$("#sort").addEventListener("change",e=>{listSort=e.target.value;try{localStorage.setItem("listSort",listSort)}catch(_){}render()});
 render();
 </script>
 </body>
