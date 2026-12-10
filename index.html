@@ -145,7 +145,7 @@ a.rb:hover{filter:brightness(.96)}
 .pagehead{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;margin:0 0 20px}
 .headctl{display:flex;align-items:center;gap:10px;flex:none}
 @media (max-width:640px){.pagehead{flex-wrap:wrap;row-gap:14px}.headctl{width:100%;justify-content:space-between}}
-.post .desc+.fragment,.rrow .desc+.fragment{margin-top:-7px}
+.post .desc+.fragment,.rrow .desc+.fragment{margin-top:-6px}
 .post .body>div:first-child+.desc{margin-top:-12px}
 .rank{--rk:var(--ink);padding:14px 12px 6px;border-radius:14px;border:1px solid var(--hairline);background:var(--canvas)}
 .rank .rankhd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 4px 8px}
@@ -233,7 +233,7 @@ a.rb:hover{filter:brightness(.96)}
 .viewtabs a[aria-current="page"]{color:var(--ink)}
 .viewtabs i{width:1px;height:.9em;font-size:clamp(28px,3.4vw,40px);background:var(--hairline)}
 .feedhead p{margin:0;font-size:17px;color:var(--muted);max-width:36em}
-.post{position:relative;z-index:0;padding:20px 0 20px 4px;border-bottom:0;display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:8px 32px}
+.post{position:relative;z-index:0;padding:14px 0 14px 4px;border-bottom:0;display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:8px 32px}
 .thumb{grid-column:2;grid-row:1;width:240px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--surface-card);position:relative;align-self:center}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .thumb .th-ic{display:none}
@@ -325,7 +325,7 @@ a.chip{text-decoration:none}a.chip:hover{color:var(--ink);background:var(--surfa
 .pd:hover h2{text-decoration:underline;text-underline-offset:4px}
 .rows{border-top:0}
 .ranktabs a{height:32px;padding:0 14px;font-size:14px}
-.rrow{position:relative;z-index:0;display:grid;grid-template-columns:32px minmax(0,1fr) 180px;align-items:center;gap:20px;padding:20px 0 20px 4px;border-bottom:0}
+.rrow{position:relative;z-index:0;display:grid;grid-template-columns:32px minmax(0,1fr) 180px;align-items:center;gap:20px;padding:14px 0 14px 4px;border-bottom:0}
 /* 밑선은 곧은 직선 그대로, 마우스를 올리면 그 안쪽에만 둥근 바탕이 깔린다 */
 .rrow::before{content:"";position:absolute;inset:3px -14px 4px -10px;z-index:-1;border-radius:12px;background:transparent;transition:background .15s}
 .rrow:hover::before{background:var(--surface-soft)}
@@ -335,12 +335,12 @@ a.chip{text-decoration:none}a.chip:hover{color:var(--ink);background:var(--surfa
 .rrow .meta2 a{color:inherit;text-decoration:none}.rrow .meta2 a:hover{color:var(--ink)}
 .rrow .meter{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
 .rrow .meter .bar{width:100%}
-.rrow .no{font:900 28px/1 "Pretendard Variable",Pretendard,sans-serif;color:var(--ink);text-align:left;align-self:start;margin-top:var(--no-mt,9px)}
+.rrow .no{font:900 28px/1 "Pretendard Variable",Pretendard,sans-serif;color:var(--ink);text-align:left;align-self:start;margin-top:var(--no-mt,-1px)}
 .bar{height:8px;background:var(--surface-strong);border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ink);border-radius:999px}
 .ico-star{width:.9em;height:.9em;display:inline-block;vertical-align:-.08em;margin-right:.15em;flex:none}
 .rrow .tp{display:inline}
 .rrow.top .no{color:var(--ink)}
-.rrow .rbody{min-width:0;display:flex;flex-direction:column;gap:14px}
+.rrow .rbody{margin-left:-12px;min-width:0;display:flex;flex-direction:column;gap:14px}
 .rrow .rbody>h2+.desc{margin-top:-12px}
 .rrow .added{font:400 12px/1.4 var(--f-body);color:var(--faint);margin-top:-6px}
 .rrow h2{font:700 clamp(18px,2vw,20px)/1.3 var(--f-body);color:var(--ink);overflow-wrap:anywhere}
@@ -371,11 +371,11 @@ h2>.top:first-of-type:not(.rec+.top){margin-left:7px}
 .rrow .owner{font:400 12.5px/1.4 var(--f-code);color:var(--faint)}
 .rrow .tp{font:400 12.5px/1.4 var(--f-body);color:var(--faint);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rrow .tp:hover{color:var(--ink)}
-.rrow .st{display:inline-flex;align-items:center;height:24px;padding:0 9px 0 7px;border-radius:999px;background:var(--canvas);box-shadow:0 0 0 1px var(--hairline);font:600 12.5px/1 var(--f-body);font-variant-numeric:tabular-nums;color:var(--muted-soft);white-space:nowrap}
-.rrow .st .ico-star{color:#F5B301}
+.rrow .st{display:inline-flex;align-items:center;height:30px;padding:0 11px 0 9px;border-radius:999px;background:var(--canvas);box-shadow:0 0 0 1px var(--hairline);font:600 15px/1 var(--f-body);font-variant-numeric:tabular-nums;color:var(--muted-soft);white-space:nowrap}
+.rrow .st .ico-star{color:#F5B301;width:16px;height:16px}
 .rrow .st b{color:var(--star);font-weight:400;margin-right:4px}
 @media (max-width:900px){.ranktabs a{height:36px}.podium{grid-template-columns:1fr}.pd{min-height:0}.pd .no{font-size:44px}}
-@media (max-width:640px){.rrow{grid-template-columns:28px minmax(0,1fr) auto;gap:12px;padding:18px 0}.rrow .meter .bar{display:none}.rrow .no{font-size:22px}.rrow .st{font-size:11.5px}}
+@media (max-width:640px){.rrow{grid-template-columns:28px minmax(0,1fr) auto;gap:12px;padding:18px 0}.rrow .meter .bar{display:none}.rrow .no{font-size:22px}.rrow .st{font-size:13px}}
 
 footer{background:var(--surface-dark);color:var(--on-dark-soft);font-size:14px}
 footer .inner{padding-block:56px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
@@ -496,7 +496,7 @@ a.chip:hover,.post a.rb:hover,.rrow a.rb:hover{transform:translateY(-1px)}
 @media (max-width:640px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) .topnav .mmenu .themebtn .t-dark{display:none}:root:not([data-theme="light"]) .topnav .mmenu .themebtn .t-light{display:inline}}
 
 /* 메인 슬라이드 배너 (화면 전체 폭) */
-.hero{position:relative;margin-top:calc(-1 * var(--nav-h,65px));height:calc(200px + var(--nav-h,65px));overflow:hidden;background:#111214;color:#fff;isolation:isolate}
+.hero{position:relative;margin-top:calc(-1 * var(--nav-h,65px));height:calc(230px + var(--nav-h,65px));overflow:hidden;background:#111214;color:#fff;isolation:isolate}
 .hero-slide{position:absolute;inset:0;display:block;text-decoration:none;color:inherit;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility .7s}
 .hero-slide.on{opacity:1;visibility:visible}
 .hero-slide::before{content:"";position:absolute;inset:0;z-index:-1;background:
@@ -507,7 +507,7 @@ a.chip:hover,.post a.rb:hover,.rrow a.rb:hover{transform:translateY(-1px)}
 .hero-slide .ey{font:700 10.5px/1 var(--f-body);letter-spacing:.08em;color:rgba(255,255,255,.6);padding:5px 9px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
 .hero-slide strong{max-width:100%;font:700 clamp(22px,2.1vw,29px)/1.2 var(--f-body);letter-spacing:-.6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hero-slide span.sub{max-width:100%;font:400 18px/1.4 var(--f-body);color:rgba(255,255,255,.66);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hero-slide .go{margin:24px 0 0 var(--brand-pad,0px);flex:none;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 18px;border-radius:999px;background:#fff;color:#111;font:700 14px/1 var(--f-body);transition:transform .2s}
+.hero-slide .go{margin:24px 0 0 var(--brand-pad,0px);flex:none;display:inline-flex;align-items:center;gap:6px;height:46px;padding:0 20px;border-radius:999px;background:#fff;color:#111;font:700 14px/1 var(--f-body);transition:transform .2s}
 .hero-slide:hover .go{transform:translateX(2px)}
 .hero-ctl{position:absolute;left:0;right:0;bottom:47px;z-index:2;display:flex;justify-content:flex-end;pointer-events:none}
 .hero-ctl .pg{pointer-events:auto;display:inline-flex;align-items:center;gap:14px}
@@ -571,9 +571,10 @@ a.chip:hover,.post a.rb:hover,.rrow a.rb:hover{transform:translateY(-1px)}
 <div class="menu-dim" id="menu-dim" aria-hidden="true"></div>
 
 <section class="hero" id="hero" aria-roledescription="슬라이드 배너" aria-label="소개">
-    <a class="hero-slide on" href="#role-dev" style="--glow:rgba(99,102,241,.6)"><span class="inner hero-in"><span class="tx"><strong>코드를 짜고 검토할 때</strong><span class="sub">에이전트, 코드 리뷰, 테스트 자동화 도구 모음</span></span><span class="go">개발자 스킬 →</span></span></a>
-    <a class="hero-slide" href="#role-dsn" style="--glow:rgba(236,72,153,.55)"><span class="inner hero-in"><span class="tx"><strong>화면을 설계하고 다듬을 때</strong><span class="sub">UI 시안, 모션, 그래픽 도구 모음</span></span><span class="go">디자이너 스킬 →</span></span></a>
-    <a class="hero-slide" href="#role-pm" style="--glow:rgba(16,185,129,.5)"><span class="inner hero-in"><span class="tx"><strong>기획을 정리하고 문서로 남길 때</strong><span class="sub">PRD, 리서치, 우선순위 정리 도구 모음</span></span><span class="go">기획자 스킬 →</span></span></a>
+    <a class="hero-slide on" href="#topic-sk" style="--glow:rgba(99,102,241,.6)"><span class="inner hero-in"><span class="tx"><strong>개발자라면, 에이전트 스킬부터</strong><span class="sub">스타 1위 rea가 들어 있는 주제</span></span><span class="go">에이전트 스킬 →</span></span></a>
+    <a class="hero-slide" href="#topic-ux" style="--glow:rgba(236,72,153,.55)"><span class="inner hero-in"><span class="tx"><strong>디자이너라면, UI/UX 스킬부터</strong><span class="sub">frontend-design, ui-ux-pro-max가 들어 있는 주제</span></span><span class="go">UI/UX 스킬 →</span></span></a>
+    <a class="hero-slide" href="#topic-pl" style="--glow:rgba(16,185,129,.5)"><span class="inner hero-in"><span class="tx"><strong>기획자라면, 기획 스킬부터</strong><span class="sub">PRD와 제품 기획을 돕는 product-team이 들어 있는 주제</span></span><span class="go">기획 스킬 →</span></span></a>
+    <a class="hero-slide" href="#topic-mk" style="--glow:rgba(249,115,22,.5)"><span class="inner hero-in"><span class="tx"><strong>마케터라면, 마케팅 스킬부터</strong><span class="sub">카피라이팅, SEO 점검 스킬이 들어 있는 주제</span></span><span class="go">마케팅 스킬 →</span></span></a>
     <a class="hero-slide" href="#rank" style="--glow:rgba(245,179,1,.5)"><span class="inner hero-in"><span class="tx"><strong>GitHub 스타로 본 인기 스킬</strong><span class="sub">아카이브에 담긴 스킬 저장소 상위 100개</span></span><span class="go">TOP 100 보기 →</span></span></a>
     <div class="inner hero-ctl" id="hero-ctl"></div>
 </section>
