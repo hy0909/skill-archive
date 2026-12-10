@@ -132,7 +132,8 @@ a.rb:hover{filter:brightness(.96)}
 .pagehead{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;margin:0 0 20px}
 .headctl{display:flex;align-items:center;gap:10px;flex:none}
 @media (max-width:640px){.pagehead{flex-wrap:wrap;row-gap:14px}.headctl{width:100%;justify-content:space-between}}
-.post .desc+.fragment{margin-top:-8px}
+.post .desc+.fragment{margin-top:-4px}
+.post .body>div:first-child+.desc{margin-top:-12px}
 .rank{--rk:var(--ink);padding:14px 12px 6px;border-radius:14px;border:1px solid var(--hairline);background:var(--canvas)}
 .rank .rankhd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 4px 8px}
 .rank .rankhd h2{margin:0;font:700 15px/1.3 var(--f-body);letter-spacing:0;color:var(--ink)}
@@ -255,14 +256,14 @@ a.rb:hover{filter:brightness(.96)}
 .post .owner{font:400 13px/1.4 var(--f-code);color:var(--faint);margin-top:4px;overflow-wrap:anywhere}
 .post .body{grid-column:1;grid-row:1;min-width:0;display:flex;flex-direction:column;gap:14px}
 .post .desc{margin:0;font-size:16px;line-height:1.7;color:var(--body);max-width:40em}
-.fragment{display:flex;align-items:flex-start;gap:7px;background:var(--surface-card);border-radius:9px;padding:6px 12px 6px 10px;font-size:14px;line-height:1.5;color:var(--use-fg);max-width:40em}
-.fragment .tip{flex:none;width:15px;height:15px;margin-top:3px;color:var(--faint)}
+.fragment{display:flex;align-items:flex-start;gap:7px;background:var(--surface-card);border-radius:9px;padding:6px 12px 6px 10px;font-size:12px;line-height:1.5;color:var(--use-fg);max-width:40em}
+.fragment .tip{flex:none;width:14px;height:14px;margin-top:2px;color:var(--faint)}
 .fragment .ft{min-width:0}
 .fragment .who{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);margin-bottom:4px}
 .fragment .uses{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
 .fragment .uses li{position:relative;padding-left:14px}
 .fragment .uses li::before{content:"·";position:absolute;left:2px;top:0;font-weight:700;color:var(--muted)}
-.rrow .fragment{margin-top:2px;font-size:13.5px}
+.rrow .fragment{margin-top:2px;font-size:12px}
 .post .tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 a.chip{text-decoration:none}a.chip:hover{color:var(--ink);background:var(--surface-strong)}
 .tstar{display:inline-flex;align-items:center;font:500 11.5px/1.4 var(--f-body);color:var(--muted-soft);margin-left:2px}
@@ -481,8 +482,8 @@ function match(x,q){if(!q)return true;
   const hay=[x.n,x.sub||"",x.d,x.l,...x.tags,topicOf(x.t).name,...Object.keys(x.r).map(roleName), x.note||"",...Object.values(x.r)].join(" ").toLowerCase();
   return q.toLowerCase().split(/\s+/).every(w=>hay.includes(w));}
 
-// 활용 목적 아이콘: Phosphor Icons info fill (MIT), 회색
-const TIP=`<svg class="tip" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm-4,48a12,12,0,1,1-12,12A12,12,0,0,1,124,72Zm12,112a16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40a8,8,0,0,1,0,16Z"/></svg>`;
+// 활용 목적 아이콘: 말풍선 (Phosphor Icons chat-circle-dots fill 기반, MIT), 회색
+const TIP=`<svg class="tip" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M232,128A104,104,0,0,1,79.12,219.82L45.07,231.17a16,16,0,0,1-20.24-20.24l11.35-34.05A104,104,0,1,1,232,128Z"/><circle cx="84" cy="128" r="13" fill="var(--surface-card)"/><circle cx="128" cy="128" r="13" fill="var(--surface-card)"/><circle cx="172" cy="128" r="13" fill="var(--surface-card)"/></svg>`;
 const fragBox=inner=>`<div class="fragment">${TIP}<div class="ft">${inner}</div></div>`;
 function useHtml(x,role){
   if(role&&role!=="all")return x.r[role]?fragBox(esc(x.r[role])):"";
