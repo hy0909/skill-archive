@@ -119,7 +119,8 @@ h1,h2,h3{font-family:var(--f-display);font-weight:600;color:var(--ink);margin:0;
 .seg button{font:500 13px/1.4 var(--f-body);border:0;background:transparent;color:var(--muted);height:30px;padding:0 12px;border-radius:999px;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--canvas);color:var(--ink);box-shadow:var(--shadow)}
 .navgroup h2{font:600 12px/1.4 var(--f-body);letter-spacing:.04em;color:var(--faint);margin:0 0 6px 10px;font-family:var(--f-body)}
-.topicgroups{display:flex;flex-direction:column;gap:30px}
+.topicgroups{display:flex;flex-direction:column;gap:32px}
+@media (min-width:901px){#nav-topic .navgroup ul{gap:5px}}
 .navgroup ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1px}
 .navgroup a{display:flex;align-items:center;gap:8px;padding:5px 10px;border-radius:8px;font:500 16px/1.4 var(--f-body);color:var(--body);text-decoration:none}
 .navgroup a:hover{background:var(--surface-soft);color:var(--ink)}
