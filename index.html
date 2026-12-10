@@ -456,8 +456,9 @@ a.chip:hover,.post a.rb:hover,.rrow a.rb:hover{transform:translateY(-1px)}
 
 <div class="inner layout">
   <aside class="side" aria-label="카테고리">
-    <div class="topicgroups" id="nav-topic"></div>
+    <div class="topicgroups" id="nav-all"></div>
     <nav class="navgroup" aria-label="직군"><h2>직군</h2><ul id="nav-role"></ul></nav>
+    <div class="topicgroups" id="nav-topic"></div>
     <section class="navgroup rank" aria-label="순위"><div class="rankhd"><h2>순위</h2><a class="more" id="rank-more" href="#rank">전체 보기</a></div><div class="tabs" id="rank-tabs"></div><ol id="rank-list"></ol></section>
   </aside>
 
@@ -593,8 +594,8 @@ function render(){
   document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.src===src));
   const cur=(t,id)=>sel?(sel.type===t&&sel.id===id):(t==="all");
   const tli=t=>`<li><a href="#topic-${t.id}" aria-current="${cur("topic",t.id)}">${t.name}<span class="n">${base.filter(x=>inT(x,t.id)).length}</span></a></li>`;
-  $("#nav-topic").innerHTML=`<nav class="navgroup" aria-label="전체"><ul><li><a href="#all" aria-current="${cur("all")}">전체<span class="n">${base.length}</span></a></li></ul></nav>`+
-    TOPIC_GROUPS.map(g=>`<nav class="navgroup" aria-label="${g.name}"><h2>${g.name}</h2><ul>${g.ids.map(id=>tli(topicOf(id))).join("")}</ul></nav>`).join("");
+  $("#nav-all").innerHTML=`<nav class="navgroup" aria-label="전체"><ul><li><a href="#all" aria-current="${cur("all")}">전체<span class="n">${base.length}</span></a></li></ul></nav>`;
+  $("#nav-topic").innerHTML=    TOPIC_GROUPS.map(g=>`<nav class="navgroup" aria-label="${g.name}"><h2>${g.name}</h2><ul>${g.ids.map(id=>tli(topicOf(id))).join("")}</ul></nav>`).join("");
   const onRank=sel&&sel.type==="rank";
   $("#nav-role").innerHTML=ROLES.map(r=>{const on=onRank?sel.id===r.id:cur("role",r.id);
     const href=onRank?rankHref(on?"all":r.id,sel.sort):(on?"#all":"#role-"+r.id);
