@@ -146,8 +146,8 @@ a.rb:hover{filter:brightness(.96)}
 .pagehead{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;margin:0 0 20px}
 .headctl{display:flex;align-items:center;gap:10px;flex:none}
 @media (max-width:640px){.pagehead{flex-wrap:wrap;row-gap:14px}.headctl{width:100%;justify-content:space-between}}
-.post .desc+.fragment,.rrow .desc+.fragment{margin-top:-6px}
-.post .body>div:first-child+.desc{margin-top:-12px}
+.post .desc+.fragment,.rrow .desc+.fragment{margin-top:-10px}
+.post .body>div:first-child+.desc{margin-top:-8px}
 .rank{--rk:var(--ink);padding:14px 12px 6px;border-radius:14px;border:1px solid var(--hairline);background:var(--canvas)}
 .rank .rankhd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 4px 8px}
 .rank .rankhd h2{margin:0;font:700 15px/1.3 var(--f-body);letter-spacing:0;color:var(--ink)}
@@ -296,7 +296,7 @@ a.chip{text-decoration:none}a.chip:hover{color:var(--ink);background:var(--surfa
 /* 목록·TOP 100 태그: 바탕·여백 없이 회색 글자 + 가운뎃점 */
 .post .tags .rb,.rrow .tags .rb,.post .tags .chip,.rrow .tags .chip{background:none;padding:0;height:auto;box-shadow:none;color:var(--faint);--rb-fg:var(--faint);font-weight:500}
 .post .tags,.rrow .tags{gap:0}
-.post .tags>*+*::before,.rrow .tags>*+*::before{content:"·";margin:0 7px;color:color-mix(in srgb,var(--faint) 60%,var(--canvas))}
+.post .tags>*+*::before,.rrow .tags>*+*::before{content:"·";margin:0 6px;color:color-mix(in srgb,var(--faint) 60%,var(--canvas))}
 .post .tags a:hover,.rrow .tags a:hover{color:var(--ink);--rb-fg:var(--ink);background:none;transform:none}
 .rb.L{flex:0 1 auto;min-width:0;gap:6px;height:32px;padding:0 11px 0 8px;border-radius:8px;font-size:15px}
 .rb.L .ri{width:20px;height:20px}
@@ -348,7 +348,7 @@ a.chip{text-decoration:none}a.chip:hover{color:var(--ink);background:var(--surfa
 .rrow .tp{display:inline}
 .rrow.top .no{color:var(--ink)}
 .rrow .rbody{margin-left:-12px;min-width:0;display:flex;flex-direction:column;gap:14px}
-.rrow .rbody>h2+.desc{margin-top:-12px}
+.rrow .rbody>h2+.desc{margin-top:-8px}
 .rrow .added{font:400 12px/1.4 var(--f-body);color:var(--faint);margin-top:-6px}
 .rrow h2{font:700 clamp(18px,2vw,20px)/1.3 var(--f-body);color:var(--ink);overflow-wrap:anywhere}
 .rrow h2 a{color:inherit;text-decoration:none}
