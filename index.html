@@ -149,6 +149,7 @@ a.rb:hover{filter:brightness(.96)}
   .field{height:44px}
   .seg button{height:40px}
   .navgroup a{min-height:40px;padding:8px 14px}
+  .sortseg{width:100%}.sortseg a{flex:1;justify-content:center;height:40px}
   .viewtabs a{min-height:44px;display:inline-flex;align-items:center}
   .btn{height:40px}
 }
@@ -181,17 +182,23 @@ a.rb:hover{filter:brightness(.96)}
 .post .links{grid-column:2;grid-row:2/4;display:flex;flex-direction:column;gap:8px;align-self:start;padding-top:4px}
 @media (max-width:640px){.post{grid-template-columns:1fr}.post .links{grid-column:1;grid-row:auto;flex-direction:row}}
 .empty{padding:64px 0;color:var(--muted)}
-.ranktabs{margin:24px 0 20px}
+.rankbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 20px}
+.rankbar .ranktabs{margin:0}
+.sortseg{display:inline-flex;padding:3px;border-radius:999px;background:var(--surface-soft);gap:2px}
+.sortseg a{display:inline-flex;align-items:center;height:30px;padding:0 14px;border-radius:999px;font:600 13.5px/1 var(--f-body);color:var(--muted);text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}
+.sortseg a:hover{color:var(--ink)}
+.sortseg a[aria-current="true"]{background:var(--canvas,#fff);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.sortseg a:focus-visible,.ranktabs a:focus-visible,.pd:focus-visible,.rrow a:focus-visible{outline:2px solid #4752C4;outline-offset:2px}
 .podium{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px;margin-bottom:12px}
 .pd{position:relative;padding:24px;min-height:250px;display:flex;flex-direction:column;color:#111;text-decoration:none}
-.pd:nth-child(1){background:#5865F2;color:#fff}.pd:nth-child(2){background:#57F287}.pd:nth-child(3){background:#FEE75C}
+.pd:nth-child(1){background:#4752C4;color:#fff}.pd:nth-child(2){background:#57F287}.pd:nth-child(3){background:#FEE75C}
 .pd:nth-child(1) h2{color:#fff}.pd:nth-child(1) .ow{color:rgba(255,255,255,.75)}.pd:nth-child(1) p{color:#fff}
 .pd .no{font:900 64px/1 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:-2px}
 .pd h2{font:800 24px/1.25 "Pretendard Variable",Pretendard,sans-serif;color:#111;margin:18px 0 4px;overflow-wrap:anywhere}
 .pd .ow{font:400 13px/1.4 var(--f-body);color:rgba(0,0,0,.62)}
 .pd p{font-size:15px;line-height:1.6;margin:12px 0 0;flex:1;color:#1f1f1f}
 .pd .ft{display:flex;justify-content:space-between;align-items:end;margin-top:16px}
-.pd .ft .rec{background:#111;color:#fff}.pd:nth-child(1) .ft .rec{background:#fff;color:#5865F2}
+.pd .ft .rec{background:#111;color:#fff}.pd:nth-child(1) .ft .rec{background:#fff;color:#4752C4}
 .pd .big{font:800 26px/1 "Pretendard Variable",Pretendard,sans-serif;margin-left:auto}
 .pd:hover h2{text-decoration:underline;text-underline-offset:4px}
 .rows{border-top:2px solid var(--ink)}
@@ -287,6 +294,13 @@ const roleName=id=>ROLES.find(r=>r.id===id).name;
 let src="all",rankRole="all",lastList="#all";
 const RT=[{id:"all",name:"전체"},...ROLES];
 const ranked=role=>ITEMS.filter(x=>x.s!=null&&(role==="all"||x.r[role]));
+const SORTS=[{id:"star",name:"스타순"},{id:"rec",name:"추천순"},{id:"new",name:"최신 등록순"}];
+const sortList=(l,s)=>{const a=[...l];
+  if(s==="rec")a.sort((x,y)=>(y.rec-x.rec)||(y.s-x.s));
+  else if(s==="new")a.sort((x,y)=>(y.added>x.added?1:y.added<x.added?-1:y.s-x.s));
+  return a};
+const rankHref=(role,sort)=>"#rank"+(role==="all"?"":"-"+role)+(sort&&sort!=="star"?"/"+sort:"");
+const fmtDate=d=>d?`${+d.slice(5,7)}월 ${+d.slice(8,10)}일 등록`:"";
 const shortName=x=>x.sub||(x.kind==="repo"?x.n.split("/")[1]:x.n);
 const brief=x=>x.d.split(/(?<=[.다])\s/)[0].replace(/\.$/,"");
 const recB=x=>x.rec?`<span class="rec">추천</span>`:"";
@@ -298,21 +312,22 @@ function renderRank(){
   $("#rank-list").innerHTML=ranked(rankRole).slice(0,10).map((x,i)=>`<li><a href="${ghHref(x)}" target="_blank" rel="noopener" title="${esc(x.n)}"><span class="no">${i+1}</span><span class="nm"><b><i>${esc(shortName(x))}</i>${recB(x)}</b><small>${esc(brief(x))}</small></span><span class="st">★ ${fmt(x.s)}</span></a></li>`).join("");
   $("#rank-more").href="#rank"+(rankRole==="all"?"":"-"+rankRole);
 }
-function rankPage(role){
-  const list=ranked(role);const rn=role==="all"?"전체":roleName(role);const top=list[0]?list[0].s:1;
+function rankPage(role,sort){
+  sort=sort||"star";const list=sortList(ranked(role),sort);const rn=role==="all"?"전체":roleName(role);const top=list[0]?list[0].s:1;
   $(".feedhead").hidden=true;
-  const tabs=`<div class="tabs ranktabs">${RT.map(r=>`<a href="#rank${r.id==="all"?"":"-"+r.id}" aria-current="${r.id===role}">${r.name}<span style="opacity:.6;margin-left:5px">${ranked(r.id).length}</span></a>`).join("")}</div>`;
+  const tabs=`<div class="rankbar"><div class="tabs ranktabs" role="group" aria-label="직군">${RT.map(r=>`<a href="${rankHref(r.id,sort)}" aria-current="${r.id===role}">${r.name}<span style="opacity:.6;margin-left:5px">${ranked(r.id).length}</span></a>`).join("")}</div><div class="sortseg" role="group" aria-label="정렬">${SORTS.map(o=>`<a href="${rankHref(role,o.id)}" aria-current="${o.id===sort}">${o.name}</a>`).join("")}</div></div>`;
   const own=x=>x.sub?x.n:x.n.split("/")[0];
-  const pod=list.slice(0,3).map((x,i)=>`<a class="pd" href="${ghHref(x)}" target="_blank" rel="noopener"><span class="no">${i+1}</span><h2>${esc(shortName(x))}</h2><div class="ow">${esc(own(x))} · ${topicOf(x.t).name}</div><p>${esc(brief(x))}</p><div class="ft">${recB(x)}<span class="big">★ ${fmt(x.s)}</span></div></a>`).join("");
-  const rows=list.slice(3).map((x,i)=>{const t=topicOf(x.t);
-    return `<div class="rrow"><span class="no">${i+4}</span><div><h2><a href="${ghHref(x)}" target="_blank" rel="noopener">${esc(shortName(x))}</a>${recB(x)}</h2><div class="meta2"><span class="owner">${esc(own(x))}</span><a class="tp" href="#topic-${x.t}">${t.name}</a>${x.l?`<span>${esc(x.l)}</span>`:""}</div><p class="rd">${esc(x.d)}${noteHtml(x)}</p></div><div class="meter"><span class="st">★ ${fmt(x.s)}</span><div class="bar"><i style="width:${Math.max(2,Math.round(x.s/top*100))}%"></i></div></div></div>`}).join("");
-  $("#feed").innerHTML=tabs+`<div class="podium">${pod}</div><div class="rows">${rows}</div>`;
+  const usePod=sort==="star";
+  const pod=!usePod?"":list.slice(0,3).map((x,i)=>`<a class="pd" href="${ghHref(x)}" target="_blank" rel="noopener"><span class="no">${i+1}</span><h2>${esc(shortName(x))}</h2><div class="ow">${esc(own(x))} · ${topicOf(x.t).name}</div><p>${esc(brief(x))}</p><div class="ft">${recB(x)}<span class="big">★ ${fmt(x.s)}</span></div></a>`).join("");
+  const rows=list.slice(usePod?3:0).map((x,i)=>{const t=topicOf(x.t);const no=i+(usePod?4:1);
+    return `<div class="rrow"><span class="no">${no}</span><div><h2><a href="${ghHref(x)}" target="_blank" rel="noopener">${esc(shortName(x))}</a>${recB(x)}</h2><div class="meta2"><span class="owner">${esc(own(x))}</span><a class="tp" href="#topic-${x.t}">${t.name}</a>${x.l?`<span>${esc(x.l)}</span>`:""}${sort==="new"&&x.added?`<span>${fmtDate(x.added)}</span>`:""}</div><p class="rd">${esc(x.d)}${noteHtml(x)}</p></div><div class="meter"><span class="st">★ ${fmt(x.s)}</span><div class="bar"><i style="width:${Math.max(2,Math.round(x.s/top*100))}%"></i></div></div></div>`}).join("");
+  $("#feed").innerHTML=tabs+(usePod?`<div class="podium">${pod}</div>`:"")+`<div class="rows">${rows}</div>`;
 }
 
 function parseHash(){const h=location.hash.slice(1);
   let m=h.match(/^topic-(\w+)$/);if(m&&topicOf(m[1]))return{type:"topic",id:m[1]};
   m=h.match(/^role-(\w+)$/);if(m&&ROLES.find(r=>r.id===m[1]))return{type:"role",id:m[1]};
-  m=h.match(/^rank(?:-(\w+))?$/);if(m&&RT.find(r=>r.id===(m[1]||"all")))return{type:"rank",id:m[1]||"all"};
+  m=h.match(/^rank(?:-(\w+))?(?:\/(\w+))?$/);if(m&&RT.find(r=>r.id===(m[1]||"all")))return{type:"rank",id:m[1]||"all",sort:SORTS.find(o=>o.id===m[2])?m[2]:"star"};
   return null;}
 
 function match(x,q){if(!q)return true;
@@ -351,7 +366,7 @@ function render(){
   const isRank=sel&&sel.type==="rank";
   if(!isRank)lastList=location.hash||"#all";
   $("#vt-list").href=lastList;$("#vt-list").setAttribute("aria-current",isRank?"false":"page");$("#vt-rank").setAttribute("aria-current",isRank?"page":"false");
-  if(isRank){rankRole=sel.id;renderRank();rankPage(sel.id);return}
+  if(isRank){rankRole=sel.id;renderRank();rankPage(sel.id,sel.sort);return}
   renderRank();
   let items=base,title="",lede="",role=null;
   if(sel&&sel.type==="topic"){const t=topicOf(sel.id);items=base.filter(x=>inT(x,sel.id));title=t.name;lede=t.desc}
