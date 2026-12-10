@@ -632,7 +632,7 @@ const RT=[{id:"all",name:"전체"},...ROLES];
 const ranked=role=>ITEMS.filter(x=>x.s!=null&&(role==="all"||x.r[role]));
 // 출처 탭(전체/GitHub/웹사이트) 조건. 목록·순위 화면이 같이 씀
 const srcOk=x=>src==="all"||x.kind===src||(src==="site"&&!!x.site);
-const SORTS=[{id:"star",name:"스타 많은 순"},{id:"less",name:"스타 적은 순"},{id:"rec",name:"추천순"},{id:"new",name:"최근 등록순"},{id:"old",name:"먼저 등록한 순"}];
+const SORTS=[{id:"star",name:"인기순"},{id:"less",name:"스타 적은 순"},{id:"rec",name:"추천순"},{id:"new",name:"최근 등록순"},{id:"old",name:"먼저 등록한 순"}];
 const sortOpts=cur=>SORTS.map(o=>`<option value="${o.id}"${o.id===cur?" selected":""}>${o.name}</option>`).join("");
 const sortList=(l,s)=>{const a=[...l];
   const st=(x,y)=>(y.s??-1)-(x.s??-1);
