@@ -137,10 +137,13 @@ a.rb:hover{filter:brightness(.96)}
 .rank{--rk:#5865F2;position:relative;padding:16px 14px 8px;border-radius:16px;border:1px solid color-mix(in srgb,var(--rk) 22%,var(--hairline));background:linear-gradient(180deg,color-mix(in srgb,var(--rk) 9%,var(--canvas)) 0,var(--canvas) 150px);box-shadow:0 1px 2px rgba(17,17,17,.04),0 6px 20px -12px color-mix(in srgb,var(--rk) 45%,transparent)}
 .rank .rankhd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 12px}
 .rank .rankhd h2{margin:0;font:800 18px/1.2 "Pretendard Variable",Pretendard,var(--f-body);letter-spacing:-.3px;color:var(--ink)}
-.rank .tabs{margin:0 0 6px;gap:3px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-.rank .tabs::-webkit-scrollbar{display:none}
-.rank .tabs button{flex:1 0 auto;height:30px;padding:0 8px;font-size:12.5px}
-@media (max-width:1360px){.rank{padding-inline:10px}.rank .tabs{gap:2px}.rank .tabs button{padding:0 5px;font-size:12px}}
+/* 순위 탭: 버튼 모양 없이 글자만, 고른 것 아래에 보라 밑줄 */
+.rank .tabs{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:4px;margin:0 2px 4px;border-bottom:1px solid var(--hairline)}
+.rank .tabs button,.rank .tabs button:hover,.rank .tabs button[aria-pressed="true"],.rank .tabs button[aria-pressed="true"]:hover{position:relative;flex:none;height:32px;padding:0 2px;border:0;border-radius:0;background:none;color:var(--muted);font:600 13.5px/1 var(--f-body);white-space:nowrap}
+.rank .tabs button:hover{color:var(--ink)}
+.rank .tabs button[aria-pressed="true"],.rank .tabs button[aria-pressed="true"]:hover{color:var(--ink);font-weight:800}
+.rank .tabs button[aria-pressed="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px;background:var(--rk)}
+@media (max-width:1360px){.rank{padding-inline:12px}.rank .tabs button,.rank .tabs button:hover,.rank .tabs button[aria-pressed="true"]{font-size:13px}}
 .rank ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 .rank li a{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:start;gap:8px;padding:14px 8px;border-bottom:1px solid var(--hairline-soft);font:500 14px/1.4 var(--f-body);color:var(--body);text-decoration:none}
 .rank li a:hover{background:var(--surface-soft);color:var(--ink)}
