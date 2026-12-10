@@ -93,7 +93,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:600;color:var(--ink);margin:0;
 @media (min-width:641px) and (max-width:1100px){.topnav .navtools{max-width:256px}}
 
 /* 12칼럼 그리드: 사이드바 3칸, 본문 9칸 (1440px 기준 칸 너비 약 93px, 칸 사이 24px) */
-.layout{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;padding-block:48px 96px}
+.layout{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;padding-block:44px 96px}
 .layout>.side{grid-column:1/span 3}
 .layout>main{grid-column:4/span 9;padding-left:clamp(0px,2vw,32px)}
 @media (max-width:1200px) and (min-width:901px){.layout>.side{grid-column:1/span 4}.layout>main{grid-column:5/span 8;padding-left:0}}
@@ -101,7 +101,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:600;color:var(--ink);margin:0;
 @media (min-width:901px){.layout>.side{grid-column:10/span 3;grid-row:1}.layout>main{grid-column:1/span 9;grid-row:1;padding-left:0;padding-right:clamp(0px,2vw,32px)}}
 @media (max-width:1200px) and (min-width:901px){.layout>.side{grid-column:9/span 4}.layout>main{grid-column:1/span 8;padding-right:0}}
 .layout>*{min-width:0}
-@media (max-width:900px){.layout{grid-template-columns:1fr;gap:24px;padding-block:24px 64px}.layout>.side,.layout>main{grid-column:1;padding-left:0}}
+@media (max-width:900px){.layout{grid-template-columns:1fr;gap:24px;padding-block:20px 64px}.layout>.side,.layout>main{grid-column:1;padding-left:0}}
 
 /* 왼쪽 사이드바 */
 .side{display:flex;flex-direction:column;gap:30px;padding-right:4px}
@@ -112,9 +112,9 @@ h1,h2,h3{font-family:var(--f-display);font-weight:600;color:var(--ink);margin:0;
    사이드바 스크롤바는 평소 숨기고 마우스를 올렸을 때만 얇게 보인다. 끝까지 내려도 페이지가 따라 움직이지 않는다 */
 @media (min-width:901px){
   .layout{padding-top:0}
-  .layout>main{padding-top:40px}
+  .layout>main{padding-top:36px}
   /* 사이드 첫 항목(전체) 가운데를 본문 제목 줄(목록, 높이 44px) 가운데에 맞춘다: 40 + (44-31)/2 */
-  .layout>.side{position:sticky;top:65px;align-self:start;max-height:calc(100vh - 65px);overflow-y:auto;overscroll-behavior:contain;padding-top:var(--side-pt,46px);padding-bottom:40px;
+  .layout>.side{position:sticky;top:65px;align-self:start;max-height:calc(100vh - 65px);overflow-y:auto;overscroll-behavior:contain;padding-top:var(--side-pt,42px);padding-bottom:40px;
     scrollbar-width:thin;scrollbar-color:transparent transparent;transition:scrollbar-color .2s}
   .layout>.side:hover{scrollbar-color:var(--surface-strong) transparent}
   .layout>.side::-webkit-scrollbar{width:6px}
