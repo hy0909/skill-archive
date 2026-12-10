@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="스킬 아카이브">
 <meta property="og:title" content="스킬 아카이브 · AI 에이전트 스킬 모음">
-<meta property="og:description" content="코드 리뷰부터 화면 설계까지, 작업에 맞는 스킬과 웹 도구를 찾아보세요.">
+<meta property="og:description" content="코드 리뷰부터 화면 설계까지, 에이전트 스킬과 웹 도구를 주제별로 살펴보세요.">
 <meta property="og:url" content="https://hy0909.github.io/skill-archive/">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
@@ -562,7 +562,7 @@ a.chip:hover,.post a.rb:hover,.rrow a.rb:hover{transform:translateY(-1px)}
 <div class="menu-dim" id="menu-dim" aria-hidden="true"></div>
 
 <section class="hero" id="hero" aria-roledescription="슬라이드 배너" aria-label="소개">
-    <a class="hero-slide on" href="#all" style="--glow:rgba(99,102,241,.6)"><span class="inner hero-in"><span class="tx"><strong>작업에 맞는 스킬 찾기</strong><span class="sub">스킬과 웹 도구 <b class="hero-n">235</b>개</span></span><span class="go">둘러보기 →</span></span></a>
+    <a class="hero-slide on" href="#all" style="--glow:rgba(99,102,241,.6)"><span class="inner hero-in"><span class="tx"><strong>에이전트 스킬 모음</strong><span class="sub">등록된 스킬과 도구 <b class="hero-n">235</b>개</span></span><span class="go">둘러보기 →</span></span></a>
     <a class="hero-slide" href="#role-dsn" style="--glow:rgba(236,72,153,.55)"><span class="inner hero-in"><span class="tx"><strong>화면을 설계하고 다듬을 때</strong><span class="sub">UI 시안, 모션, 그래픽 도구 모음</span></span><span class="go">디자이너 스킬 →</span></span></a>
     <a class="hero-slide" href="#rank" style="--glow:rgba(245,179,1,.5)"><span class="inner hero-in"><span class="tx"><strong>GitHub 스타 순위</strong><span class="sub">아카이브에 담긴 저장소 상위 100개</span></span><span class="go">TOP 100 보기 →</span></span></a>
     <div class="inner hero-ctl" id="hero-ctl"></div>
@@ -587,7 +587,7 @@ a.chip:hover,.post a.rb:hover,.rrow a.rb:hover{transform:translateY(-1px)}
 </div></footer>
 
 
-<script src="data.js?v=20261211b"></script>
+<script src="data.js?v=41a73e7"></script>
 <script>
 const $=s=>document.querySelector(s);
 const fmt=n=>n>=1000?(n/1000).toFixed(n>=100000?0:1).replace(/\.0$/,"")+"k":String(n);
@@ -676,7 +676,7 @@ function parseHash(){const h=location.hash.slice(1);
   return null;}
 
 function match(x,q){if(!q)return true;
-  const hay=[x.n,x.sub||"",x.d,x.l,...x.tags,...[x.t,...x.also].map(id=>topicOf(id).name),...Object.keys(x.r).map(roleName), x.note||"",...Object.values(x.r)].join(" ").toLowerCase();
+  const hay=[x.n,x.sub||"",x.d,x.l,...x.tags,...[x.t,...(x.also||[])].map(id=>topicOf(id).name),...Object.keys(x.r).map(roleName), x.note||"",...Object.values(x.r)].join(" ").toLowerCase();
   return q.toLowerCase().split(/\s+/).every(w=>hay.includes(w));}
 
 const fragBox=inner=>`<div class="fragment"><div class="ft">${inner}</div></div>`;
@@ -686,7 +686,7 @@ function useHtml(x,role){
   const r=ROLES.find(r=>x.r[r.id]);return r?fragBox(esc(x.r[r.id])):""}
 // 태그 줄: 직군 + 분류 + 언어 (영문 키워드는 화면에 안 보이고 검색에만 쓰임). 목록·순위 같이 씀
 function tagsHtml(x){const t=topicOf(x.t),lang=langOf(x);
-  return `<div class="tags">${ROLES.filter(r=>x.r[r.id]).map(r=>`<a class="rb ${r.id}" href="#role-${r.id}">${r.name}</a>`).join("")}<a class="chip" href="#topic-${x.t}">${t.name}</a>${x.also.map(id=>`<a class="chip" href="#topic-${id}">${topicOf(id).name}</a>`).join("")}${lang?`<a class="chip" href="${langHref(lang)}">${esc(lang)}</a>`:""}</div>`}
+  return `<div class="tags">${ROLES.filter(r=>x.r[r.id]).map(r=>`<a class="rb ${r.id}" href="#role-${r.id}">${r.name}</a>`).join("")}<a class="chip" href="#topic-${x.t}">${t.name}</a>${(x.also||[]).map(id=>`<a class="chip" href="#topic-${id}">${topicOf(id).name}</a>`).join("")}${lang?`<a class="chip" href="${langHref(lang)}">${esc(lang)}</a>`:""}</div>`}
 function post(x,role){
   const t=topicOf(x.t);const isRepo=x.kind==="repo",noLink=x.kind==="name";
   const [owner,name]=noLink?["저장소 없음",x.n]:isRepo?[x.sub?x.n:x.n.split("/")[0],shortName(x)]:[new URL(x.site).hostname.replace(/^www\./,""),x.n];
