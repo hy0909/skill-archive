@@ -90,7 +90,8 @@ h1,h2,h3{font-family:var(--f-display);font-weight:600;color:var(--ink);margin:0;
 @media (max-width:900px){.layout{grid-template-columns:1fr;gap:24px;padding-block:24px 64px}.layout>.side,.layout>main{grid-column:1;padding-left:0}}
 
 /* 왼쪽 사이드바 */
-.side{display:flex;flex-direction:column;gap:20px;padding-right:4px}
+.side{display:flex;flex-direction:column;gap:22px;padding-right:4px}
+#nav-role a{gap:6px}
 /* 데스크톱: 오른쪽 목록은 페이지 스크롤(창 오른쪽 스크롤바 하나), 왼쪽 사이드바는 화면에 고정된 채 따로 스크롤된다.
    사이드바 스크롤바는 평소 숨기고 마우스를 올렸을 때만 얇게 보인다. 끝까지 내려도 페이지가 따라 움직이지 않는다 */
 @media (min-width:901px){
@@ -111,9 +112,9 @@ h1,h2,h3{font-family:var(--f-display);font-weight:600;color:var(--ink);margin:0;
 .seg button{font:500 13px/1.4 var(--f-body);border:0;background:transparent;color:var(--muted);height:30px;border-radius:999px;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--canvas);color:var(--ink);box-shadow:var(--shadow)}
 .navgroup h2{font:600 12px/1.4 var(--f-body);letter-spacing:.04em;color:var(--muted-soft);margin:0 0 4px 10px;font-family:var(--f-body)}
-.topicgroups{display:flex;flex-direction:column;gap:20px}
+.topicgroups{display:flex;flex-direction:column;gap:22px}
 .navgroup ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1px}
-.navgroup a{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:8px;font:500 14px/1.4 var(--f-body);color:var(--body);text-decoration:none}
+.navgroup a{display:flex;align-items:center;gap:8px;padding:5px 10px;border-radius:8px;font:500 15px/1.4 var(--f-body);color:var(--body);text-decoration:none}
 .navgroup a:hover{background:var(--surface-soft);color:var(--ink)}
 .navgroup a[aria-current="true"]{background:var(--surface-card);color:var(--ink);font-weight:600}
 .navgroup .n{margin-left:auto;font:400 12px/1 var(--f-code);color:var(--muted-soft)}
@@ -133,10 +134,15 @@ a.rb:hover{filter:brightness(.96)}
 .headctl{display:flex;align-items:center;gap:10px;flex:none}
 @media (max-width:640px){.pagehead{flex-wrap:wrap;row-gap:14px}.headctl{width:100%;justify-content:space-between}}
 .post .desc+.fragment{margin-top:-8px}
-.rank .tabs{margin:0 0 10px;gap:6px}
-.rank .tabs button{height:32px;padding:0 12px;font-size:13.5px}
+.rank{--rk:#5865F2;position:relative;padding:16px 14px 8px;border-radius:16px;border:1px solid color-mix(in srgb,var(--rk) 22%,var(--hairline));background:linear-gradient(180deg,color-mix(in srgb,var(--rk) 9%,var(--canvas)) 0,var(--canvas) 150px);box-shadow:0 1px 2px rgba(17,17,17,.04),0 6px 20px -12px color-mix(in srgb,var(--rk) 45%,transparent)}
+.rank .rankhd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 12px}
+.rank .rankhd h2{margin:0;font:800 18px/1.2 "Pretendard Variable",Pretendard,var(--f-body);letter-spacing:-.3px;color:var(--ink)}
+.rank .tabs{margin:0 0 6px;gap:3px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.rank .tabs::-webkit-scrollbar{display:none}
+.rank .tabs button{flex:1 0 auto;height:30px;padding:0 8px;font-size:12.5px}
+@media (max-width:1360px){.rank{padding-inline:10px}.rank .tabs{gap:2px}.rank .tabs button{padding:0 5px;font-size:12px}}
 .rank ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.rank li a{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:start;gap:12px;padding:14px 8px;border-bottom:1px solid var(--hairline-soft);font:500 14px/1.4 var(--f-body);color:var(--body);text-decoration:none}
+.rank li a{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:start;gap:8px;padding:14px 8px;border-bottom:1px solid var(--hairline-soft);font:500 14px/1.4 var(--f-body);color:var(--body);text-decoration:none}
 .rank li a:hover{background:var(--surface-soft);color:var(--ink)}
 .rank li a{border-radius:8px}
 .rank .no{font:800 18px/22px "Pretendard Variable",Pretendard,sans-serif;color:var(--muted-soft);text-align:center}
@@ -149,7 +155,10 @@ a.rb:hover{filter:brightness(.96)}
 .rank .nm b{font-weight:700;color:var(--ink);font-size:15.5px;line-height:22px}
 .rank .nm small{font:400 13.5px/1.5 var(--f-body);color:var(--body)}
 .rank .st{font:700 14.5px/22px "Pretendard Variable",Pretendard,sans-serif;color:var(--ink);white-space:nowrap}
-.rank .more{display:inline-flex;margin:14px 0 0 8px;font:600 14px/1.4 var(--f-body);color:var(--ink);text-decoration:none}
+.rank .st .ico-star{color:#F5B301}
+.rank li:last-child a{border-bottom:0}
+.rank .more{display:inline-flex;margin:0;padding:0;font:600 13px/1.4 var(--f-body);color:var(--muted);text-decoration:none;background:none}
+.rank .more:hover{background:none;color:var(--ink)}
 .rank .more:hover{text-decoration:underline;text-underline-offset:3px}
 .side .about{font-size:13px;line-height:1.6;color:var(--muted);margin:0;padding:16px;background:var(--surface-soft);border-radius:12px}
 @media (max-width:900px){
@@ -311,7 +320,7 @@ footer small{display:block;margin-top:12px;font-size:13px;color:var(--on-dark-so
 /* 헤더: 로고 옆 목록·순위 */
 .brand{display:flex;align-items:center;gap:28px;min-width:0}
 .mainnav{display:flex;align-items:center;gap:20px}
-.mainnav a{font:700 16px/1 "Pretendard Variable",Pretendard,var(--f-body);color:#949494;text-decoration:none;padding:6px 0;position:relative}
+.mainnav a{font:700 17px/1 "Pretendard Variable",Pretendard,var(--f-body);color:#949494;text-decoration:none;padding:6px 0;position:relative}
 .mainnav a:hover{color:var(--body)}
 .mainnav a[aria-current="page"]{color:var(--ink)}
 .mainnav a[aria-current="page"]::after{content:"";position:absolute;left:0;right:0;bottom:-19px;height:2px;background:var(--ink)}
@@ -345,7 +354,7 @@ footer small{display:block;margin-top:12px;font-size:13px;color:var(--on-dark-so
   <aside class="side" aria-label="카테고리">
     <div class="topicgroups" id="nav-topic"></div>
     <nav class="navgroup" aria-label="직군"><h2>직군</h2><ul id="nav-role"></ul></nav>
-    <section class="navgroup rank" aria-label="스타 순위"><h2>스타 순위</h2><div class="tabs" id="rank-tabs"></div><ol id="rank-list"></ol><a class="more" id="rank-more" href="#rank">전체 보기 →</a></section>
+    <section class="navgroup rank" aria-label="순위"><div class="rankhd"><h2>순위</h2><a class="more" id="rank-more" href="#rank">전체 보기 →</a></div><div class="tabs" id="rank-tabs"></div><ol id="rank-list"></ol></section>
   </aside>
 
   <main>
