@@ -141,7 +141,7 @@ a.rb:hover{filter:brightness(.96)}
 .tabs [aria-pressed="true"],.tabs [aria-current="true"],.tabs [aria-pressed="true"]:hover,.tabs [aria-current="true"]:hover{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
 .pcount{margin-left:12px;font:600 26px/1 var(--f-body);letter-spacing:-.3px;color:color-mix(in srgb,var(--faint) 50%,var(--canvas))}
 .pcount:empty{display:none}
-.pagetitle{font:800 clamp(28px,3.4vw,40px)/1.1 "Pretendard Variable",Pretendard,var(--f-body);letter-spacing:-1px;color:var(--ink);margin:0;display:flex;align-items:center}
+.pagetitle{font:800 clamp(22px,2.1vw,29px)/1.2 "Pretendard Variable",Pretendard,var(--f-body);letter-spacing:-1px;color:var(--ink);margin:0;display:flex;align-items:center}
 .pagehead{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;margin:0 0 20px}
 .headctl{display:flex;align-items:center;gap:10px;flex:none}
 @media (max-width:640px){.pagehead{flex-wrap:wrap;row-gap:14px}.headctl{width:100%;justify-content:space-between}}
@@ -502,14 +502,14 @@ a.chip:hover,.post a.rb:hover,.rrow a.rb:hover{transform:translateY(-1px)}
 .hero-slide::before{content:"";position:absolute;inset:0;z-index:-1;background:
   radial-gradient(42% 150% at 92% -30%,var(--glow) 0%,transparent 70%),
   radial-gradient(20% 90% at 66% 120%,color-mix(in srgb,var(--glow) 80%,transparent) 0%,transparent 70%)}
-.hero-in{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding-bottom:34px}
+.hero-in{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding-bottom:42px}
 .hero-slide .tx{min-width:0;max-width:calc(100% - 220px);display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding-left:var(--brand-pad,0px)}
 .hero-slide .ey{font:700 10.5px/1 var(--f-body);letter-spacing:.08em;color:rgba(255,255,255,.6);padding:5px 9px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
 .hero-slide strong{max-width:100%;font:700 clamp(22px,2.1vw,29px)/1.2 var(--f-body);letter-spacing:-.6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hero-slide span.sub{max-width:100%;font:400 18px/1.4 var(--f-body);color:rgba(255,255,255,.66);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hero-slide .go{margin:24px 0 0 var(--brand-pad,0px);flex:none;display:inline-flex;align-items:center;gap:6px;height:46px;padding:0 20px;border-radius:999px;background:#fff;color:#111;font:700 14px/1 var(--f-body);transition:transform .2s}
 .hero-slide:hover .go{transform:translateX(2px)}
-.hero-ctl{position:absolute;left:0;right:0;bottom:47px;z-index:2;display:flex;justify-content:flex-end;pointer-events:none}
+.hero-ctl{position:absolute;left:0;right:0;bottom:55px;z-index:2;display:flex;justify-content:flex-end;pointer-events:none}
 .hero-ctl .pg{pointer-events:auto;display:inline-flex;align-items:center;gap:14px}
 .hero-ctl .num{font:600 12px/1 var(--f-body);letter-spacing:.04em;color:rgba(255,255,255,.45);font-variant-numeric:tabular-nums}
 .hero-ctl .num b{color:#fff;font-weight:700}
@@ -529,8 +529,9 @@ a.chip:hover,.post a.rb:hover,.rrow a.rb:hover{transform:translateY(-1px)}
   .hero{height:calc(170px + var(--nav-h,65px))}
   .hero-slide .go{display:none}
   .hero-slide strong{font-size:19px;white-space:normal;letter-spacing:-.4px}
+  .pagetitle{font-size:19px;letter-spacing:-.4px}.pcount{font-size:18px}
   .hero-slide span.sub{font-size:15px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-  .hero-in{padding-bottom:24px}.hero-slide .tx{max-width:100%}.hero-ctl{bottom:22px;top:auto;justify-content:flex-start;padding-left:16px}.hero-in{padding-bottom:66px}.hero-ctl .bars button{width:20px}
+  .hero-in{padding-bottom:24px}.hero-slide .tx{max-width:100%}.hero-ctl{bottom:30px;top:auto;justify-content:flex-start;padding-left:16px}.hero-in{padding-bottom:74px}.hero-ctl .bars button{width:20px}
 }
 @media (prefers-reduced-motion:reduce){.hero-slide{transition:none}}
 
