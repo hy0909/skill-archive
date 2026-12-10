@@ -601,7 +601,10 @@ function render(){
   $("#nav-role").innerHTML=ROLES.map(r=>{const on=onRank?sel.id===r.id:cur("role",r.id);
     const href=onRank?rankHref(on?"all":r.id,sel.sort):(on?"#all":"#role-"+r.id);
     return `<li><a href="${href}" aria-current="${on}"><span class="rb L ${r.id}"><span class="ri" aria-hidden="true">${RICON[r.id]}</span>${r.name}</span><span class="n">${(onRank?ranked(r.id):base.filter(x=>x.r[r.id])).length}</span></a></li>`}).join("");
-  const isRank=sel&&sel.type==="rank";document.body.dataset.view=isRank?"rank":"list";
+  const isRank=sel&&sel.type==="rank";
+  // 목록 ↔ 순위로 바뀌면 왼쪽 영역 스크롤도 맨 위로
+  if(document.body.dataset.view&&document.body.dataset.view!==(isRank?"rank":"list")){const sd=$(".layout>.side");if(sd)sd.scrollTop=0}
+  document.body.dataset.view=isRank?"rank":"list";
   // 목록 제목은 왼쪽에서 고른 카테고리 이름을 따른다 (전체 / 주제 / 직군)
   $("#ptitle").textContent=isRank?"순위":sel&&sel.type==="topic"?topicOf(sel.id).name:sel&&sel.type==="role"?roleName(sel.id):sel&&sel.type==="lang"?"#"+sel.id:"전체";
   if(!isRank)lastList=location.hash||"#all";
