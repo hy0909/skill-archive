@@ -97,6 +97,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:600;color:var(--ink);margin:0;
 .seg button{font:500 13px/1.4 var(--f-body);border:0;background:transparent;color:var(--muted);height:30px;border-radius:999px;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--canvas);color:var(--ink);box-shadow:var(--shadow)}
 .navgroup h2{font:600 12px/1.4 var(--f-body);letter-spacing:.04em;color:var(--muted-soft);margin:0 0 4px 10px;font-family:var(--f-body)}
+.topicgroups{display:flex;flex-direction:column;gap:20px}
 .navgroup ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1px}
 .navgroup a{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:8px;font:500 14px/1.4 var(--f-body);color:var(--body);text-decoration:none}
 .navgroup a:hover{background:var(--surface-soft);color:var(--ink)}
@@ -133,6 +134,10 @@ a.rb:hover{filter:brightness(.96)}
 .side .about{font-size:13px;line-height:1.6;color:var(--muted);margin:0;padding:16px;background:var(--surface-soft);border-radius:12px}
 @media (max-width:900px){
   .navgroup{min-width:0}
+  .topicgroups{flex-direction:row;overflow-x:auto;gap:6px;scrollbar-width:none}
+  .topicgroups::-webkit-scrollbar{display:none}
+  .topicgroups>.navgroup{flex:none}
+  .topicgroups ul{overflow:visible}
   .navgroup h2{display:none}
   .navgroup ul{flex-direction:row;overflow-x:auto;gap:6px;scrollbar-width:none;padding-bottom:2px}
   .navgroup ul::-webkit-scrollbar{display:none}
@@ -244,7 +249,7 @@ footer small{display:block;margin-top:12px;font-size:13px;color:var(--on-dark-so
         <button id="src-site" data-src="site" aria-pressed="false">웹사이트</button>
       </div>
     </div>
-    <nav class="navgroup" aria-label="주제"><h2>주제</h2><ul id="nav-topic"></ul></nav>
+    <div class="topicgroups" id="nav-topic"></div>
     <nav class="navgroup" aria-label="직군"><h2>직군</h2><ul id="nav-role"></ul></nav>
     <section class="navgroup rank" aria-label="스타 순위"><h2>스타 순위</h2><div class="tabs" id="rank-tabs"></div><ol id="rank-list"></ol><a class="more" id="rank-more" href="#rank">전체 보기 →</a></section>
   </aside>
@@ -270,6 +275,14 @@ const $=s=>document.querySelector(s);
 const fmt=n=>n>=1000?(n/1000).toFixed(n>=100000?0:1).replace(/\.0$/,"")+"k":String(n);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const topicOf=id=>TOPICS.find(t=>t.id===id);
+const TOPIC_GROUPS=[
+  {name:"에이전트·개발",ids:["sk","dv","qa"]},
+  {name:"디자인",ids:["ux","ds","ui","ic","ft","rf"]},
+  {name:"그래픽·영상",ids:["gx","gr","gd"]},
+  {name:"기획·마케팅",ids:["pl","mk"]},
+  {name:"게임",ids:["gm","gp"]},
+  {name:"한국",ids:["kr"]}
+];
 const roleName=id=>ROLES.find(r=>r.id===id).name;
 let src="all",rankRole="all",lastList="#all";
 const RT=[{id:"all",name:"전체"},...ROLES];
@@ -331,8 +344,9 @@ function render(){
   const base=ITEMS.filter(x=>match(x,q)&&(src==="all"||x.kind===src||(src==="site"&&x.site)));
   document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.src===src));
   const cur=(t,id)=>sel?(sel.type===t&&sel.id===id):(t==="all");
-  $("#nav-topic").innerHTML=`<li><a href="#all" aria-current="${cur("all")}">전체<span class="n">${base.length}</span></a></li>`+
-    TOPICS.map(t=>`<li><a href="#topic-${t.id}" aria-current="${cur("topic",t.id)}">${t.name}<span class="n">${base.filter(x=>inT(x,t.id)).length}</span></a></li>`).join("");
+  const tli=t=>`<li><a href="#topic-${t.id}" aria-current="${cur("topic",t.id)}">${t.name}<span class="n">${base.filter(x=>inT(x,t.id)).length}</span></a></li>`;
+  $("#nav-topic").innerHTML=`<nav class="navgroup" aria-label="전체"><ul><li><a href="#all" aria-current="${cur("all")}">전체<span class="n">${base.length}</span></a></li></ul></nav>`+
+    TOPIC_GROUPS.map(g=>`<nav class="navgroup" aria-label="${g.name}"><h2>${g.name}</h2><ul>${g.ids.map(id=>tli(topicOf(id))).join("")}</ul></nav>`).join("");
   $("#nav-role").innerHTML=ROLES.map(r=>`<li><a href="#role-${r.id}" aria-current="${cur("role",r.id)}"><span class="rb ${r.id}">${r.name}</span><span class="n">${base.filter(x=>x.r[r.id]).length}</span></a></li>`).join("");
   const isRank=sel&&sel.type==="rank";
   if(!isRank)lastList=location.hash||"#all";
