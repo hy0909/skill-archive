@@ -354,7 +354,43 @@ footer .wordmark{color:var(--on-dark)}
 footer a{color:var(--on-dark);text-decoration:none}
 footer a:hover{text-decoration:underline}
 footer small{display:block;margin-top:12px;font-size:13px;color:var(--on-dark-soft)}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* ── 움직임: 은은하게, 짧게 ── */
+/* 직군 아이콘: 마우스를 올리면 직군마다 다르게 움직인다 */
+.ri{transform-origin:50% 60%}
+#nav-role a:hover .rb.dev .ri{animation:ri-hop .6s cubic-bezier(.3,.7,.4,1.4)}
+#nav-role a:hover .rb.dsn .ri{animation:ri-spin .7s cubic-bezier(.3,.7,.4,1.2)}
+#nav-role a:hover .rb.pm .ri{animation:ri-check .6s ease-in-out}
+#nav-role a:hover .rb.mkt .ri{animation:ri-shout .55s ease-in-out}
+@keyframes ri-hop{0%,100%{transform:translateY(0)}35%{transform:translateY(-4px) scale(1.08)}65%{transform:translateY(0) scale(.96,1.04)}}
+@keyframes ri-spin{0%{transform:rotate(0)}60%{transform:rotate(200deg) scale(1.1)}100%{transform:rotate(360deg)}}
+@keyframes ri-check{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg) scale(1.08)}55%{transform:rotate(9deg)}80%{transform:rotate(-4deg)}}
+@keyframes ri-shout{0%,100%{transform:scale(1) rotate(0)}20%{transform:scale(1.15) rotate(-10deg)}40%{transform:scale(1.1) rotate(8deg)}60%{transform:scale(1.12) rotate(-6deg)}80%{transform:scale(1.05) rotate(3deg)}}
+.rb.L{transition:transform .2s ease}
+#nav-role a:hover .rb.L{transform:translateX(2px)}
+/* 사이드 메뉴·태그·칩 */
+.navgroup a,.rank li a,.chip,a.rb,.rb{transition:background-color .15s,color .15s,transform .15s}
+a.chip:hover,.post a.rb:hover{transform:translateY(-1px)}
+/* 썸네일: 마우스를 올리면 그림이 살짝 다가온다 */
+.thumb img{transition:transform .45s cubic-bezier(.2,.7,.3,1)}
+.thumb:hover img{transform:scale(1.04)}
+.thumb.noimg .th-ic{transition:transform .35s cubic-bezier(.3,.7,.4,1.4)}
+.thumb.noimg:hover .th-ic{transform:scale(1.12) rotate(-6deg)}
+/* 목록 글: 화면이 바뀔 때 아래에서 살짝 떠오른다 */
+.rows>.post,.rows>.rrow{animation:rise .35s cubic-bezier(.2,.7,.3,1) both}
+.rows>:nth-child(2){animation-delay:.03s}.rows>:nth-child(3){animation-delay:.06s}.rows>:nth-child(4){animation-delay:.09s}.rows>:nth-child(5){animation-delay:.12s}.rows>:nth-child(n+6){animation-delay:.15s}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* 순위 그래프: 왼쪽에서 차오른다 */
+.rrow .bar i{transform-origin:left;animation:fill .7s cubic-bezier(.2,.7,.3,1) both .1s}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* 정렬 드롭다운: 살짝 내려오며 나타난다 */
+.dd-list:not([hidden]){animation:drop .16s ease-out}
+@keyframes drop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+/* 밝기 단추: 누르면 아이콘이 한 바퀴 돈다 */
+.themebtn svg{transition:transform .45s cubic-bezier(.3,.7,.4,1.2)}
+.themebtn:hover svg{transform:rotate(25deg)}
+.themebtn:active svg{transform:rotate(180deg) scale(.85)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
 
 /* 헤더: 로고 옆 목록·순위 */
 .brand{display:flex;align-items:center;gap:48px;min-width:0}
