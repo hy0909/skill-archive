@@ -131,7 +131,7 @@ a.rb:hover{filter:brightness(.96)}
 .tabs button,.tabs a{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;border:1px solid var(--hairline);background:var(--canvas);color:var(--muted);font:500 12.5px/1 var(--f-body);cursor:pointer;text-decoration:none;white-space:nowrap}
 .tabs button:hover,.tabs a:hover{color:var(--ink)}
 .tabs [aria-pressed="true"],.tabs [aria-current="true"],.tabs [aria-pressed="true"]:hover,.tabs [aria-current="true"]:hover{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
-.pcount{margin-left:10px;font:500 16px/1 var(--f-body);letter-spacing:0;color:color-mix(in srgb,var(--faint) 70%,var(--canvas));vertical-align:.3em}
+.pcount{margin-left:14px;font:500 16px/1 var(--f-body);letter-spacing:0;color:color-mix(in srgb,var(--faint) 70%,var(--canvas));vertical-align:.3em}
 .pagetitle{font:800 clamp(28px,3.4vw,40px)/1.1 "Pretendard Variable",Pretendard,var(--f-body);letter-spacing:-1px;color:var(--ink);margin:0}
 .pagehead{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;margin:0 0 20px}
 .headctl{display:flex;align-items:center;gap:10px;flex:none}
@@ -459,26 +459,33 @@ a.chip:hover,.post a.rb:hover,.rrow a.rb:hover{transform:translateY(-1px)}
 .hero-in{height:100%;display:flex;align-items:center;gap:24px}
 .hero-slide .tx{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding-left:var(--brand-pad,0px)}
 .hero-slide .ey{font:700 10.5px/1 var(--f-body);letter-spacing:.08em;color:rgba(255,255,255,.6);padding:5px 9px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
-.hero-slide strong{max-width:100%;font:800 clamp(30px,3.5vw,50px)/1.2 var(--f-body);letter-spacing:-1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-slide strong{max-width:100%;font:800 clamp(24px,2.4vw,33px)/1.2 var(--f-body);letter-spacing:-.6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hero-slide span.sub{max-width:100%;font:500 20px/1.4 var(--f-body);color:rgba(255,255,255,.66);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hero-slide .go{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 22px;border-radius:999px;background:#fff;color:#111;font:700 15px/1 var(--f-body);transition:transform .2s}
 .hero-slide:hover .go{transform:translateX(2px)}
-.hero-ctl{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:2;display:flex;justify-content:flex-end;pointer-events:none}
-.hero-ctl .pg{pointer-events:auto;display:inline-flex;align-items:center;gap:2px;height:44px;padding:0 4px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);font:600 13px/1 var(--f-body);color:rgba(255,255,255,.55);font-variant-numeric:tabular-nums}
-.hero-ctl .pg b{color:#fff;font-weight:700}
-.hero-ctl .pg span{padding:0 4px}
-.hero-ctl button{width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:999px;background:transparent;color:rgba(255,255,255,.7);cursor:pointer;transition:background .15s,color .15s}
-.hero-ctl button:hover{background:rgba(255,255,255,.1);color:#fff}
-.hero-ctl button svg{width:14px;height:14px}
-.hero-slide .go{margin-right:140px}
+.hero-in{padding-bottom:30px}
+.hero-ctl{position:absolute;left:0;right:0;bottom:34px;z-index:2;pointer-events:none}
+.hero-ctl .pg{pointer-events:auto;display:inline-flex;align-items:center;gap:14px;margin-left:var(--brand-pad,0px)}
+.hero-ctl .num{font:600 12px/1 var(--f-body);letter-spacing:.04em;color:rgba(255,255,255,.45);font-variant-numeric:tabular-nums}
+.hero-ctl .num b{color:#fff;font-weight:700}
+.hero-ctl .bars{display:flex;gap:6px}
+.hero-ctl .bars button{position:relative;width:32px;height:14px;padding:0;border:0;background:none;cursor:pointer}
+.hero-ctl .bars button::before,.hero-ctl .bars i{content:"";position:absolute;left:0;top:6px;height:2px;border-radius:2px}
+.hero-ctl .bars button::before{right:0;background:rgba(255,255,255,.22);transition:background .15s}
+.hero-ctl .bars button:hover::before{background:rgba(255,255,255,.4)}
+.hero-ctl .bars i{width:0;background:#fff}
+.hero-ctl .bars button.on i{animation:hero-fill 5s linear forwards}
+.hero.paused .hero-ctl .bars button.on i{animation-play-state:paused}
+@keyframes hero-fill{from{width:0}to{width:100%}}
+@media (prefers-reduced-motion:reduce){.hero-ctl .bars button.on i{animation:none;width:100%}}
 :root[data-theme="dark"] .hero{background:#17181b;border-bottom:1px solid #26272b}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero{background:#17181b;border-bottom:1px solid #26272b}}
 @media (max-width:640px){
   .hero{height:170px}
   .hero-slide .go{display:none}
-  .hero-slide strong{font-size:26px;white-space:normal;letter-spacing:-.5px}
+  .hero-slide strong{font-size:22px;white-space:normal;letter-spacing:-.4px}
   .hero-slide span.sub{font-size:16px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-  .hero-ctl{top:auto;bottom:10px;transform:none}.hero-ctl .pg{height:28px;font-size:11px}.hero-ctl button{width:22px;height:22px}.hero-slide .tx{padding-right:0}
+  .hero-in{padding-bottom:26px}.hero-ctl{bottom:20px}.hero-ctl .bars button{width:24px}
 }
 @media (prefers-reduced-motion:reduce){.hero-slide{transition:none}}
 </style>
@@ -706,18 +713,18 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change",syncTheme);
 render();
 
 (()=>{const box=document.getElementById("hero");if(!box)return;
-  const sl=[...box.querySelectorAll(".hero-slide")],ctl=document.getElementById("hero-ctl");
+  const sl=[...box.querySelectorAll(".hero-slide")],ctl=document.getElementById("hero-ctl"),N=sl.length,pad=n=>String(n).padStart(2,"0");
   box.querySelectorAll(".hero-n").forEach(b=>b.textContent=ITEMS.length);
-  let i=0,t=null;
-  const ar=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
-  ctl.innerHTML=`<div class="pg"><button type="button" data-d="-1" aria-label="이전 배너">${ar("M15 6l-6 6 6 6")}</button><span><b id="hero-i">1</b> / ${sl.length}</span><button type="button" data-d="1" aria-label="다음 배너">${ar("M9 6l6 6-6 6")}</button></div>`;
-  const dots=[];
-  const show=k=>{i=(k+sl.length)%sl.length;sl.forEach((e,n)=>{e.classList.toggle("on",n===i);e.tabIndex=n===i?0:-1;e.setAttribute("aria-hidden",n!==i)});document.getElementById("hero-i").textContent=i+1};
-  const play=()=>{clearInterval(t);if(!matchMedia("(prefers-reduced-motion:reduce)").matches)t=setInterval(()=>show(i+1),5000)};
-  ctl.querySelectorAll("button").forEach(b=>b.onclick=e=>{e.preventDefault();show(i+ +b.dataset.d);play()});
-  box.addEventListener("mouseenter",()=>clearInterval(t));box.addEventListener("mouseleave",play);
-  box.addEventListener("focusin",()=>clearInterval(t));box.addEventListener("focusout",play);
-  show(0);play();
+  ctl.innerHTML=`<div class="pg"><span class="num"><b id="hero-i">01</b> / ${pad(N)}</span><div class="bars">${sl.map((_,k)=>`<button type="button" aria-label="${k+1}번째 배너"><i></i></button>`).join("")}</div></div>`;
+  const bars=[...ctl.querySelectorAll(".bars button")];let i=0;
+  const show=k=>{i=(k+N)%N;sl.forEach((e,n)=>{e.classList.toggle("on",n===i);e.tabIndex=n===i?0:-1;e.setAttribute("aria-hidden",n!==i)});
+    bars.forEach((b,n)=>{b.classList.remove("on");b.setAttribute("aria-current",n===i)});void ctl.offsetWidth;bars[i].classList.add("on");
+    document.getElementById("hero-i").textContent=pad(i+1)};
+  bars.forEach((b,n)=>{b.onclick=e=>{e.preventDefault();show(n)};b.querySelector("i").addEventListener("animationend",()=>{if(n===i)show(i+1)})});
+  const pause=on=>box.classList.toggle("paused",on);
+  box.addEventListener("mouseenter",()=>pause(true));box.addEventListener("mouseleave",()=>pause(false));
+  box.addEventListener("focusin",()=>pause(true));box.addEventListener("focusout",()=>pause(false));
+  show(0);
 })();
 </script>
 </body>
