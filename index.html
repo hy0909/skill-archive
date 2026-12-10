@@ -329,7 +329,8 @@ a.chip{text-decoration:none}a.chip:hover{color:var(--ink);background:var(--surfa
 .rankbar .ranktabs::-webkit-scrollbar{display:none}
 .rankbar .ranktabs a{flex:none}
 .rankbar .sortsel{margin-top:0}
-.qnote{margin:20px 0 0;font:500 14px/1.4 var(--f-body);color:var(--muted)}
+#feed .rows{position:relative}.qnote{position:absolute;left:0;top:-30px;margin:0;font:500 14px/1.4 var(--f-body);color:var(--muted)}
+@media (max-width:900px){.qnote{position:static;margin:0 0 4px}}
 .sortseg{display:inline-flex;padding:3px;border-radius:999px;background:var(--surface-soft);gap:2px}
 .sortseg a{display:inline-flex;align-items:center;height:30px;padding:0 14px;border-radius:999px;font:600 13.5px/1 var(--f-body);color:var(--muted);text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}
 .sortseg a:hover{color:var(--ink)}
@@ -547,8 +548,8 @@ a.chip:hover,.post a.rb:hover,.rrow a.rb:hover{transform:translateY(-1px)}
 .hero.paused .hero-ctl .bars button.on i{animation-play-state:paused}
 @keyframes hero-fill{from{width:0}to{width:100%}}
 @media (prefers-reduced-motion:reduce){.hero-ctl .bars button.on i{animation:none;width:100%}}
-:root[data-theme="dark"] .hero{background:#0b0c0e;border-bottom:1px solid #1f2024}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero{background:#0b0c0e;border-bottom:1px solid #1f2024}}
+:root[data-theme="dark"] .hero{background:#0b0c0e;border-bottom:0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero{background:#0b0c0e;border-bottom:0}}
 @media (max-width:640px){
   .hero{height:calc(170px + var(--nav-h,65px))}
   .hero-slide .go{display:none}
@@ -781,14 +782,19 @@ function render(){
   $("#pcount").textContent=items.length;
 }
 document.querySelectorAll(".hero-slide[data-q]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();resetDefaults();
-  pin={q:a.dataset.q,url:a.dataset.pin};$("#q").value=a.dataset.q;
-  if(location.hash!=="#all")history.pushState(null,"","#all");render();document.querySelector(".layout>.side")?.scrollTo({top:0});
+  pin={q:a.dataset.q,url:a.dataset.pin};$("#q").value=a.dataset.q;bannerQ=a.dataset.q;
+  history.replaceState(Object.assign({},history.state,{y:scrollY}),"");history.pushState({bq:a.dataset.q,bp:a.dataset.pin},"","#all");render();document.querySelector(".layout>.side")?.scrollTo({top:0});
   const ph=$(".pagehead"),nav=$(".topnav");if(ph)scrollTo({top:ph.getBoundingClientRect().top+scrollY-(nav?nav.offsetHeight:0)-16,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}));
-addEventListener("hashchange",()=>{render();const b=matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";$("main").scrollTo({top:0,behavior:b});scrollTo({top:0,behavior:b})});
+let popping=false,bannerQ=null;
+addEventListener("popstate",e=>{const st=e.state||{};popping=true;setTimeout(()=>{popping=false},50);
+  if(st.bq){pin={q:st.bq,url:st.bp};$("#q").value=st.bq;bannerQ=st.bq}
+  else if(bannerQ!==null){if($("#q").value===bannerQ)$("#q").value="";pin=null;bannerQ=null}
+  render();if(typeof st.y==="number")requestAnimationFrame(()=>scrollTo({top:st.y,behavior:"auto"}))});
+addEventListener("hashchange",()=>{if(popping)return;render();const b=matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";$("main").scrollTo({top:0,behavior:b});scrollTo({top:0,behavior:b})});
 $("#bar").addEventListener("click",e=>{const b=e.target.closest("[data-src]");if(b){src=b.dataset.src;render()}});
 function resetDefaults(){src="all";pin=null;const q=$("#q");if(q)q.value="";listSort="star";try{localStorage.setItem("listSort","star")}catch(_){}}
 document.querySelectorAll("#vt-list,#vt-rank,.topnav .wordmark").forEach(a=>a.addEventListener("click",()=>{resetDefaults();const to=a.id==="vt-rank"?"#rank":"#all";if(location.hash===to)render();document.querySelector(".layout>.side")?.scrollTo({top:0})}));
-$("#q").addEventListener("input",()=>{pin=null;if(parseHash()?.type==="rank")location.hash="#all";render()});
+$("#q").addEventListener("input",()=>{pin=null;bannerQ=null;if(parseHash()?.type==="rank")location.hash="#all";render()});
 $("#rank-tabs").addEventListener("click",e=>{const b=e.target.closest("[data-rr]");if(b){rankRole=b.dataset.rr;renderRank()}});
 const ddOpen=(open,focusSel)=>{const dd=$("#bar .dd");if(!dd)return;const b=dd.querySelector(".dd-btn"),l=dd.querySelector(".dd-list");
   l.hidden=!open;b.setAttribute("aria-expanded",open);if(open&&focusSel)(l.querySelector('[aria-selected="true"]')||l.firstElementChild).focus()};
