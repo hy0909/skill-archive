@@ -127,7 +127,9 @@ a.rb:hover{filter:brightness(.96)}
 .tabs{display:flex;flex-wrap:wrap;gap:4px}
 .tabs button,.tabs a{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;border:1px solid var(--hairline);background:var(--canvas);color:var(--muted);font:500 12.5px/1 var(--f-body);cursor:pointer;text-decoration:none;white-space:nowrap}
 .tabs button:hover,.tabs a:hover{color:var(--ink)}
-.tabs [aria-pressed="true"],.tabs [aria-current="true"]{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.tabs [aria-pressed="true"],.tabs [aria-current="true"],.tabs [aria-pressed="true"]:hover,.tabs [aria-current="true"]:hover{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.pagetitle{font:800 clamp(28px,3.4vw,40px)/1.1 "Pretendard Variable",Pretendard,var(--f-body);letter-spacing:-1px;color:var(--ink);margin:0 0 28px}
+.post .desc+.fragment{margin-top:-8px}
 .rank .tabs{margin:0 0 10px;gap:6px}
 .rank .tabs button{height:32px;padding:0 12px;font-size:13.5px}
 .rank ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
@@ -228,7 +230,7 @@ a.rb:hover{filter:brightness(.96)}
 .fragment .uses{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
 .fragment .uses li{position:relative;padding-left:14px}
 .fragment .uses li::before{content:"·";position:absolute;left:2px;top:0;font-weight:700;color:var(--muted)}
-.rrow .fragment{margin-top:10px;font-size:13.5px}
+.rrow .fragment{margin-top:2px;font-size:13.5px}
 .post .tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .chip{font:500 12px/1.4 var(--f-body);background:var(--surface-card);color:var(--body);border-radius:999px;padding:3px 10px}
 .post h2 .rec{vertical-align:.2em}
@@ -294,16 +296,28 @@ footer a{color:var(--on-dark);text-decoration:none}
 footer a:hover{text-decoration:underline}
 footer small{display:block;margin-top:12px;font-size:13px;color:var(--on-dark-soft)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* 헤더: 로고 옆 목록·순위 */
+.brand{display:flex;align-items:center;gap:28px;min-width:0}
+.mainnav{display:flex;align-items:center;gap:20px}
+.mainnav a{font:700 16px/1 "Pretendard Variable",Pretendard,var(--f-body);color:#949494;text-decoration:none;padding:6px 0;position:relative}
+.mainnav a:hover{color:var(--body)}
+.mainnav a[aria-current="page"]{color:var(--ink)}
+.mainnav a[aria-current="page"]::after{content:"";position:absolute;left:0;right:0;bottom:-19px;height:2px;background:var(--ink)}
+@media (max-width:640px){
+  .topnav .inner{height:auto;padding-block:10px;grid-template-columns:minmax(0,1fr) auto;row-gap:10px}
+  .topnav .brand{gap:16px}.mainnav{gap:14px}.mainnav a[aria-current="page"]::after{bottom:-4px}
+  .topnav .navtools{grid-column:1/-1;max-width:none}
+}
+.topnav .inner{grid-template-columns:minmax(0,1fr) minmax(0,340px)}
+#bar .seg{flex:none;width:228px;margin:0}
+#bar .seg button{height:32px}
+@media (max-width:640px){#bar .seg{width:190px}}
 </style>
 </head>
 <body>
 <nav class="topnav"><div class="inner">
-  <a class="wordmark" href="#all">Skill Archive</a>
-  <div class="seg" role="group" aria-label="출처">
-    <button id="src-all" data-src="all" aria-pressed="true">전체</button>
-    <button id="src-repo" data-src="repo" aria-pressed="false">GitHub</button>
-    <button id="src-site" data-src="site" aria-pressed="false">웹사이트</button>
-  </div>
+  <div class="brand"><a class="wordmark" href="#all">Skill Archive</a><nav class="mainnav" aria-label="보기"><a href="#all" id="vt-list">목록</a><a href="#rank" id="vt-rank">순위</a></nav></div>
   <div class="navtools">
     <label class="field">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -324,7 +338,7 @@ footer small{display:block;margin-top:12px;font-size:13px;color:var(--on-dark-so
   </aside>
 
   <main>
-    <nav class="viewtabs" aria-label="보기"><a href="#all" id="vt-list">전체 보기</a><i aria-hidden="true"></i><a href="#rank" id="vt-rank">스킬 순위</a></nav>
+        <h1 class="pagetitle" id="ptitle">목록</h1>
     <div class="rankbar" id="bar"></div>
     <div id="feed"></div>
   </main>
@@ -372,7 +386,8 @@ const sortList=(l,s)=>{const a=[...l];
   else if(s==="name"){const nm=x=>(x.sub||(x.kind==="repo"?x.n.split("/").pop():x.n)).toLowerCase();a.sort((x,y)=>nm(x).localeCompare(nm(y),"ko"))}
   else a.sort(st);
   return a};
-const barHtml=(tabs,sort)=>`<div class="tabs ranktabs" role="group" aria-label="직군">${tabs}</div><label class="sortsel"><span class="sr">정렬</span><select id="sort" aria-label="정렬">${sortOpts(sort)}</select></label>`;
+const segHtml=()=>`<div class="seg" role="group" aria-label="출처">${[["all","전체"],["repo","GitHub"],["site","웹사이트"]].map(([k,n])=>`<button type="button" data-src="${k}" aria-pressed="${src===k}">${n}</button>`).join("")}</div>`;
+const barHtml=(tabs,sort,extra="")=>`<div class="tabs ranktabs" role="group" aria-label="직군">${tabs}</div>${extra}<label class="sortsel"><span class="sr">정렬</span><select id="sort" aria-label="정렬">${sortOpts(sort)}</select></label>`;
 const rankHref=(role,sort)=>"#rank"+(role==="all"?"":"-"+role)+(sort&&sort!=="star"?"/"+sort:"");
 const fmtDate=d=>d?`${+d.slice(5,7)}월 ${+d.slice(8,10)}일 등록`:"";
 const shortName=x=>x.sub||(x.kind==="repo"?x.n.split("/")[1]:x.n);
@@ -440,7 +455,7 @@ function render(){
   $("#nav-topic").innerHTML=`<nav class="navgroup" aria-label="전체"><ul><li><a href="#all" aria-current="${cur("all")}">전체<span class="n">${base.length}</span></a></li></ul></nav>`+
     TOPIC_GROUPS.map(g=>`<nav class="navgroup" aria-label="${g.name}"><h2>${g.name}</h2><ul>${g.ids.map(id=>tli(topicOf(id))).join("")}</ul></nav>`).join("");
   $("#nav-role").innerHTML=ROLES.map(r=>`<li><a href="#role-${r.id}" aria-current="${cur("role",r.id)}"><span class="rb ${r.id}">${r.name}</span><span class="n">${base.filter(x=>x.r[r.id]).length}</span></a></li>`).join("");
-  const isRank=sel&&sel.type==="rank";
+  const isRank=sel&&sel.type==="rank";document.body.dataset.view=isRank?"rank":"list";$("#ptitle").textContent=isRank?"순위":"목록";
   if(!isRank)lastList=location.hash||"#all";
   $("#vt-list").href=lastList;$("#vt-list").setAttribute("aria-current",isRank?"false":"page");$("#vt-rank").setAttribute("aria-current",isRank?"page":"false");
   if(isRank){rankRole=sel.id;renderRank();rankPage(sel.id,sel.sort);return}
@@ -451,12 +466,12 @@ function render(){
   if(sel&&sel.type==="role")role=sel.id;
   if(role)items=items.filter(x=>x.r[role]);
   const lhref=rid=>tid?`#topic-${tid}`+(rid==="all"?"":"/"+rid):(rid==="all"?"#all":"#role-"+rid);
-  $("#bar").innerHTML=barHtml(RT.map(r=>`<a href="${lhref(r.id)}" aria-current="${r.id===(role||"all")}">${r.name}</a>`).join(""),listSort);
+  $("#bar").innerHTML=barHtml(RT.map(r=>`<a href="${lhref(r.id)}" aria-current="${r.id===(role||"all")}">${r.name}</a>`).join(""),listSort,segHtml());
   items=sortList(items,listSort);
   $("#feed").innerHTML=`<div class="rows">${q?`<p class="qnote">“${esc(q)}” 검색 결과 ${items.length}개</p>`:""}${items.map(x=>post(x,role)).join("")||`<p class="empty">맞는 항목이 없습니다.</p>`}</div>`;
 }
 addEventListener("hashchange",()=>{render();const b=matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";$("main").scrollTo({top:0,behavior:b});scrollTo({top:0,behavior:b})});
-document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{src=b.dataset.src;render()}));
+$("#bar").addEventListener("click",e=>{const b=e.target.closest("[data-src]");if(b){src=b.dataset.src;render()}});
 $("#q").addEventListener("input",()=>{if(parseHash()?.type==="rank")location.hash="#all";render()});
 $("#rank-tabs").addEventListener("click",e=>{const b=e.target.closest("[data-rr]");if(b){rankRole=b.dataset.rr;renderRank()}});
 $("#bar").addEventListener("change",e=>{if(e.target.id!=="sort")return;const sel=parseHash();
