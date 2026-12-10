@@ -1,7 +1,7 @@
 const TOPICS=[
   {id:"sk",code:"SK",name:"에이전트 스킬",desc:"코딩 에이전트에 붙여 쓰는 스킬과 도구"},
   {id:"ux",code:"UX",name:"UI/UX 스킬",desc:"화면을 설계하고 다듬는 스킬"},
-  {id:"gx",code:"GX",name:"그래픽·영상 스킬",desc:"이미지, 영상, 3D를 에이전트로 만드는 스킬"},
+  {id:"gx",code:"GX",name:"이미지·영상 제작",desc:"이미지, 영상, 3D를 에이전트로 만드는 스킬"},
   {id:"dv",code:"DV",name:"개발 스킬",desc:"코드 작성과 리뷰, 작업 맥락 관리를 돕는 스킬"},
   {id:"mk",code:"MK",name:"마케팅 스킬",desc:"문구, SEO, 광고 업무를 돕는 스킬"},
   {id:"pl",code:"PL",name:"기획 스킬",desc:"PRD 작성과 제품 결정을 돕는 스킬"},
@@ -11,8 +11,8 @@ const TOPICS=[
   {id:"kr",code:"KR",name:"한국 스킬",desc:"한국 서비스와 한국어 문서를 다루는 스킬"},
   {id:"ds",code:"DS",name:"디자인 시스템·규격",desc:"사람과 에이전트가 같이 읽는 디자인 규칙"},
   {id:"ft",code:"FT",name:"폰트",desc:"프리텐다드와 파생 한글 서체"},
-  {id:"gr",code:"GR",name:"그래픽·편집 도구",desc:"화면 효과와 이미지 편집 도구"},
-  {id:"gd",code:"GD",name:"그라데이션·배경 생성기",desc:"그라데이션과 무늬 배경을 만드는 웹 도구"},
+  {id:"gr",code:"GR",name:"편집·효과 도구",desc:"화면 효과와 이미지 편집 도구"},
+  {id:"gd",code:"GD",name:"그라데이션·배경",desc:"그라데이션과 무늬 배경을 만드는 웹 도구"},
   {id:"ui",code:"UI",name:"UI 컴포넌트·참고 자료",desc:"바로 가져다 쓰는 UI 컴포넌트와 기기 규격 자료"},
   {id:"qa",code:"QA",name:"QA·테스트 자동화",desc:"에이전트가 화면과 흐름을 점검하게 하는 도구"},
   {id:"rf",code:"RF",name:"디자인 레퍼런스",desc:"잘 만든 웹과 앱 디자인 모음"}
