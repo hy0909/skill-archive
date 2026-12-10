@@ -66,7 +66,8 @@ h1,h2,h3{font-family:var(--f-display);font-weight:600;color:var(--ink);margin:0;
 @media (max-width:900px){.layout{grid-template-columns:1fr;gap:24px;padding-block:24px 64px}.layout>.side,.layout>main{grid-column:1;padding-left:0}}
 
 /* 왼쪽 사이드바 */
-.side{position:sticky;top:96px;align-self:start;display:flex;flex-direction:column;gap:20px;max-height:calc(100vh - 120px);overflow-y:auto;padding-right:4px}
+/* 사이드바 안에 따로 스크롤을 두지 않는다. 화면보다 길면 페이지와 함께 내려가다 바닥이 보이면 멈춘다 */
+.side{position:sticky;top:var(--side-top,96px);align-self:start;display:flex;flex-direction:column;gap:20px;padding-right:4px}
 @media (max-width:900px){.side{position:static;max-height:none;overflow:visible;gap:16px;padding:0}}
 .field{display:flex;align-items:center;gap:10px;height:40px;border:1px solid var(--hairline);border-radius:8px;padding:0 12px;background:var(--canvas);color:var(--muted)}
 .field:focus-within{border-color:var(--ink);box-shadow:0 0 0 3px var(--hairline)}
@@ -330,6 +331,10 @@ function render(){
   $("#title").textContent=title;$("#title").hidden=!title;$("#lede").innerHTML=lede;$("#lede").hidden=!lede;$(".feedhead").hidden=!title&&!lede;
   $("#feed").innerHTML=items.map(x=>post(x,role)).join("")||`<p class="empty">맞는 항목이 없습니다.</p>`;
 }
+/* 사이드바가 화면보다 길면 아래쪽 끝에 맞춰 고정한다 */
+const side=$(".side");
+function fitSide(){const top=96,gap=24;const t=Math.min(top,innerHeight-side.offsetHeight-gap);document.documentElement.style.setProperty("--side-top",t+"px")}
+new ResizeObserver(fitSide).observe(side);addEventListener("resize",fitSide);
 addEventListener("hashchange",()=>{render();scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
 document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{src=b.dataset.src;render()}));
 $("#q").addEventListener("input",()=>{if(parseHash()?.type==="rank")location.hash="#all";render()});
