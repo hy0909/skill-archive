@@ -192,11 +192,11 @@ a.rb:hover{filter:brightness(.96)}
 .viewtabs a[aria-current="page"]{color:var(--ink)}
 .viewtabs i{width:1px;height:.9em;font-size:clamp(28px,3.4vw,40px);background:var(--hairline)}
 .feedhead p{margin:0;font-size:17px;color:var(--muted);max-width:36em}
-.post{padding:32px 0;border-bottom:1px solid var(--hairline);display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:8px 32px}
-.thumb{grid-column:2;grid-row:2;width:200px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--surface-card);position:relative;align-self:start;margin-top:4px}
+.post{padding:32px 0;border-bottom:1px solid var(--hairline);display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:8px 32px}
+.thumb{grid-column:2;grid-row:1/3;width:240px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--surface-card);position:relative;align-self:start}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .thumb .th-ic{display:none}
-.thumb.noimg{display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--ic-fg,#888) 13%,var(--canvas))}
+.thumb.noimg{display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--ic-fg,#888) 9%,#fff)}
 .thumb.noimg .th-ic{display:flex;width:40px;height:40px;color:var(--ic-fg,var(--ink))}
 .th-ic svg{width:100%;height:100%}
 /* 썸네일이 곧 링크: 올리면 살짝 어두워지고 가운데 화살표가 뜬다. 저장소+사이트가 둘 다 있으면 왼쪽 아래에 '사이트' 단추가 함께 뜬다 */
@@ -215,7 +215,7 @@ a.rb:hover{filter:brightness(.96)}
 .t-pl,.t-mk{--ic-fg:#1E8E4E}
 .t-gm,.t-gp{--ic-fg:#6D3FD1}
 .t-kr{--ic-fg:#1F6FB2}
-.post .meta{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font:500 13px/1.4 var(--f-body);color:var(--muted)}
+.post .meta{grid-column:1;grid-row:1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font:500 13px/1.4 var(--f-body);color:var(--muted)}
 .post .meta .sep{color:var(--hairline)}
 .post .meta .code{font-family:var(--f-code);font-weight:400}
 .post .meta .star{color:var(--muted-soft)}
@@ -234,8 +234,8 @@ a.rb:hover{filter:brightness(.96)}
 .post .tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .chip{font:500 12px/1.4 var(--f-body);background:var(--surface-card);color:var(--body);border-radius:999px;padding:3px 10px}
 .post h2 .rec{vertical-align:.2em}
-@media (max-width:1200px){.post{grid-template-columns:minmax(0,1fr) 160px;gap:8px 24px}.thumb{width:160px}}
-@media (max-width:640px){.post{grid-template-columns:minmax(0,1fr) 96px;gap:8px 14px}.thumb{width:96px;border-radius:10px}.thumb.noimg .th-ic{width:28px;height:28px}.thumb .th-site{display:none}}
+@media (max-width:1200px){.post{grid-template-columns:minmax(0,1fr) 200px;gap:8px 24px}.thumb{width:200px}}
+@media (max-width:640px){.post{grid-template-columns:minmax(0,1fr) 112px;gap:8px 14px}.thumb{width:112px;border-radius:10px}.thumb.noimg .th-ic{width:28px;height:28px}.thumb .th-site{display:none}}
 .empty{padding:64px 0;color:var(--muted)}
 .rankbar{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:12px;height:40px;margin:0 0 20px}
 .rankbar .ranktabs{margin:0;flex:1;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
@@ -360,7 +360,7 @@ const TICON={"sk": "<path d=\"M200,48H136V16a8,8,0,0,0-16,0V48H56A32,32,0,0,0,24
 const thumbHtml=(x,href,label,name)=>{const ic=`<span class="th-ic t-${x.t}" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor">${TICON[x.t]||""}</svg></span>`;
   const go=href?`<a class="th-go" href="${href}" target="_blank" rel="noopener" aria-label="${esc(name)} ${label} 열기"></a>`:"";
   const site=href&&x.kind==="repo"&&x.site?`<a class="th-site" href="${x.site}" target="_blank" rel="noopener">사이트 ↗</a>`:"";
-  return x.thumb?`<div class="thumb"><img src="${x.thumb}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()">${ic}${go}${site}</div>`:`<div class="thumb noimg">${ic}${go}${site}</div>`};
+  return x.thumb?`<div class="thumb t-${x.t}"><img src="${x.thumb}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()">${ic}${go}${site}</div>`:`<div class="thumb noimg t-${x.t}">${ic}${go}${site}</div>`};
 const STAR=`<svg class="ico-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.5 5.1 5.6.8-4.1 4 1 5.6L12 16.4l-5 2.7 1-5.6-4.1-4 5.6-.8z" fill="currentColor" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>`;
 const TOPIC_GROUPS=[
   {name:"에이전트·개발",ids:["sk","dv","qa"]},
@@ -372,10 +372,10 @@ const TOPIC_GROUPS=[
 ];
 const roleName=id=>ROLES.find(r=>r.id===id).name;
 let src="all",rankRole="all",lastList="#all";
-let listSort=(()=>{try{const v=localStorage.getItem("listSort");return ["star","less","rec","new","old","name"].includes(v)?v:"star"}catch(e){return "star"}})();
+let listSort=(()=>{try{const v=localStorage.getItem("listSort");return ["star","less","rec","new","old"].includes(v)?v:"star"}catch(e){return "star"}})();
 const RT=[{id:"all",name:"전체"},...ROLES];
 const ranked=role=>ITEMS.filter(x=>x.s!=null&&(role==="all"||x.r[role]));
-const SORTS=[{id:"star",name:"스타 많은 순"},{id:"less",name:"스타 적은 순"},{id:"rec",name:"추천 먼저"},{id:"new",name:"최근 등록순"},{id:"old",name:"오래된 등록순"},{id:"name",name:"이름순"}];
+const SORTS=[{id:"star",name:"스타 많은 순"},{id:"less",name:"스타 적은 순"},{id:"rec",name:"추천 먼저"},{id:"new",name:"최근 등록순"},{id:"old",name:"오래된 등록순"}];
 const sortOpts=cur=>SORTS.map(o=>`<option value="${o.id}"${o.id===cur?" selected":""}>${o.name}</option>`).join("");
 const sortList=(l,s)=>{const a=[...l];
   const st=(x,y)=>(y.s??-1)-(x.s??-1);
@@ -383,7 +383,6 @@ const sortList=(l,s)=>{const a=[...l];
   else if(s==="new")a.sort((x,y)=>(y.added>x.added?1:y.added<x.added?-1:st(x,y)));
   else if(s==="old")a.sort((x,y)=>(x.added>y.added?1:x.added<y.added?-1:st(x,y)));
   else if(s==="less")a.sort((x,y)=>(x.s??Infinity)-(y.s??Infinity));
-  else if(s==="name"){const nm=x=>(x.sub||(x.kind==="repo"?x.n.split("/").pop():x.n)).toLowerCase();a.sort((x,y)=>nm(x).localeCompare(nm(y),"ko"))}
   else a.sort(st);
   return a};
 const segHtml=()=>`<div class="seg" role="group" aria-label="출처">${[["all","전체"],["repo","GitHub"],["site","웹사이트"]].map(([k,n])=>`<button type="button" data-src="${k}" aria-pressed="${src===k}">${n}</button>`).join("")}</div>`;
