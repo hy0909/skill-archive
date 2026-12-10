@@ -13,7 +13,7 @@ const TOPICS=[
   {id:"ft",code:"FT",name:"폰트",desc:"프리텐다드와 파생 한글 서체"},
   {id:"gr",code:"GR",name:"그래픽·편집 도구",desc:"화면 효과와 이미지 편집 도구"},
   {id:"gd",code:"GD",name:"그라데이션·배경 생성기",desc:"그라데이션과 무늬 배경을 만드는 웹 도구"},
-  {id:"ui",code:"UI",name:"UI 부품·참고 자료",desc:"바로 가져다 쓰는 화면 부품과 기기 규격 자료"},
+  {id:"ui",code:"UI",name:"UI 컴포넌트·참고 자료",desc:"바로 가져다 쓰는 UI 컴포넌트와 기기 규격 자료"},
   {id:"qa",code:"QA",name:"QA·테스트 자동화",desc:"에이전트가 화면과 흐름을 점검하게 하는 도구"},
   {id:"rf",code:"RF",name:"디자인 레퍼런스",desc:"잘 만든 웹과 앱 디자인 모음"}
 ];
