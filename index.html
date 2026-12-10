@@ -132,7 +132,10 @@ a.rb:hover{filter:brightness(.96)}
 .rb.dsn{--rb-bg:var(--r-dsn-bg);--rb-fg:var(--r-dsn-fg)}
 .rb.pm{--rb-bg:var(--r-pm-bg);--rb-fg:var(--r-pm-fg)}
 .rb.mkt{--rb-bg:var(--r-mkt-bg);--rb-fg:var(--r-mkt-fg)}
-.rb.all{--rb-bg:var(--surface-card);--rb-fg:var(--ink)}
+.rb.all{--rb-bg:#eceef2;--rb-fg:#2b2f36}
+:root[data-theme="dark"] .rb.all{--rb-bg:#262a31;--rb-fg:#e5e7eb}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rb.all{--rb-bg:#262a31;--rb-fg:#e5e7eb}}
+.rrow .no.n3{margin-left:-12px}
 .rb.L.all{padding:0 12px}
 #nav-all:empty{display:none}
 /* 스타 순위 */
@@ -343,7 +346,7 @@ a.chip{text-decoration:none}a.chip:hover{color:var(--ink);background:var(--surfa
 .rrow .meta2 a{color:inherit;text-decoration:none}.rrow .meta2 a:hover{color:var(--ink)}
 .rrow .meter{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
 .rrow .meter .bar{width:100%}
-.rrow .no{font:900 28px/1 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:-1.2px;font-variant-numeric:tabular-nums;color:var(--ink);text-align:left;align-self:start;margin-top:var(--no-mt,2px)}
+.rrow .no{font:900 28px/1 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:-1.2px;font-variant-numeric:tabular-nums;color:var(--ink);text-align:left;align-self:start;margin-top:var(--no-mt,0px)}
 .bar{height:8px;background:var(--surface-strong);border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ink);border-radius:999px}
 .ico-star{width:.9em;height:.9em;display:inline-block;vertical-align:-.08em;margin-right:.15em;flex:none}
 .rrow .tp{display:inline}
@@ -680,7 +683,7 @@ function rankPage(role,sort){
   const usePod=false;
   const pod=!usePod?"":list.slice(0,3).map((x,i)=>`<a class="pd" href="${ghHref(x)}" target="_blank" rel="noopener"><span class="no">${i+1}</span><h2>${esc(shortName(x))}</h2><div class="ow">${esc(own(x))} · ${topicOf(x.t).name}</div><p>${esc(brief(x))}</p><div class="ft">${recB(x)}<span class="big">${STAR}${fmt(x.s)}</span></div></a>`).join("");
   const rows=list.slice(usePod?3:0).map((x,i)=>{const t=topicOf(x.t);const no=i+(usePod?4:1);
-    return `<div class="rrow"><span class="no">${no}</span><div class="rbody"><h2><a href="${ghHref(x)}" target="_blank" rel="noopener">${esc(shortName(x))}</a>${recB(x)}</h2><p class="desc">${esc(x.d)}${noteHtml(x)}</p>${useHtml(x,role)}${tagsHtml(x)}${(sort==="new"||sort==="old")&&x.added?`<span class="added">${fmtDate(x.added)}</span>`:""}</div><div class="meter"><span class="st">${STAR}${fmt(x.s)}</span><div class="bar"><i style="width:${Math.max(2,Math.round(x.s/top*100))}%"></i></div></div></div>`}).join("");
+    return `<div class="rrow"><span class="no${no>=100?" n3":""}">${no}</span><div class="rbody"><h2><a href="${ghHref(x)}" target="_blank" rel="noopener">${esc(shortName(x))}</a>${recB(x)}</h2><p class="desc">${esc(x.d)}${noteHtml(x)}</p>${useHtml(x,role)}${tagsHtml(x)}${(sort==="new"||sort==="old")&&x.added?`<span class="added">${fmtDate(x.added)}</span>`:""}</div><div class="meter"><span class="st">${STAR}${fmt(x.s)}</span><div class="bar"><i style="width:${Math.max(2,Math.round(x.s/top*100))}%"></i></div></div></div>`}).join("");
   $("#feed").innerHTML=(usePod?`<div class="podium">${pod}</div>`:"")+`<div class="rows">${rows||`<p class="empty">조건에 맞는 항목이 없어요.</p>`}</div>`;
   $("#pcount").textContent="";
 }
@@ -804,7 +807,7 @@ render();
 
 (()=>{const nav=document.querySelector(".topnav"),hero=document.getElementById("hero");if(!nav||!hero)return;
   const fit=()=>document.documentElement.style.setProperty("--nav-h",nav.offsetHeight+"px");
-  const solid=()=>nav.classList.toggle("solid",hero.getBoundingClientRect().bottom<=nav.offsetHeight+1);
+  const solid=()=>nav.classList.toggle("solid",scrollY>2);
   fit();solid();addEventListener("resize",()=>{fit();solid()});addEventListener("scroll",solid,{passive:true});
 })();
 (()=>{const box=document.getElementById("hero");if(!box)return;
