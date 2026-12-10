@@ -6,6 +6,7 @@
 <title>스킬 아카이브 · AI 에이전트 스킬 모음</title>
 <meta name="description" content="Claude Code, Codex 같은 AI 에이전트 스킬 모음. GitHub 스타 순위와 주제별·직군별로 스킬과 웹 도구를 모아 둔 스킬 아카이브">
 <meta name="keywords" content="스킬 모음, 스킬모음, AI 스킬 모음, 에이전트 스킬, Claude Code 스킬, 클로드 스킬, Codex 스킬, MCP 모음, 스킬 순위, 스킬 아카이브">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%236D5EF6'/><path d='M16 4.6c.5 2.4 1.7 3.6 4.1 4.1-2.4.5-3.6 1.7-4.1 4.1-.5-2.4-1.7-3.6-4.1-4.1 2.4-.5 3.6-1.7 4.1-4.1z' fill='%23fff'/><rect x='8' y='15' width='16' height='4.6' rx='2.3' fill='%23fff' fill-opacity='.9'/><rect x='8' y='21.4' width='16' height='4.6' rx='2.3' fill='%23fff' fill-opacity='.55'/></svg>">
 <link rel="canonical" href="https://hy0909.github.io/skill-archive/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="스킬 아카이브">
@@ -76,7 +77,11 @@ h1,h2,h3{font-family:var(--f-display);font-weight:600;color:var(--ink);margin:0;
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .themebtn .i-sun{display:block}:root:not([data-theme="light"]) .themebtn .i-moon{display:none}}
 @media (max-width:900px){.topnav .seg{width:260px}}
 @media (max-width:640px){.topnav .inner{height:auto;grid-template-columns:auto minmax(0,1fr);gap:10px;padding-block:10px}.topnav .seg{grid-column:1/-1;grid-row:2;width:100%}.wordmark{font-size:18px}.navtools{flex:1}.navtools .field{height:40px}.navtools .field svg{display:none}.themebtn{width:40px;height:40px}}
-.wordmark{font-family:var(--f-display);font-weight:800;font-size:21px;letter-spacing:-.4px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.wordmark{font-family:var(--f-display);font-weight:800;font-size:21px;letter-spacing:-.4px;color:var(--ink);text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;gap:9px}
+.logo-mark{width:28px;height:28px;flex:none;border-radius:9px;transition:transform .25s}
+.wordmark:hover .logo-mark{transform:rotate(-6deg) scale(1.05)}
+@media (max-width:640px){.logo-mark{width:24px;height:24px}.wordmark{gap:7px}}
+@media (min-width:641px) and (max-width:1100px){.topnav .navtools{max-width:256px}}
 
 /* 12칼럼 그리드: 사이드바 3칸, 본문 9칸 (1440px 기준 칸 너비 약 93px, 칸 사이 24px) */
 .layout{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;padding-block:48px 96px}
@@ -512,7 +517,7 @@ a.chip:hover,.post a.rb:hover,.rrow a.rb:hover{transform:translateY(-1px)}
 </head>
 <body>
 <nav class="topnav"><div class="inner">
-  <div class="brand"><a class="wordmark" href="#all">Skill Archive</a></div><nav class="mainnav" aria-label="보기"><a href="#all" id="vt-list">스킬 전체</a><a href="#rank" id="vt-rank">TOP 100</a></nav>
+  <div class="brand"><a class="wordmark" href="#all" aria-label="Skill Archive 처음으로"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#6D5EF6"/><path d="M16 4.6c.5 2.4 1.7 3.6 4.1 4.1-2.4.5-3.6 1.7-4.1 4.1-.5-2.4-1.7-3.6-4.1-4.1 2.4-.5 3.6-1.7 4.1-4.1z" fill="#fff"/><rect x="8" y="15" width="16" height="4.6" rx="2.3" fill="#fff" fill-opacity=".9"/><rect x="8" y="21.4" width="16" height="4.6" rx="2.3" fill="#fff" fill-opacity=".55"/></svg>Skill Archive</a></div><nav class="mainnav" aria-label="보기"><a href="#all" id="vt-list">스킬 전체</a><a href="#rank" id="vt-rank">TOP 100</a></nav>
   <div class="navtools">
     <label class="field">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -548,7 +553,7 @@ a.chip:hover,.post a.rb:hover,.rrow a.rb:hover{transform:translateY(-1px)}
 </div>
 
 <footer><div class="inner">
-  <div><span class="wordmark">Skill Archive</span><small>2026년 12월 9일 기준 스타 수</small></div>
+  <div><span class="wordmark"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#6D5EF6"/><path d="M16 4.6c.5 2.4 1.7 3.6 4.1 4.1-2.4.5-3.6 1.7-4.1 4.1-.5-2.4-1.7-3.6-4.1-4.1 2.4-.5 3.6-1.7 4.1-4.1z" fill="#fff"/><rect x="8" y="15" width="16" height="4.6" rx="2.3" fill="#fff" fill-opacity=".9"/><rect x="8" y="21.4" width="16" height="4.6" rx="2.3" fill="#fff" fill-opacity=".55"/></svg>Skill Archive</span><small>2026년 12월 9일 기준 스타 수</small></div>
 </div></footer>
 
 
