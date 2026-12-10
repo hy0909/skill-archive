@@ -129,7 +129,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:600;color:var(--ink);margin:0;
 .navgroup h2{font:600 12px/1.4 var(--f-body);--ls:.04em;letter-spacing:calc(var(--ls) - .01em);color:var(--faint);margin:0 0 6px 10px;font-family:var(--f-body)}
 .topicgroups{display:flex;flex-direction:column;gap:32px}
 @media (min-width:901px){.layout>.side{padding-right:18px;margin-right:-14px;scrollbar-gutter:stable}}
-@media (min-width:901px){.layout>main{padding-left:10px}main .post,main .rrow{padding-left:0}main>.pagehead{margin-top:0;margin-bottom:37px}#feed .rows:has(>.rrow){padding-top:12px}#feed .rows:has(>.post){padding-top:9px}#nav-topic{margin-top:12px}#nav-topic .navgroup li+li{margin-top:-2px}}
+@media (min-width:901px){.layout>main{padding-left:10px}main .post,main .rrow{padding-left:0}main>.pagehead{margin-top:0;margin-bottom:37px}#feed .rows:has(>.rrow){padding-top:10px}#feed .rows:has(>.post){padding-top:7px}#nav-topic{margin-top:12px}#nav-topic .navgroup li+li{margin-top:-2px}}
 .navgroup ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1px}
 .navgroup a{display:flex;align-items:center;gap:8px;padding:5px 10px;border-radius:8px;font:500 16px/1.4 var(--f-body);color:var(--body);text-decoration:none}
 .navgroup a:hover{background:var(--surface-soft);color:var(--ink)}
@@ -248,12 +248,12 @@ a.rb:hover{filter:brightness(.96)}
 .viewtabs a[aria-current="page"]{color:var(--ink)}
 .viewtabs i{width:1px;height:.9em;font-size:clamp(28px,3.4vw,40px);background:var(--hairline)}
 .feedhead p{margin:0;font-size:17px;color:var(--muted);max-width:36em}
-.post{position:relative;z-index:0;padding:20px 0 20px 4px;border-bottom:0;display:grid;grid-template-columns:minmax(0,1fr) 208px;gap:8px 32px}
+.post{position:relative;z-index:0;padding:22px 0 22px 4px;border-bottom:0;display:grid;grid-template-columns:minmax(0,1fr) 208px;gap:8px 32px}
 .thumb{grid-column:2;grid-row:1;width:208px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--surface-card);position:relative;align-self:center}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .thumb .th-ic{display:none}
 .thumb.noimg{display:flex;align-items:center;justify-content:center;background:var(--ic-fg,#888)}
-.thumb.noimg .th-ic{display:flex;width:50px;height:50px;color:color-mix(in srgb,var(--ic-fg,#888) 9%,#fff);opacity:.9}
+.thumb.noimg .th-ic{display:flex;width:50px;height:50px;color:color-mix(in srgb,var(--ic-fg,#888) 30%,#fff);opacity:1}
 .th-ic svg{width:100%;height:100%}
 /* 썸네일이 곧 링크: 올리면 살짝 어두워지고 가운데 화살표가 뜬다. 저장소+사이트가 둘 다 있으면 왼쪽 아래에 '사이트' 단추가 함께 뜬다 */
 .thumb .th-go{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0);transition:background .18s}
@@ -292,7 +292,7 @@ a.rb:hover{filter:brightness(.96)}
 .post .body{grid-column:1;grid-row:1;align-self:center;min-width:0;display:flex;flex-direction:column;gap:14px}
 .post .desc,.rrow .desc{margin:0;font-size:16px;line-height:1.45;color:color-mix(in srgb,var(--body) 86%,var(--canvas));max-width:40em}
 .post .desc,.rrow .desc{font-weight:600}
-@media (max-width:640px){.post,.rrow{padding-top:24px;padding-bottom:24px}}
+@media (max-width:640px){.post,.rrow{padding-top:26px;padding-bottom:26px}}
 @media (max-width:640px){.post .tags>:nth-child(n+5),.rrow .tags>:nth-child(n+5){display:none}}
 .fragment{display:flex;align-items:flex-start;gap:5px;background:none;border-radius:0;padding:0;font-size:15px;line-height:1.55;color:var(--faint);max-width:40em}
 .fragment .tip{flex:none;width:14px;height:14px;margin-top:2px;color:var(--faint)}
@@ -350,7 +350,7 @@ a.chip{text-decoration:none}a.chip:hover{color:var(--ink);background:var(--surfa
 .pd:hover h2{text-decoration:underline;text-underline-offset:4px}
 .rows{border-top:0}
 .ranktabs a{height:32px;padding:0 14px;font-size:14px}
-.rrow{position:relative;z-index:0;display:grid;grid-template-columns:52px minmax(0,1fr) 180px;align-items:center;gap:20px;padding:20px 0 20px 4px;border-bottom:0}
+.rrow{position:relative;z-index:0;display:grid;grid-template-columns:52px minmax(0,1fr) 180px;align-items:center;gap:20px;padding:22px 0 22px 4px;border-bottom:0}
 /* 밑선은 곧은 직선 그대로, 마우스를 올리면 그 안쪽에만 둥근 바탕이 깔린다 */
 .rrow::before{content:"";position:absolute;inset:3px -14px 4px -10px;z-index:-1;border-radius:12px;background:transparent;transition:background .15s}
 .rrow:hover::before{background:var(--surface-soft)}
@@ -532,7 +532,7 @@ a.chip:hover,.post a.rb:hover,.rrow a.rb:hover{transform:translateY(-1px)}
 .hero-slide .ey{font:700 10.5px/1 var(--f-body);--ls:.08em;letter-spacing:calc(var(--ls) - .01em);color:rgba(255,255,255,.6);padding:5px 9px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
 .hero-slide strong{max-width:100%;font:700 clamp(20px,2.1vw,27px)/1.2 var(--f-body);--ls:-.6px;letter-spacing:calc(var(--ls) - .01em);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hero-slide span.sub{max-width:100%;font:400 18px/1.4 var(--f-body);color:rgba(255,255,255,.66);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hero-slide .go{margin:24px 0 0 var(--brand-pad,0px);flex:none;display:inline-flex;align-items:center;gap:6px;height:46px;padding:0 20px;border-radius:999px;background:#fff;color:#111;font:700 14px/1 var(--f-body);transition:transform .2s}
+.hero-slide .go{margin:24px 0 0 var(--brand-pad,0px);flex:none;display:inline-flex;align-items:center;gap:6px;height:46px;padding:0 20px;border-radius:999px;background:#fff;color:#111;font:700 15px/1 var(--f-body);transition:transform .2s}
 .hero-slide:hover .go{transform:translateY(-2px)}
 .hero-ctl{position:absolute;left:0;right:0;bottom:55px;z-index:2;display:flex;justify-content:flex-end;pointer-events:none}
 .hero-ctl .pg{pointer-events:auto;display:inline-flex;align-items:center;gap:14px}
