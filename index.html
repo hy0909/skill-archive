@@ -6,7 +6,7 @@
 <title>스킬 아카이브 · AI 에이전트 스킬 모음</title>
 <meta name="description" content="Claude Code, Codex 같은 AI 에이전트 스킬 모음. GitHub 스타 순위와 주제별·직군별로 스킬과 웹 도구를 모아 둔 스킬 아카이브">
 <meta name="keywords" content="스킬 모음, 스킬모음, AI 스킬 모음, 에이전트 스킬, Claude Code 스킬, 클로드 스킬, Codex 스킬, MCP 모음, 스킬 순위, 스킬 아카이브">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%23fff'/><rect x='11' y='8.5' width='13' height='6.6' rx='3.3' fill='%23111'/><rect x='8' y='16.9' width='13' height='6.6' rx='3.3' fill='%23111'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='7.5 7.5 17 17'><rect x='11' y='8.5' width='13' height='6.6' rx='3.3' fill='%23111'/><rect x='8' y='16.9' width='13' height='6.6' rx='3.3' fill='%23111'/></svg>">
 <link rel="canonical" href="https://hy0909.github.io/skill-archive/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="스킬 아카이브">
@@ -78,9 +78,9 @@ h1,h2,h3{font-family:var(--f-display);font-weight:600;color:var(--ink);margin:0;
 @media (max-width:900px){.topnav .seg{width:260px}}
 @media (max-width:640px){.topnav .inner{height:auto;grid-template-columns:auto minmax(0,1fr);gap:10px;padding-block:10px}.topnav .seg{grid-column:1/-1;grid-row:2;width:100%}.wordmark{font-size:18px}.navtools{flex:1}.navtools .field{height:40px}.navtools .field svg{display:none}.themebtn{width:40px;height:40px}}
 .wordmark{font-family:var(--f-display);font-weight:800;font-size:21px;letter-spacing:-.4px;color:var(--ink);text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
-.logo-mark{width:22px;height:22px;flex:none;border-radius:7px;box-shadow:0 0 0 1px rgba(0,0,0,.08);transition:transform .25s}
+.logo-mark{width:20px;height:20px;flex:none;transition:transform .25s}
 .wordmark:hover .logo-mark{transform:rotate(-6deg) scale(1.05)}
-@media (max-width:640px){.logo-mark{width:20px;height:20px;border-radius:6px}.wordmark{gap:7px}}
+@media (max-width:640px){.logo-mark{width:18px;height:18px}.wordmark{gap:7px}}
 @media (min-width:641px) and (max-width:1100px){.topnav .navtools{max-width:256px}}
 
 /* 12칼럼 그리드: 사이드바 3칸, 본문 9칸 (1440px 기준 칸 너비 약 93px, 칸 사이 24px) */
@@ -139,7 +139,7 @@ a.rb:hover{filter:brightness(.96)}
 .tabs button,.tabs a{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;border:1px solid var(--hairline);background:var(--canvas);color:var(--muted);font:500 12.5px/1 var(--f-body);cursor:pointer;text-decoration:none;white-space:nowrap}
 .tabs button:hover,.tabs a:hover{color:var(--ink)}
 .tabs [aria-pressed="true"],.tabs [aria-current="true"],.tabs [aria-pressed="true"]:hover,.tabs [aria-current="true"]:hover{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
-.pcount{margin-left:14px;font:500 16px/1 var(--f-body);letter-spacing:0;color:color-mix(in srgb,var(--faint) 70%,var(--canvas));vertical-align:.3em}
+.pcount{margin-left:12px;font:500 22px/1 var(--f-body);letter-spacing:-.2px;color:color-mix(in srgb,var(--faint) 70%,var(--canvas));vertical-align:.12em}
 .pagetitle{font:800 clamp(28px,3.4vw,40px)/1.1 "Pretendard Variable",Pretendard,var(--f-body);letter-spacing:-1px;color:var(--ink);margin:0}
 .pagehead{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;margin:0 0 20px}
 .headctl{display:flex;align-items:center;gap:10px;flex:none}
@@ -459,6 +459,31 @@ a.chip:hover,.post a.rb:hover,.rrow a.rb:hover{transform:translateY(-1px)}
 #bar .seg button{height:32px}
 @media (max-width:640px){#bar .seg button{padding:0 10px}}
 
+/* 휴대폰: 햄버거 메뉴 */
+.menubtn,.mmenu,.menu-dim,.tlabel{display:none}
+@media (max-width:640px){
+  .topnav .inner{grid-template-columns:minmax(0,1fr) auto}
+  .menubtn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;margin-right:-8px;border:0;border-radius:10px;background:transparent;color:#fff;cursor:pointer}
+  .menubtn svg{width:24px;height:24px}.menubtn .i-close{display:none}
+  .topnav.open .menubtn .i-open{display:none}.topnav.open .menubtn .i-close{display:block}
+  .topnav.open{background:#0d0e10;border-bottom-color:transparent}
+  .mmenu{position:absolute;left:0;right:0;top:100%;background:#0d0e10;padding:6px 16px 20px;border-radius:0 0 18px 18px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+  .topnav.open .mmenu{display:block;animation:mmenu-in .22s cubic-bezier(.2,.8,.3,1)}
+  @keyframes mmenu-in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+  .topnav .mmenu .mainnav{display:flex;gap:8px;margin:0 0 12px;justify-self:auto}
+  .topnav .mmenu .mainnav a{flex:1;white-space:nowrap;height:46px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:rgba(255,255,255,.07);color:rgba(255,255,255,.6);font-size:16px;font-weight:600}
+  .topnav .mmenu .mainnav a[aria-current="page"]{background:#fff;color:#111;font-weight:800}
+  .topnav .mmenu .navtools{display:flex;flex-direction:column;gap:10px;width:100%;max-width:none}
+  .topnav .mmenu .navtools .field{flex:none;height:46px;width:100%;border-radius:12px}.mmenu .navtools .field svg{display:block}
+  .topnav .mmenu .themebtn{width:100%;height:46px;gap:8px;border-radius:12px;font:600 15px/1 var(--f-body)}
+  .topnav .mmenu .themebtn .tlabel.t-dark{display:inline}
+  :root[data-theme="dark"] .topnav .mmenu .themebtn .t-dark{display:none}:root[data-theme="dark"] .topnav .mmenu .themebtn .t-light{display:inline}
+  .menu-dim{display:block;position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s}
+  body.menu-open .menu-dim{opacity:1;pointer-events:auto}
+  body.menu-open{overflow:hidden}
+}
+@media (max-width:640px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) .topnav .mmenu .themebtn .t-dark{display:none}:root:not([data-theme="light"]) .topnav .mmenu .themebtn .t-light{display:inline}}
+
 /* 메인 슬라이드 배너 (화면 전체 폭) */
 .hero{position:relative;margin-top:calc(-1 * var(--nav-h,65px));height:calc(200px + var(--nav-h,65px));overflow:hidden;background:#111214;color:#fff;isolation:isolate}
 .hero-slide{position:absolute;inset:0;display:block;text-decoration:none;color:inherit;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility .7s}
@@ -518,19 +543,21 @@ a.chip:hover,.post a.rb:hover,.rrow a.rb:hover{transform:translateY(-1px)}
 </head>
 <body>
 <nav class="topnav"><div class="inner">
-  <div class="brand"><a class="wordmark" href="#all" aria-label="Skill Archive 처음으로"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#fff"/><rect x="11" y="8.5" width="13" height="6.6" rx="3.3" fill="#111"/><rect x="8" y="16.9" width="13" height="6.6" rx="3.3" fill="#111"/></svg>Skill Archive</a></div><nav class="mainnav" aria-label="보기"><a href="#all" id="vt-list">전체</a><a href="#rank" id="vt-rank">TOP 100</a></nav>
+  <div class="brand"><a class="wordmark" href="#all" aria-label="Skill Archive 처음으로"><svg class="logo-mark" viewBox="7.5 7.5 17 17" aria-hidden="true"><rect x="11" y="8.5" width="13" height="6.6" rx="3.3" fill="#fff"/><rect x="8" y="16.9" width="13" height="6.6" rx="3.3" fill="#fff"/></svg>Skill Archive</a></div><nav class="mainnav" aria-label="보기"><a href="#all" id="vt-list">전체</a><a href="#rank" id="vt-rank">TOP 100</a></nav>
+  <button type="button" class="menubtn" id="menubtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mmenu"><svg class="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <div class="navtools">
     <label class="field">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="q" type="search" placeholder="이름, 설명, 태그로 찾기" aria-label="검색">
     </label>
-    <button type="button" class="themebtn" id="theme" aria-label="다크 모드로 바꾸기" title="화면 밝기 바꾸기">
+    <button type="button" class="themebtn" id="theme" aria-label="다크 모드로 바꾸기" title="화면 밝기 바꾸기"><span class="tlabel t-dark">다크 모드</span><span class="tlabel t-light">라이트 모드</span>
       <!-- Phosphor Icons fill (MIT) -->
       <svg class="i-moon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M235.54,150.21a104.84,104.84,0,0,1-37,52.91A104,104,0,0,1,32,120,103.09,103.09,0,0,1,52.88,57.48a104.84,104.84,0,0,1,52.91-37,8,8,0,0,1,10,10,88.08,88.08,0,0,0,109.8,109.8,8,8,0,0,1,10,10Z"/></svg>
       <svg class="i-sun" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm8,24a64,64,0,1,0,64,64A64.07,64.07,0,0,0,128,64ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></svg>
     </button>
   </div>
-</div></nav>
+</div><div class="mmenu" id="mmenu"></div></nav>
+<div class="menu-dim" id="menu-dim" aria-hidden="true"></div>
 
 <section class="hero" id="hero" aria-roledescription="슬라이드 배너" aria-label="소개">
     <a class="hero-slide on" href="#all" style="--glow:rgba(99,102,241,.6)"><span class="inner hero-in"><span class="tx"><strong>AI에게 일 잘 시키는 법, 스킬로 한 번에</strong><span class="sub">실무에 바로 쓰는 에이전트 스킬 <b class="hero-n">235</b>개</span></span><span class="go">둘러보기 →</span></span></a>
@@ -554,7 +581,7 @@ a.chip:hover,.post a.rb:hover,.rrow a.rb:hover{transform:translateY(-1px)}
 </div>
 
 <footer><div class="inner">
-  <div><span class="wordmark"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#fff"/><rect x="11" y="8.5" width="13" height="6.6" rx="3.3" fill="#111"/><rect x="8" y="16.9" width="13" height="6.6" rx="3.3" fill="#111"/></svg>Skill Archive</span><small>2026년 12월 9일 기준 스타 수</small></div>
+  <div><span class="wordmark"><svg class="logo-mark" viewBox="7.5 7.5 17 17" aria-hidden="true"><rect x="11" y="8.5" width="13" height="6.6" rx="3.3" fill="#fff"/><rect x="8" y="16.9" width="13" height="6.6" rx="3.3" fill="#fff"/></svg>Skill Archive</span><small>2026년 12월 9일 기준 스타 수</small></div>
 </div></footer>
 
 
@@ -711,7 +738,7 @@ function render(){
   $("#bar").innerHTML=barHtml(listSort,segHtml());
   items=sortList(items,listSort);
   $("#feed").innerHTML=`<div class="rows">${q?`<p class="qnote">“${esc(q)}” 검색 결과 ${items.length}개</p>`:""}${items.map(x=>post(x,role)).join("")||`<p class="empty">맞는 항목이 없습니다.</p>`}</div>`;
-  $("#pcount").textContent=items.length+"개";
+  $("#pcount").textContent=items.length;
 }
 addEventListener("hashchange",()=>{render();const b=matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";$("main").scrollTo({top:0,behavior:b});scrollTo({top:0,behavior:b})});
 $("#bar").addEventListener("click",e=>{const b=e.target.closest("[data-src]");if(b){src=b.dataset.src;render()}});
@@ -738,6 +765,18 @@ const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==="d
 const syncTheme=()=>themeBtn.setAttribute("aria-label",isDark()?"라이트 모드로 바꾸기":"다크 모드로 바꾸기");
 themeBtn.addEventListener("click",()=>{const t=isDark()?"light":"dark";document.documentElement.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(_){}syncTheme()});
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",syncTheme);syncTheme();
+(()=>{const nav=document.querySelector(".topnav"),inner=nav.querySelector(".inner"),menu=$("#mmenu"),btn=$("#menubtn"),dim=$("#menu-dim");
+  const mainnav=inner.querySelector(".mainnav"),tools=inner.querySelector(".navtools"),mq=matchMedia("(max-width:640px)");
+  const close=()=>{nav.classList.remove("open");document.body.classList.remove("menu-open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","메뉴 열기")};
+  const open=()=>{nav.classList.add("open");document.body.classList.add("menu-open");btn.setAttribute("aria-expanded","true");btn.setAttribute("aria-label","메뉴 닫기")};
+  const place=()=>{if(mq.matches){menu.append(mainnav,tools)}else{close();inner.insertBefore(mainnav,btn);inner.append(tools)}};
+  place();mq.addEventListener("change",place);
+  btn.addEventListener("click",()=>nav.classList.contains("open")?close():open());
+  dim.addEventListener("click",close);
+  mainnav.addEventListener("click",e=>{if(e.target.closest("a"))close()});
+  $("#q").addEventListener("keydown",e=>{if(e.key==="Enter"&&mq.matches){$("#q").blur();close()}});
+  addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+})();
 render();
 
 (()=>{const nav=document.querySelector(".topnav"),hero=document.getElementById("hero");if(!nav||!hero)return;
