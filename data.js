@@ -13,7 +13,7 @@ const TOPICS=[
   {id:"ft",code:"FT",name:"폰트",desc:"프리텐다드와 파생 한글 서체"},
   {id:"gr",code:"GR",name:"편집·효과 도구",desc:"화면 효과와 이미지 편집 도구"},
   {id:"gd",code:"GD",name:"그라데이션·배경",desc:"그라데이션과 무늬 배경을 만드는 웹 도구"},
-  {id:"ui",code:"UI",name:"UI 컴포넌트·참고 자료",desc:"바로 가져다 쓰는 UI 컴포넌트와 기기 규격 자료"},
+  {id:"ui",code:"UI",name:"UI 컴포넌트",desc:"바로 가져다 쓰는 차트, 화면 부품, 템플릿"},
   {id:"qa",code:"QA",name:"QA·테스트 자동화",desc:"에이전트가 화면과 흐름을 점검하게 하는 도구"},
   {id:"rf",code:"RF",name:"디자인 레퍼런스",desc:"잘 만든 웹과 앱 디자인 모음"}
 ];
@@ -993,7 +993,7 @@ const ITEMS=[
    d:"바이브 코딩 과정을 정리한 블로그",
    tags:["vibe-coding","tutorial","blog"],
    r:{pm:"AI로 직접 앱을 만들 때 단계별로 따라 하기",dsn:"바이브 코딩으로 시안을 실제 서비스로 만들어 보기",dev:"도구 비교와 배포·디버깅 방법을 참고하기"}},
-  {n:"Safe Area",kind:"site",site:"https://safearea.info",t:"ui",s:null,l:"웹",
+  {n:"Safe Area",kind:"site",site:"https://safearea.info",t:"ds",s:null,l:"웹",
    d:"애플 기기별 화면 크기와 안전 영역을 보여 주는 사이트",
    tags:["ios","safe-area","device-specs"],
    r:{dsn:"기종별 안전 영역과 화면 크기를 확인하고 시안 프레임을 잡기",dev:"노치·홈 표시줄 여백 값을 바로 복사해 쓰기",pm:"지원 기기별 화면 규격을 확인하기"}}
