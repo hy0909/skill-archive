@@ -16,12 +16,9 @@
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"스킬 아카이브","alternateName":["스킬 모음","스킬모음","AI 에이전트 스킬 모음"],"url":"https://hy0909.github.io/skill-archive/","inLanguage":"ko"}</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
 <script>try{const t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
-/* Cal.com DESIGN.md 기준: 흰 바탕, 검정 주 버튼, 연회색 카드(12px), 제목은 Cal Sans 600 + 좁은 자간, 본문은 Inter(한글 Pretendard), 바닥글만 어둡게 */
+/* Cal.com DESIGN.md 기준: 흰 바탕, 검정 주 버튼, 연회색 카드(12px), 바닥글만 어둡게. 글꼴은 영문·한글 모두 Pretendard 하나로 통일 */
 :root{
   --primary:#111111; --primary-active:#242424; --on-primary:#ffffff;
   --ink:#111111; --body:#374151; --muted:#6b7280; --muted-soft:#767676;--faint:#a3a8b0;--use-fg:#8b9099;
@@ -32,9 +29,9 @@
   --b-sk:#3b82f6; --b-ds:#34d399; --b-ft:#8b5cf6; --b-gr:#fb923c; --b-gd:#ec4899; --b-ui:#14b8a6; --b-rf:#64748b; --b-qa:#ef4444;
   --r-dev-bg:#e8f0fe; --r-dev-fg:#1d4ed8; --r-dsn-bg:#f1ebfe; --r-dsn-fg:#6d28d9; --r-pm-bg:#e3f5ea; --r-pm-fg:#166534; --r-mkt-bg:#fdf1d8; --r-mkt-fg:#92400e; --rec-bg:#ffedd5; --rec-fg:#c2410c;
   --shadow:0 1px 2px rgba(17,17,17,.06),0 1px 1px rgba(17,17,17,.04);
-  --f-display:"Cal Sans","Pretendard Variable",Pretendard,Inter,system-ui,sans-serif;
-  --f-body:Inter,"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  --f-code:"JetBrains Mono",ui-monospace,monospace;
+  --f-display:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  --f-body:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  --f-code:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --primary:#ffffff; --primary-active:#e5e7eb; --on-primary:#111111;
@@ -79,7 +76,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:600;color:var(--ink);margin:0;
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .themebtn .i-sun{display:block}:root:not([data-theme="light"]) .themebtn .i-moon{display:none}}
 @media (max-width:900px){.topnav .seg{width:260px}}
 @media (max-width:640px){.topnav .inner{height:auto;grid-template-columns:auto minmax(0,1fr);gap:10px;padding-block:10px}.topnav .seg{grid-column:1/-1;grid-row:2;width:100%}.wordmark{font-size:18px}.navtools{flex:1}.navtools .field{height:40px}.navtools .field svg{display:none}.themebtn{width:40px;height:40px}}
-.wordmark{font-family:"Cal Sans",var(--f-display);font-size:22px;letter-spacing:0;color:var(--ink);text-decoration:none;white-space:nowrap}
+.wordmark{font-family:var(--f-display);font-weight:800;font-size:21px;letter-spacing:-.4px;color:var(--ink);text-decoration:none;white-space:nowrap}
 
 /* 12칼럼 그리드: 사이드바 3칸, 본문 9칸 (1440px 기준 칸 너비 약 93px, 칸 사이 24px) */
 .layout{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;padding-block:48px 96px}
@@ -145,7 +142,7 @@ a.rb:hover{filter:brightness(.96)}
 .rank .tabs button[aria-pressed="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px;background:var(--rk)}
 @media (max-width:1360px){.rank{padding-inline:10px}.rank .tabs button,.rank .tabs button:hover,.rank .tabs button[aria-pressed="true"]{font-size:12.5px}}
 .rank ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.rank li a{display:grid;grid-template-columns:16px minmax(0,1fr) auto;align-items:start;gap:8px;padding:12px 4px;border-bottom:1px solid var(--hairline-soft);font:500 14px/1.4 var(--f-body);color:var(--body);text-decoration:none}
+.rank li a{display:grid;grid-template-columns:16px minmax(0,1fr) auto;align-items:start;gap:4px;padding:12px 4px;border-bottom:1px solid var(--hairline-soft);font:500 14px/1.4 var(--f-body);color:var(--body);text-decoration:none}
 .rank li a:hover{background:var(--surface-soft);color:var(--ink)}
 .rank li a{border-radius:8px}
 .rank .no{font:600 14px/22px var(--f-body);font-variant-numeric:tabular-nums;color:var(--faint);text-align:left}
@@ -157,12 +154,12 @@ a.rb:hover{filter:brightness(.96)}
 .rank .nm small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .rank .nm b{font-weight:600;color:var(--ink);font-size:14.5px;line-height:22px}
 .rank .nm small{font:400 13px/1.5 var(--f-body);color:var(--muted)}
-.rank .st{font:500 13px/22px var(--f-body);font-variant-numeric:tabular-nums;color:var(--body);white-space:nowrap}
+.rank .st{font:500 12px/22px var(--f-body);font-variant-numeric:tabular-nums;color:var(--muted-soft);white-space:nowrap}
 .rank .st .ico-star{color:#F5B301}
 .rank li:last-child a{border-bottom:0}
-.rank .more{display:inline-flex;margin:0;padding:0;font:600 13px/1.4 var(--f-body);color:var(--muted);text-decoration:none;background:none}
-.rank .more:hover{background:none;color:var(--ink)}
-.rank .more:hover{text-decoration:underline;text-underline-offset:3px}
+.rank .more{display:inline-flex;align-items:center;gap:1px;height:24px;margin:0;padding:0 6px 0 10px;border-radius:999px;font:500 12px/1 var(--f-body);color:var(--muted);text-decoration:none;background:var(--surface-card);transition:background .15s,color .15s}
+.rank .more svg{width:13px;height:13px}
+.rank .more:hover{background:var(--surface-strong);color:var(--ink)}
 .side .about{font-size:13px;line-height:1.6;color:var(--muted);margin:0;padding:16px;background:var(--surface-soft);border-radius:12px}
 @media (max-width:900px){
   .navgroup{min-width:0}
@@ -263,8 +260,8 @@ a.rb:hover{filter:brightness(.96)}
 .chip{font:500 11px/1.4 var(--f-body);background:var(--surface-card);color:var(--body);border-radius:999px;padding:2px 8px}
 .post .tags{gap:5px}
 .post .tags .rb{height:20px;padding:0 7px;border-radius:5px;font-size:11px}
-.rb.L{height:28px;padding:0 11px;border-radius:7px;font-size:13.5px}
-.ri{width:22px;height:22px;flex:none;display:inline-flex}
+.rb.L{gap:5px;height:30px;padding:0 11px 0 8px;border-radius:8px;font-size:15px}
+.ri{width:18px;height:18px;flex:none;display:inline-flex}
 .ri svg{width:100%;height:100%}
 .post h2 .rec{vertical-align:.2em}
 @media (max-width:1200px){.post{grid-template-columns:minmax(0,1fr) 200px;gap:8px 24px}.thumb{width:200px}}
@@ -304,7 +301,7 @@ a.rb:hover{filter:brightness(.96)}
 .rrow .meter .bar{width:100%}
 .rrow .no{font:900 28px/1 "Pretendard Variable",Pretendard,sans-serif;color:var(--ink);text-align:center}
 .bar{height:8px;background:var(--surface-strong);border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:#5865F2;border-radius:999px}
-.ico-star{width:.9em;height:.9em;display:inline-block;vertical-align:-.08em;margin-right:.25em;flex:none}
+.ico-star{width:.9em;height:.9em;display:inline-block;vertical-align:-.08em;margin-right:.15em;flex:none}
 .rrow .tp{display:inline}
 .rrow.top .no{color:var(--ink)}
 .rrow h2{font:800 18px/1.35 "Pretendard Variable",Pretendard,var(--f-body);color:var(--ink);overflow-wrap:anywhere}
@@ -315,15 +312,19 @@ a.rb:hover{filter:brightness(.96)}
 /* 추천: 검정 바탕(다크 모드는 흰 바탕) + 엄지 아이콘. 다른 태그와 달리 유일하게 진한 바탕·아이콘을 가진다 */
 .rec,.rank .rec{gap:2px;height:18px;padding:0 6px 0 4px;margin-left:7px;border-radius:4px;font:700 10.5px/1 "Pretendard Variable",Pretendard,var(--f-body);background:var(--primary);color:var(--on-primary)}
 .rec svg{width:10px;height:10px;flex:none}
+/* 좁은 곳(사이드 순위)에서는 한 단계 작게 */
+.rank .rec{gap:1.5px;height:15px;padding:0 4px 0 3px;margin-left:5px;border-radius:3.5px;font-size:9px}
+.rank .rec svg{width:8.5px;height:8.5px}
 .note{display:block;margin-top:4px;font-size:12.5px;line-height:1.5;color:var(--muted-soft)}
 .rrow .rd{margin:8px 0 0;font-size:15px;line-height:1.65;color:var(--body);max-width:46em}
 .rrow .owner{font:400 12.5px/1.4 var(--f-code);color:var(--faint);margin-top:2px}
 .rrow .tp{font:500 12.5px/1.4 var(--f-body);color:var(--muted);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rrow .tp:hover{color:var(--ink)}
-.rrow .st{font:800 22px/1 "Pretendard Variable",Pretendard,var(--f-body);color:var(--ink);white-space:nowrap;text-align:right}
+.rrow .st{font:600 15px/1 var(--f-body);font-variant-numeric:tabular-nums;color:var(--muted-soft);white-space:nowrap;text-align:right}
+.rrow .st .ico-star{color:#F5B301}
 .rrow .st b{color:var(--star);font-weight:400;margin-right:4px}
 @media (max-width:900px){.ranktabs a{height:36px}.podium{grid-template-columns:1fr}.pd{min-height:0}.pd .no{font-size:44px}}
-@media (max-width:640px){.rrow{grid-template-columns:36px minmax(0,1fr) auto;gap:12px;padding:18px 4px}.rrow .meter .bar{display:none}.rrow .no{font-size:22px}.rrow .st{font-size:16px}}
+@media (max-width:640px){.rrow{grid-template-columns:36px minmax(0,1fr) auto;gap:12px;padding:18px 4px}.rrow .meter .bar{display:none}.rrow .no{font-size:22px}.rrow .st{font-size:13px}}
 
 footer{background:var(--surface-dark);color:var(--on-dark-soft);font-size:14px}
 footer .inner{padding-block:56px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
@@ -373,7 +374,7 @@ footer small{display:block;margin-top:12px;font-size:13px;color:var(--on-dark-so
   <aside class="side" aria-label="카테고리">
     <div class="topicgroups" id="nav-topic"></div>
     <nav class="navgroup" aria-label="직군"><h2>직군</h2><ul id="nav-role"></ul></nav>
-    <section class="navgroup rank" aria-label="순위"><div class="rankhd"><h2>순위</h2><a class="more" id="rank-more" href="#rank">전체 보기 →</a></div><div class="tabs" id="rank-tabs"></div><ol id="rank-list"></ol></section>
+    <section class="navgroup rank" aria-label="순위"><div class="rankhd"><h2>순위</h2><a class="more" id="rank-more" href="#rank">전체 보기<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 4.5 10 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div class="tabs" id="rank-tabs"></div><ol id="rank-list"></ol></section>
   </aside>
 
   <main>
@@ -479,7 +480,7 @@ function post(x,role){
   const [owner,name]=noLink?["저장소 없음",x.n]:isRepo?[x.sub?x.n:x.n.split("/")[0],shortName(x)]:[new URL(x.site).hostname.replace(/^www\./,""),x.n];
   const href=noLink?"":isRepo?ghHref(x):x.site;
   const meta=[`<a href="#topic-${x.t}" style="color:inherit;text-decoration:none">${t.name}</a>`,`<span class="code">${x.call}</span>`,
-    isRepo?`<span><span class="star">${STAR}</span> ${fmt(x.s)}</span>`:noLink?"이름만 기록":"웹사이트",esc(x.l)].filter(Boolean).join('<span class="sep">/</span>');
+    isRepo?`<span><span class="star">${STAR}</span>${fmt(x.s)}</span>`:noLink?"이름만 기록":"웹사이트",esc(x.l)].filter(Boolean).join('<span class="sep">/</span>');
   const frag=useHtml(x,role);
   const roles=ROLES.filter(r=>x.r[r.id]).map(r=>`<a class="rb ${r.id}" href="#role-${r.id}">${r.name}</a>`).join("");
   const tags=x.tags.slice(0,3).map(g=>`<span class="chip">#${esc(g)}</span>`).join("");
@@ -505,7 +506,7 @@ function render(){
   const onRank=sel&&sel.type==="rank";
   $("#nav-role").innerHTML=ROLES.map(r=>{const on=onRank?sel.id===r.id:cur("role",r.id);
     const href=onRank?rankHref(on?"all":r.id,sel.sort):(on?"#all":"#role-"+r.id);
-    return `<li><a href="${href}" aria-current="${on}"><span class="ri" aria-hidden="true">${RICON[r.id]}</span><span class="rb L ${r.id}">${r.name}</span><span class="n">${(onRank?ranked(r.id):base.filter(x=>x.r[r.id])).length}</span></a></li>`}).join("");
+    return `<li><a href="${href}" aria-current="${on}"><span class="rb L ${r.id}"><span class="ri" aria-hidden="true">${RICON[r.id]}</span>${r.name}</span><span class="n">${(onRank?ranked(r.id):base.filter(x=>x.r[r.id])).length}</span></a></li>`}).join("");
   const isRank=sel&&sel.type==="rank";document.body.dataset.view=isRank?"rank":"list";$("#ptitle").textContent=isRank?"순위":"목록";
   if(!isRank)lastList=location.hash||"#all";
   $("#vt-list").href=lastList;$("#vt-list").setAttribute("aria-current",isRank?"false":"page");$("#vt-rank").setAttribute("aria-current",isRank?"page":"false");
