@@ -231,9 +231,9 @@ a.rb:hover{filter:brightness(.96)}
 .thumb .th-go{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0);transition:background .18s}
 .thumb .th-go::after{content:"";width:40px;height:40px;border-radius:999px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E") center/18px no-repeat;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:0;transform:scale(.85);transition:opacity .18s,transform .18s}
 .thumb .th-site{position:absolute;left:8px;bottom:8px;z-index:2;display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 10px;border-radius:999px;background:#fff;color:#111;font:600 12px/1 var(--f-body);text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:0;transition:opacity .18s}
-.thumb .th-star{position:absolute;left:8px;top:8px;z-index:2;display:inline-flex;align-items:center;height:22px;padding:0 8px 0 6px;border-radius:999px;background:rgba(17,17,17,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;font:600 11.5px/1 var(--f-body);font-variant-numeric:tabular-nums;pointer-events:none}
+.thumb .th-star{position:absolute;right:8px;top:8px;z-index:2;display:inline-flex;align-items:center;height:22px;padding:0 8px 0 6px;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 0 0 1px rgba(0,0,0,.06);color:#8b919b;font:600 11.5px/1 var(--f-body);font-variant-numeric:tabular-nums;pointer-events:none}
 .thumb .th-star .ico-star{color:#F5B301;margin-right:3px}
-@media (max-width:640px){.thumb .th-star{left:5px;top:5px;height:18px;padding:0 6px 0 5px;font-size:10px}}
+@media (max-width:640px){.thumb .th-star{right:5px;top:5px;height:18px;padding:0 6px 0 5px;font-size:10px}}
 .thumb .th-site:hover{background:#f3f4f6}
 .thumb:hover .th-go,.thumb:focus-within .th-go{background:rgba(0,0,0,.32)}
 .thumb:hover .th-go::after,.thumb:focus-within .th-go::after{opacity:1;transform:none}
@@ -250,13 +250,13 @@ a.rb:hover{filter:brightness(.96)}
 .post .meta .sep{color:var(--hairline)}
 .post .meta .code{font-family:var(--f-code);font-weight:400}
 .post .meta .star{color:var(--muted-soft)}
-.post h2{font-family:var(--f-body);font-weight:600;font-size:clamp(22px,2.4vw,26px);line-height:1.3;letter-spacing:0;overflow-wrap:anywhere}
+.post h2{font-family:var(--f-body);font-weight:600;font-size:clamp(20px,2.4vw,24px);line-height:1.3;letter-spacing:0;overflow-wrap:anywhere}
 .post h2 a{color:inherit;text-decoration:none}
 .post h2 a:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
 .post .owner{font:400 13px/1.4 var(--f-code);color:var(--faint);margin-top:4px;overflow-wrap:anywhere}
 .post .body{grid-column:1;grid-row:1;min-width:0;display:flex;flex-direction:column;gap:14px}
 .post .desc{margin:0;font-size:16px;line-height:1.7;color:var(--body);max-width:40em}
-.fragment{display:flex;align-items:flex-start;gap:5px;background:var(--surface-card);border-radius:9px;padding:6px 12px 6px 10px;font-size:12px;line-height:1.5;color:var(--use-fg);max-width:40em}
+.fragment{display:flex;align-items:flex-start;gap:5px;background:var(--surface-card);border-radius:9px;padding:6px 12px;font-size:12px;line-height:1.5;color:var(--use-fg);max-width:40em}
 .fragment .tip{flex:none;width:14px;height:14px;margin-top:2px;color:var(--faint)}
 .fragment .ft{min-width:0}
 .fragment .who{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);margin-bottom:4px}
@@ -306,45 +306,47 @@ a.chip{text-decoration:none}a.chip:hover{color:var(--ink);background:var(--surfa
 /* 밑선은 곧은 직선 그대로, 마우스를 올리면 그 안쪽에만 둥근 바탕이 깔린다 */
 .rrow::before{content:"";position:absolute;inset:3px 0 4px;z-index:-1;border-radius:12px;background:transparent;transition:background .15s}
 .rrow:hover::before{background:var(--surface-soft)}
-.rrow .meta2{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:4px;font:500 13px/1.4 var(--f-body);color:var(--muted)}
+.rrow .meta2{display:flex;flex-wrap:wrap;align-items:center;gap:2px 0;margin-top:4px;font:400 12.5px/1.4 var(--f-body);color:var(--faint)}
 .rrow .meta2 .owner{margin:0}
-.rrow .meta2>*+*::before{content:"·";margin-right:10px;color:var(--hairline)}
+.rrow .meta2>*+*::before{content:"·";margin:0 5px;color:var(--faint)}
+.rrow .meta2 a{color:inherit;text-decoration:none}.rrow .meta2 a:hover{color:var(--ink)}
 .rrow .meter{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
 .rrow .meter .bar{width:100%}
 .rrow .no{font:900 28px/1 "Pretendard Variable",Pretendard,sans-serif;color:var(--ink);text-align:center}
-.bar{height:8px;background:var(--surface-strong);border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:#5865F2;border-radius:999px}
+.bar{height:8px;background:var(--surface-strong);border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ink);border-radius:999px}
 .ico-star{width:.9em;height:.9em;display:inline-block;vertical-align:-.08em;margin-right:.15em;flex:none}
 .rrow .tp{display:inline}
 .rrow.top .no{color:var(--ink)}
-.rrow h2{font:800 18px/1.35 "Pretendard Variable",Pretendard,var(--f-body);color:var(--ink);overflow-wrap:anywhere}
+.rrow h2{font:800 16px/1.35 "Pretendard Variable",Pretendard,var(--f-body);color:var(--ink);overflow-wrap:anywhere}
 .rrow h2 a{color:inherit;text-decoration:none}
 .rrow h2 a:hover{text-decoration:underline;text-underline-offset:3px}
 .rec{display:inline-flex;align-items:center;vertical-align:middle;height:20px;padding:0 7px;margin-left:8px;border-radius:5px;font:600 11.5px/1 var(--f-body);background:var(--rec-bg);color:var(--rec-fg);letter-spacing:0}
 .rank .rec{height:18px;padding:0 6px;margin-left:6px;font-size:11.5px}
 /* 추천: 검정 바탕(다크 모드는 흰 바탕) + 엄지 아이콘. 다른 태그와 달리 유일하게 진한 바탕·아이콘을 가진다 */
-.rec,.rank .rec{gap:2px;height:18px;padding:0 6px 0 4px;margin-left:7px;border-radius:4px;font:700 10.5px/1 "Pretendard Variable",Pretendard,var(--f-body);background:var(--primary);color:var(--on-primary)}
+.rec,.rank .rec{gap:2px;height:18px;padding:0 6px;margin-left:7px;border-radius:4px;font:700 10.5px/1 "Pretendard Variable",Pretendard,var(--f-body);background:var(--primary);color:var(--on-primary)}
 .rec svg{width:10px;height:10px;flex:none}
-.top{display:inline-flex;align-items:center;vertical-align:middle;gap:2px;height:18px;padding:0 6px 0 4px;margin-left:4px;border-radius:4px;font:700 10.5px/1 var(--f-body);background:#FFF1C2;color:#8A5300;white-space:nowrap}
+.top{display:inline-flex;align-items:center;vertical-align:middle;gap:2px;height:18px;padding:0 6px;margin-left:4px;border-radius:4px;font:700 10.5px/1 var(--f-body);background:#FFF1C2;color:#8A5300;white-space:nowrap}
 .top svg{width:10px;height:10px;flex:none;color:#E9A100}
 h2>.top:first-of-type:not(.rec+.top){margin-left:7px}
+.rank .top,.rrow .top{display:none!important}
 .rank .top{gap:1.5px;height:15px;padding:0 4px 0 3px;margin-left:3px;border-radius:3.5px;font-size:9px}
 .rank .rec+.top{margin-left:3px}
 .rank .top svg{width:8.5px;height:8.5px}
 :root[data-theme="dark"] .top{background:rgba(245,179,1,.16);color:#F7C948}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .top{background:rgba(245,179,1,.16);color:#F7C948}}
 /* 좁은 곳(사이드 순위)에서는 한 단계 작게 */
-.rank .rec{gap:1.5px;height:15px;padding:0 4px 0 3px;margin-left:5px;border-radius:3.5px;font-size:9px}
+.rank .rec{gap:1.5px;height:15px;padding:0 4px;margin-left:5px;border-radius:3.5px;font-size:9px}
 .rank .rec svg{width:8.5px;height:8.5px}
 .note{display:block;margin-top:4px;font-size:12.5px;line-height:1.5;color:var(--muted-soft)}
 .rrow .rd{margin:8px 0 0;font-size:15px;line-height:1.65;color:var(--body);max-width:46em}
-.rrow .owner{font:400 12.5px/1.4 var(--f-code);color:var(--faint);margin-top:2px}
-.rrow .tp{font:500 12.5px/1.4 var(--f-body);color:var(--muted);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rrow .owner{font:400 12.5px/1.4 var(--f-code);color:var(--faint)}
+.rrow .tp{font:400 12.5px/1.4 var(--f-body);color:var(--faint);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rrow .tp:hover{color:var(--ink)}
-.rrow .st{font:600 15px/1 var(--f-body);font-variant-numeric:tabular-nums;color:var(--muted-soft);white-space:nowrap;text-align:right}
+.rrow .st{display:inline-flex;align-items:center;height:24px;padding:0 9px 0 7px;border-radius:999px;background:var(--canvas);box-shadow:0 0 0 1px var(--hairline);font:600 12.5px/1 var(--f-body);font-variant-numeric:tabular-nums;color:var(--muted-soft);white-space:nowrap}
 .rrow .st .ico-star{color:#F5B301}
 .rrow .st b{color:var(--star);font-weight:400;margin-right:4px}
 @media (max-width:900px){.ranktabs a{height:36px}.podium{grid-template-columns:1fr}.pd{min-height:0}.pd .no{font-size:44px}}
-@media (max-width:640px){.rrow{grid-template-columns:36px minmax(0,1fr) auto;gap:12px;padding:18px 4px}.rrow .meter .bar{display:none}.rrow .no{font-size:22px}.rrow .st{font-size:13px}}
+@media (max-width:640px){.rrow{grid-template-columns:36px minmax(0,1fr) auto;gap:12px;padding:18px 4px}.rrow .meter .bar{display:none}.rrow .no{font-size:22px}.rrow .st{font-size:11.5px}}
 
 footer{background:var(--surface-dark);color:var(--on-dark-soft);font-size:14px}
 footer .inner{padding-block:56px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
@@ -459,10 +461,10 @@ const rankHref=(role,sort)=>"#rank"+(role==="all"?"":"-"+role)+(sort&&sort!=="st
 const fmtDate=d=>d?`${+d.slice(5,7)}월 ${+d.slice(8,10)}일 등록`:"";
 const shortName=x=>x.sub||(x.kind==="repo"?x.n.split("/")[1]:x.n);
 const brief=x=>x.d.split(/(?<=[.다])\s/)[0].replace(/\.$/,"");
-const recB0=x=>x.rec?`<span class="rec"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 10v11H4.5A1.5 1.5 0 0 1 3 19.5v-8A1.5 1.5 0 0 1 4.5 10zm2 11h8.2a2.2 2.2 0 0 0 2.2-1.8l1.3-6.6A2.2 2.2 0 0 0 18.5 10H14l.8-3.9a1.9 1.9 0 0 0-3.5-1.3L9 10z"/></svg>추천</span>`:"";
+const recB0=x=>x.rec?`<span class="rec">추천</span>`:"";
 // TOP 100: 전체 스타 수 상위 100개에 붙는 태그 (추천 태그 오른쪽)
 const TOP100=new Set(ITEMS.filter(x=>x.kind==="repo"&&x.s!=null).sort((a,b)=>b.s-a.s).slice(0,100));
-const recB=x=>recB0(x)+(TOP100.has(x)?`<span class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.5 5.1 5.6.8-4.1 4 1 5.6L12 16.4l-5 2.7 1-5.6-4.1-4 5.6-.8z" fill="currentColor" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>TOP 100</span>`:"");
+const recB=x=>recB0(x)+(TOP100.has(x)?`<span class="top">TOP 100</span>`:"");
 const noteHtml=x=>x.note?`<span class="note">${esc(x.note)}</span>`:"";
 const inT=(x,id)=>x.t===id||(x.also||[]).includes(id);
 const ghHref=x=>x.href||"https://github.com/"+x.n;
@@ -478,11 +480,15 @@ function rankPage(role,sort){
   const usePod=false;
   const pod=!usePod?"":list.slice(0,3).map((x,i)=>`<a class="pd" href="${ghHref(x)}" target="_blank" rel="noopener"><span class="no">${i+1}</span><h2>${esc(shortName(x))}</h2><div class="ow">${esc(own(x))} · ${topicOf(x.t).name}</div><p>${esc(brief(x))}</p><div class="ft">${recB(x)}<span class="big">${STAR}${fmt(x.s)}</span></div></a>`).join("");
   const rows=list.slice(usePod?3:0).map((x,i)=>{const t=topicOf(x.t);const no=i+(usePod?4:1);
-    return `<div class="rrow"><span class="no">${no}</span><div><h2><a href="${ghHref(x)}" target="_blank" rel="noopener">${esc(shortName(x))}</a>${recB(x)}</h2><div class="meta2"><span class="owner">${esc(own(x))}</span><a class="tp" href="#topic-${x.t}">${t.name}</a>${x.l?`<span>${esc(x.l)}</span>`:""}${(sort==="new"||sort==="old")&&x.added?`<span>${fmtDate(x.added)}</span>`:""}</div><p class="rd">${esc(x.d)}${noteHtml(x)}</p>${useHtml(x,role)}</div><div class="meter"><span class="st">${STAR}${fmt(x.s)}</span><div class="bar"><i style="width:${Math.max(2,Math.round(x.s/top*100))}%"></i></div></div></div>`}).join("");
+    return `<div class="rrow"><span class="no">${no}</span><div><h2><a href="${ghHref(x)}" target="_blank" rel="noopener">${esc(shortName(x))}</a>${recB(x)}</h2><div class="meta2"><span class="owner">${esc(own(x))}</span><a class="tp" href="#topic-${x.t}">${t.name}</a>${langOf(x)?`<a href="${langHref(langOf(x))}">${esc(langOf(x))}</a>`:""}${(sort==="new"||sort==="old")&&x.added?`<span>${fmtDate(x.added)}</span>`:""}</div><p class="rd">${esc(x.d)}${noteHtml(x)}</p>${useHtml(x,role)}</div><div class="meter"><span class="st">${STAR}${fmt(x.s)}</span><div class="bar"><i style="width:${Math.max(2,Math.round(x.s/top*100))}%"></i></div></div></div>`}).join("");
   $("#feed").innerHTML=(usePod?`<div class="podium">${pod}</div>`:"")+`<div class="rows">${rows}</div>`;
 }
 
+// 언어 태그: 언어가 없거나 "웹"인 웹사이트 항목은 "웹사이트"로 묶는다
+const langOf=x=>x.l&&x.l!=="웹"?x.l:(x.site&&x.kind!=="repo"?"웹사이트":"");
+const langHref=l=>"#lang-"+encodeURIComponent(l);
 function parseHash(){const h=location.hash.slice(1);
+  {const m=h.match(/^lang-(.+)$/);if(m){let v;try{v=decodeURIComponent(m[1])}catch(_){v=m[1]}if(ITEMS.some(x=>langOf(x)===v))return{type:"lang",id:v}}}
   let m=h.match(/^topic-(\w+)(?:\/(\w+))?$/);if(m&&topicOf(m[1]))return{type:"topic",id:m[1],role:ROLES.find(r=>r.id===m[2])?m[2]:null};
   m=h.match(/^role-(\w+)$/);if(m&&ROLES.find(r=>r.id===m[1]))return{type:"role",id:m[1]};
   m=h.match(/^rank(?:-(\w+))?(?:\/(\w+))?$/);if(m&&RT.find(r=>r.id===(m[1]||"all")))return{type:"rank",id:m[1]||"all",sort:SORTS.find(o=>o.id===m[2])?m[2]:"star"};
@@ -492,12 +498,11 @@ function match(x,q){if(!q)return true;
   const hay=[x.n,x.sub||"",x.d,x.l,...x.tags,topicOf(x.t).name,...Object.keys(x.r).map(roleName), x.note||"",...Object.values(x.r)].join(" ").toLowerCase();
   return q.toLowerCase().split(/\s+/).every(w=>hay.includes(w));}
 
-// 활용 목적 아이콘: 말풍선 (Phosphor Icons chat-circle-dots fill 기반, MIT), 회색
-const TIP=`<svg class="tip" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M232,128A104,104,0,0,1,79.12,219.82L45.07,231.17a16,16,0,0,1-20.24-20.24l11.35-34.05A104,104,0,1,1,232,128Z"/><circle cx="84" cy="128" r="13" fill="var(--surface-card)"/><circle cx="128" cy="128" r="13" fill="var(--surface-card)"/><circle cx="172" cy="128" r="13" fill="var(--surface-card)"/></svg>`;
-const fragBox=inner=>`<div class="fragment">${TIP}<div class="ft">${inner}</div></div>`;
+const fragBox=inner=>`<div class="fragment"><div class="ft">${inner}</div></div>`;
 function useHtml(x,role){
   if(role&&role!=="all")return x.r[role]?fragBox(esc(x.r[role])):"";
-  const rs=ROLES.filter(r=>x.r[r.id]);if(!rs.length)return "";
+  // 활용 목적은 많아야 2개만 (직군 순서상 앞의 2개)
+  const rs=ROLES.filter(r=>x.r[r.id]).slice(0,2);if(!rs.length)return "";
   return fragBox(rs.length===1?esc(x.r[rs[0].id]):`<ul class="uses">${rs.map(r=>`<li>${esc(x.r[r.id])}</li>`).join("")}</ul>`)}
 function post(x,role){
   const t=topicOf(x.t);const isRepo=x.kind==="repo",noLink=x.kind==="name";
@@ -508,9 +513,9 @@ function post(x,role){
   const frag=useHtml(x,role);
   const roles=ROLES.filter(r=>x.r[r.id]).map(r=>`<a class="rb ${r.id}" href="#role-${r.id}">${r.name}</a>`).join("");
   // 분류 줄을 없애고 분류·언어·스타를 태그 줄로 옮긴다
-  const lang=x.l&&x.l!=="웹"?x.l:(x.site&&!isRepo?"웹사이트":"");
+  const lang=langOf(x);
   // 영문 키워드 태그는 빼고(검색에는 그대로 쓰임) 분류·언어만 남긴다. 스타 수는 썸네일 왼쪽 위에 띄운다
-  const tags=`<a class="chip" href="#topic-${x.t}">#${t.name.replace(/\s+/g,"")}</a>`+(lang?`<span class="chip">#${esc(lang)}</span>`:"");
+  const tags=`<a class="chip" href="#topic-${x.t}">#${t.name.replace(/\s+/g,"")}</a>`+(lang?`<a class="chip" href="${langHref(lang)}">#${esc(lang)}</a>`:"");
   return `<article class="post">
     ${thumbHtml(x,href,isRepo?"GitHub":"사이트",name)}
     <div class="body">
@@ -535,7 +540,7 @@ function render(){
     return `<li><a href="${href}" aria-current="${on}"><span class="rb L ${r.id}"><span class="ri" aria-hidden="true">${RICON[r.id]}</span>${r.name}</span><span class="n">${(onRank?ranked(r.id):base.filter(x=>x.r[r.id])).length}</span></a></li>`}).join("");
   const isRank=sel&&sel.type==="rank";document.body.dataset.view=isRank?"rank":"list";
   // 목록 제목은 왼쪽에서 고른 카테고리 이름을 따른다 (전체 / 주제 / 직군)
-  $("#ptitle").textContent=isRank?"순위":sel&&sel.type==="topic"?topicOf(sel.id).name:sel&&sel.type==="role"?roleName(sel.id):"전체";
+  $("#ptitle").textContent=isRank?"순위":sel&&sel.type==="topic"?topicOf(sel.id).name:sel&&sel.type==="role"?roleName(sel.id):sel&&sel.type==="lang"?"#"+sel.id:"전체";
   if(!isRank)lastList=location.hash||"#all";
   $("#vt-list").href=lastList;$("#vt-list").setAttribute("aria-current",isRank?"false":"page");$("#vt-rank").setAttribute("aria-current",isRank?"page":"false");
   if(isRank){rankRole=sel.id;renderRank();rankPage(sel.id,sel.sort);return}
@@ -544,6 +549,7 @@ function render(){
   const tid=sel&&sel.type==="topic"?sel.id:null;
   if(tid){items=base.filter(x=>inT(x,tid));role=sel.role}
   if(sel&&sel.type==="role")role=sel.id;
+  if(sel&&sel.type==="lang")items=base.filter(x=>langOf(x)===sel.id);
   if(role)items=items.filter(x=>x.r[role]);
   const lhref=rid=>tid?`#topic-${tid}`+(rid==="all"?"":"/"+rid):(rid==="all"?"#all":"#role-"+rid);
   $("#bar").innerHTML=barHtml(listSort,segHtml());
