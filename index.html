@@ -77,14 +77,17 @@ h1,h2,h3{font-family:var(--f-display);font-weight:600;color:var(--ink);margin:0;
 
 /* 왼쪽 사이드바 */
 .side{display:flex;flex-direction:column;gap:20px;padding-right:4px}
-/* 데스크톱: 왼쪽 사이드바와 오른쪽 목록이 각자 스크롤된다. 마우스가 있는 쪽만 움직인다 */
+/* 데스크톱: 오른쪽 목록은 페이지 스크롤(창 오른쪽 스크롤바 하나), 왼쪽 사이드바는 화면에 고정된 채 따로 스크롤된다.
+   사이드바 스크롤바는 평소 숨기고 마우스를 올렸을 때만 얇게 보인다. 끝까지 내려도 페이지가 따라 움직이지 않는다 */
 @media (min-width:901px){
-  html,body{height:100%}
-  body{display:flex;flex-direction:column;overflow:hidden}
-  .topnav{flex:none}
-  .layout{flex:1;min-height:0;width:100%;padding-block:0;grid-template-rows:minmax(0,1fr)}
-  .layout>.side,.layout>main{height:100%;overflow-y:auto;overscroll-behavior:contain;padding-top:40px;padding-bottom:48px}
-  .layout>.side{scrollbar-width:thin}
+  .layout{padding-top:0}
+  .layout>main{padding-top:40px}
+  .layout>.side{position:sticky;top:65px;align-self:start;max-height:calc(100vh - 65px);overflow-y:auto;overscroll-behavior:contain;padding-top:40px;padding-bottom:40px;
+    scrollbar-width:thin;scrollbar-color:transparent transparent;transition:scrollbar-color .2s}
+  .layout>.side:hover{scrollbar-color:var(--surface-strong) transparent}
+  .layout>.side::-webkit-scrollbar{width:6px}
+  .layout>.side::-webkit-scrollbar-thumb{background:transparent;border-radius:999px}
+  .layout>.side:hover::-webkit-scrollbar-thumb{background:var(--surface-strong)}
 }
 @media (max-width:900px){.side{position:static;max-height:none;overflow:visible;gap:16px;padding:0}}
 .field{display:flex;align-items:center;gap:10px;height:40px;border:1px solid var(--hairline);border-radius:8px;padding:0 12px;background:var(--canvas);color:var(--muted)}
@@ -215,8 +218,7 @@ a.rb:hover{filter:brightness(.96)}
 @media (max-width:640px){.rrow{grid-template-columns:36px minmax(0,1fr) auto;gap:12px;padding:18px 4px}.rrow .meter .bar{display:none}.rrow .no{font-size:22px}.rrow .st{font-size:16px}}
 
 footer{background:var(--surface-dark);color:var(--on-dark-soft);font-size:14px}
-footer{margin-top:64px;border-radius:12px}
-footer .foot-in{padding:40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
+footer .inner{padding-block:56px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
 footer .wordmark{color:var(--on-dark)}
 footer a{color:var(--on-dark);text-decoration:none}
 footer a:hover{text-decoration:underline}
@@ -258,14 +260,15 @@ footer small{display:block;margin-top:12px;font-size:13px;color:var(--on-dark-so
       <p id="lede"></p>
     </header>
     <div id="feed"></div>
-    <footer><div class="foot-in">
+  </main>
+</div>
+
+<footer><div class="inner">
   <div><span class="wordmark">Skill Archive</span><small>hy0909 · 2026년 12월 9일 기준 스타 수</small></div>
   <div class="cols">
     <div><b>링크</b><a href="https://github.com/hy0909/skill-archive" target="_blank" rel="noopener">저장소</a><a href="https://github.com/hy0909?tab=stars" target="_blank" rel="noopener">GitHub 스타</a></div>
   </div>
 </div></footer>
-  </main>
-</div>
 
 
 <script src="data.js"></script>
