@@ -412,11 +412,9 @@ footer small{display:block;margin-top:12px;font-size:13px;color:var(--on-dark-so
 @keyframes ri-shout{0%,100%{transform:scale(1) rotate(0)}20%{transform:scale(1.15) rotate(-10deg)}40%{transform:scale(1.1) rotate(8deg)}60%{transform:scale(1.12) rotate(-6deg)}80%{transform:scale(1.05) rotate(3deg)}}
 .rb.L{transition:transform .2s ease}
 #nav-role a:hover,#nav-role a[aria-current="true"]{background:none}
-#nav-role .rb.L{--tag-gray:#f2f3f5;background:var(--tag-gray);transition:background-color .15s,box-shadow .15s,transform .15s}
-[data-theme="dark"] #nav-role .rb.L{--tag-gray:#24262b}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #nav-role .rb.L{--tag-gray:#24262b}}
-#nav-role a:hover .rb.L{background:color-mix(in srgb,var(--tag-gray),var(--ink) 6%)}
-#nav-role a[aria-current="true"] .rb.L{background:var(--tag-gray);box-shadow:inset 0 0 0 1.5px var(--ink)}
+#nav-role .rb.L{transition:background-color .15s,box-shadow .15s,transform .15s}
+#nav-role a:hover .rb.L{background:color-mix(in srgb,var(--rb-bg),var(--rb-fg) 7%)}
+#nav-role a[aria-current="true"] .rb.L{background:color-mix(in srgb,var(--rb-bg) 50%,transparent);box-shadow:inset 0 0 0 1.5px var(--rb-fg)}
 @media (max-width:900px){#nav-role a,#nav-role a[aria-current="true"]{border:0;padding:0;border-radius:0;background:none}#nav-role .rb.L{white-space:nowrap}}
 /* 사이드 메뉴·태그·칩 */
 .navgroup a,.rank li a,.chip,a.rb,.rb{transition:background-color .15s,color .15s,transform .15s}
