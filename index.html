@@ -217,7 +217,9 @@ body[data-view="rank"] main>.pagehead .pagetitle{display:none}
 .ucard:hover{background:var(--surface-soft)}
 .ucard:hover .uimg img{transform:none}
 }
-.uimg{display:block;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:var(--surface-card);border:1px solid var(--hairline-soft,var(--hairline))}
+.ucard .uimg .th-star{right:7px;top:7px}
+@media (max-width:640px){.ucard .uimg .th-star{right:4px;top:4px}}
+.uimg{position:relative;display:block;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:var(--surface-card);border:1px solid var(--hairline-soft,var(--hairline))}
 .uimg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
 .ucard:hover .uimg img{transform:scale(1.03)}
 .ucat{margin-top:8px;font:700 13px/1 var(--f-body);color:var(--faint)}
@@ -329,10 +331,10 @@ body[data-view="rank"] main>.pagehead .pagetitle{display:none}
 .thumb .th-go{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0);transition:background .18s}
 .thumb .th-go::after{content:"";width:40px;height:40px;border-radius:999px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E") center/18px no-repeat;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:0;transform:scale(.85);transition:opacity .18s,transform .18s}
 .thumb .th-site{position:absolute;left:8px;bottom:8px;z-index:2;display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 10px;border-radius:999px;background:#fff;color:#111;font:600 12px/1 var(--f-body);text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:0;transition:opacity .18s}
-.thumb .th-star{position:absolute;right:8px;top:8px;z-index:2;display:inline-flex;align-items:center;height:22px;padding:0 8px 0 6px;border-radius:999px;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 0 0 1px rgba(0,0,0,.06);color:#5f6670;font:600 11.5px/1 var(--f-body);font-variant-numeric:tabular-nums;pointer-events:none}
-.thumb .th-star .ico-star{color:#F5B301;margin-right:2px;width:13px;height:13px}
-@media (max-width:640px){.thumb .th-star .ico-star{width:11px;height:11px}}
-@media (max-width:640px){.thumb .th-star{right:5px;top:5px;height:18px;padding:0 6px 0 5px;font-size:10px}}
+.thumb .th-star,.uimg .th-star{position:absolute;right:8px;top:8px;z-index:2;display:inline-flex;align-items:center;height:22px;padding:0 8px 0 6px;border-radius:999px;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 0 0 1px rgba(0,0,0,.06);color:#5f6670;font:600 11.5px/1 var(--f-body);font-variant-numeric:tabular-nums;pointer-events:none}
+.thumb .th-star .ico-star,.uimg .th-star .ico-star{color:#F5B301;margin-right:2px;width:13px;height:13px}
+@media (max-width:640px){.thumb .th-star .ico-star,.uimg .th-star .ico-star{width:11px;height:11px}}
+@media (max-width:640px){.thumb .th-star,.uimg .th-star{right:5px;top:5px;height:18px;padding:0 6px 0 5px;font-size:10px}}
 .thumb .th-site:hover{background:#f3f4f6}
 .thumb:hover .th-go,.thumb:focus-within .th-go{background:color-mix(in srgb,var(--ic-fg,#111) 38%,transparent)}
 .thumb:hover .th-go::after,.thumb:focus-within .th-go::after{opacity:1;transform:none}
@@ -964,7 +966,7 @@ $("#bar").addEventListener("click",e=>{const b=e.target.closest("[data-src]");if
     tabs.innerHTML=PURPOSES.map(p=>`<button type="button" role="tab" id="ut-${p.id}" aria-selected="${p.id===cur}" aria-controls="uses-cards" data-t="${p.id}">${p.name}</button>`).join("");
     const p=PURPOSES.find(p=>p.id===cur);cards.setAttribute("role","tabpanel");cards.setAttribute("aria-labelledby","ut-"+cur);
     cards.innerHTML=p.items.map(([k,title])=>{const x=byKey.get(k);if(!x)return "";const href=x.kind==="repo"?ghHref(x):(x.site||"#");const nm=x.kind==="repo"?shortName(x):cap(x.n);
-      return `<a class="ucard" href="${href}" target="_blank" rel="noopener"><span class="uimg">${x.thumb?`<img src="${x.thumb}" alt="" loading="lazy" decoding="async">`:""}</span><span class="uttl">${esc(title)}</span><span class="ucat">${esc(nm)}</span></a>`}).join("");
+      return `<a class="ucard" href="${href}" target="_blank" rel="noopener"><span class="uimg">${x.thumb?`<img src="${x.thumb}" alt="" loading="lazy" decoding="async">`:""}${x.kind==="repo"&&x.s!=null?`<span class="th-star" aria-label="GitHub 스타 ${fmt(x.s)}">${STAR}${fmt(x.s)}</span>`:""}</span><span class="uttl">${esc(title)}</span><span class="ucat">${esc(nm)}</span></a>`}).join("");
     cards.style.scrollBehavior="auto";cards.scrollLeft=0;cards.style.scrollBehavior="";pg=0;sync()};
   tabs.addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;cur=b.dataset.t;try{sessionStorage.setItem("usePurpose",cur)}catch(_){}draw();tabs.querySelector(`[data-t="${cur}"]`).focus()});
   tabs.addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const i=PURPOSES.findIndex(p=>p.id===cur);cur=PURPOSES[(i+(e.key==="ArrowRight"?1:-1)+PURPOSES.length)%PURPOSES.length].id;draw();tabs.querySelector(`[data-t="${cur}"]`).focus()});
