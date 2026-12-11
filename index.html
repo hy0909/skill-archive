@@ -159,13 +159,13 @@ a.rb:hover{filter:brightness(.96)}
 .tabs button,.tabs a{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;border:1px solid var(--hairline);background:var(--canvas);color:var(--muted);font:500 12.5px/1 var(--f-body);cursor:pointer;text-decoration:none;white-space:nowrap}
 .tabs button:hover,.tabs a:hover{color:var(--ink)}
 .tabs [aria-pressed="true"],.tabs [aria-current="true"],.tabs [aria-pressed="true"]:hover,.tabs [aria-current="true"]:hover{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
-.useclear{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;margin-left:10px;padding:0;border:0;border-radius:999px;background:#111;color:#a1a1aa;cursor:pointer;vertical-align:middle;transition:background .15s,color .15s}
-.useclear svg{width:12px;height:12px}
-.useclear:hover{background:#000;color:#e4e4e7}
+.useclear{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;margin-left:10px;padding:0;border:0;border-radius:999px;background:#111;color:#d4d4d8;cursor:pointer;vertical-align:middle;transition:background .15s,color .15s}
+.useclear svg{width:13px;height:13px}
+.useclear:hover{background:#000;color:#fafafa}
 .useclear:focus-visible{outline:2px solid #4752C4;outline-offset:2px}
-:root[data-theme="dark"] .useclear{background:#f4f4f5;color:#71717a}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .useclear{background:#f4f4f5;color:#71717a}}
-@media (pointer:coarse){.useclear{width:28px;height:28px}.useclear svg{width:14px;height:14px}}
+:root[data-theme="dark"] .useclear{background:#f4f4f5;color:#52525b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .useclear{background:#f4f4f5;color:#52525b}}
+@media (pointer:coarse){.useclear{width:28px;height:28px}.useclear svg{width:15px;height:15px}}
 .pcount{margin-left:10px;font:600 18px/1 var(--f-body);--ls:-.3px;letter-spacing:calc(var(--ls) - .01em);color:color-mix(in srgb,var(--faint) 50%,var(--canvas))}
 .pcount:empty{display:none}
 .pagetitle{font:600 18px/1.2 "Pretendard Variable",Pretendard,var(--f-body);--ls:-.3px;letter-spacing:calc(var(--ls) - .01em);color:color-mix(in srgb,var(--ink) 72%,var(--canvas));margin:0;display:flex;align-items:center}
@@ -838,7 +838,7 @@ function render(){
   document.body.dataset.view=isRank?"rank":"list";
   // 목록 제목은 왼쪽에서 고른 카테고리 이름을 따른다 (전체 / 주제 / 직군)
   $("#ptitle").textContent=isRank?"TOP 100":sel&&sel.type==="topic"?dot(topicOf(sel.id).name):sel&&sel.type==="role"?roleName(sel.id):sel&&sel.type==="lang"?"#"+sel.id:sel&&sel.type==="use"?USES[sel.id].name:"전체";
-  $("#ptitle").insertAdjacentHTML("beforeend",`<span class="pcount" id="pcount"></span>`+(sel&&sel.type==="use"?`<button type="button" class="useclear" id="useclear" aria-label="${USES[sel.id].name} 보기 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>`:""));
+  $("#ptitle").insertAdjacentHTML("beforeend",`<span class="pcount" id="pcount"></span>`+(sel&&sel.type==="use"?`<button type="button" class="useclear" id="useclear" aria-label="${USES[sel.id].name} 보기 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>`:""));
   if(!isRank)lastList=location.hash||"#all";
   $("#vt-list").href="#all";$("#vt-list").setAttribute("aria-current",isRank?"false":"page");$("#vt-rank").setAttribute("aria-current",isRank?"page":"false");
   if(isRank){rankRole=sel.id;renderRank();rankPage(sel.id,sel.sort);return}
