@@ -116,7 +116,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:600;color:var(--ink);margin:0;
   .layout{padding-top:0}
   .layout>main{padding-top:36px}
   /* 사이드 첫 항목(전체) 가운데를 본문 제목 줄(목록, 높이 44px) 가운데에 맞춘다: 40 + (44-31)/2 */
-  .layout>.side{position:sticky;top:65px;align-self:start;max-height:calc(100vh - 65px);overflow-y:auto;overscroll-behavior:contain;padding-top:var(--side-pt,42px);padding-bottom:40px;
+  .layout>.side{position:static;align-self:start;padding-top:var(--side-pt,42px);padding-bottom:40px;
     scrollbar-width:thin;scrollbar-color:transparent transparent;transition:scrollbar-color .2s}
   .layout>.side:hover{scrollbar-color:var(--surface-strong) transparent}
   .layout>.side::-webkit-scrollbar{width:6px}
@@ -707,6 +707,17 @@ body::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100v
 .topnav .themebtn{background:transparent;border-color:rgba(255,255,255,.12);color:rgba(255,255,255,.6)}
 .topnav .themebtn:hover{background:transparent;border-color:rgba(255,255,255,.45);color:#fff}
 .hero{border-top:0}
+/* 카드 넘기기: 썸네일 양 끝에 마우스를 올렸을 때만 보이는 동그란 화살표 */
+.uses-stage{position:relative}
+.uses>.uses-stage{margin-left:0}
+.ucirc{position:absolute;top:0;left:0;z-index:3;width:44px;height:44px;margin-top:-22px;padding:0;border:0;border-radius:999px;background:rgba(255,255,255,.96);color:#111;box-shadow:0 2px 12px rgba(0,0,0,.16);display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .2s,transform .15s}
+.ucirc svg{width:18px;height:18px}
+.ucirc.l svg{margin-left:-1px}.ucirc.r svg{margin-right:-1px}
+.uses-stage:hover .ucirc,.ucirc:focus-visible{opacity:1}
+.ucirc:hover{transform:scale(1.06)}
+.ucirc[disabled]{opacity:0!important;pointer-events:none}
+.ucirc:focus-visible{outline:2px solid #4752C4;outline-offset:2px}
+@media (max-width:900px){.ucirc{display:none}}
 </style>
 </head>
 <body>
@@ -741,9 +752,9 @@ body::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100v
   <div class="uses-hd"><h2 id="uses-h">추천 스킬</h2></div>
   <div class="uses-bar">
     <div class="uses-tabs" role="tablist" aria-label="목적" id="uses-tabs"></div>
-    <div class="uses-nav"><button type="button" class="unav" id="uses-prev" aria-label="이전 추천 스킬"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" class="unav" id="uses-next" aria-label="다음 추천 스킬"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>
+    <div class="uses-nav"><button type="button" class="unav" id="uses-prev" aria-label="이전 목적 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" class="unav" id="uses-next" aria-label="다음 목적 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>
   </div>
-  <div class="uses-cards" id="uses-cards"></div>
+  <div class="uses-stage"><div class="uses-cards" id="uses-cards"></div><button type="button" class="ucirc l" id="uses-cprev" aria-label="이전 카드"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" class="ucirc r" id="uses-cnext" aria-label="다음 카드"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>
 </section>
 
 <section class="inner listhd" aria-labelledby="list-h"><div class="uses-hd"><h2 id="list-h">목록</h2></div></section>
@@ -960,19 +971,28 @@ $("#bar").addEventListener("click",e=>{const b=e.target.closest("[data-src]");if
   let cur=(()=>{try{return sessionStorage.getItem("usePurpose")||PURPOSES[0].id}catch(_){return PURPOSES[0].id}})();if(!PURPOSES.find(p=>p.id===cur))cur=PURPOSES[0].id;
   const step=()=>{const c=cards.querySelector(".ucard");return c?(c.getBoundingClientRect().width+parseFloat(getComputedStyle(cards).columnGap||20))*4:cards.clientWidth};
   let pg=0;const last=()=>Math.max(0,Math.ceil(cards.querySelectorAll(".ucard").length/4)-1);
-  const sync=()=>{prev.disabled=pg<=0;next.disabled=pg>=last()};
+  const cprev=document.getElementById("uses-cprev"),cnext=document.getElementById("uses-cnext"),stage=cards.parentElement;
+  const sync=()=>{cprev.disabled=pg<=0;cnext.disabled=pg>=last()};
+  // 동그란 화살표는 썸네일 세로 가운데, 썸네일 양 끝에 맞춤
+  const place=()=>{const im=cards.querySelectorAll(".uimg"),st=stage.getBoundingClientRect();if(!im.length)return;const a=im[0].getBoundingClientRect(),b=im[Math.min(3,im.length-1)].getBoundingClientRect();
+    const y=(a.top+a.bottom)/2-st.top;cprev.style.top=cnext.style.top=y+"px";cprev.style.left=(a.left-st.left-22)+"px";cnext.style.left=(b.right-st.left-22)+"px"};
+  // 네모 화살표는 목적 칩을 넘김
+  const tsync=()=>{prev.disabled=tabs.scrollLeft<=1;next.disabled=tabs.scrollLeft+tabs.clientWidth>=tabs.scrollWidth-1};
+  tabs.addEventListener("scroll",tsync,{passive:true});
   const draw=()=>{
     tabs.innerHTML=PURPOSES.map(p=>`<button type="button" role="tab" id="ut-${p.id}" aria-selected="${p.id===cur}" aria-controls="uses-cards" data-t="${p.id}">${p.name}</button>`).join("");
     const p=PURPOSES.find(p=>p.id===cur);cards.setAttribute("role","tabpanel");cards.setAttribute("aria-labelledby","ut-"+cur);
     cards.innerHTML=p.items.map(([k,title])=>{const x=byKey.get(k);if(!x)return "";const href=x.kind==="repo"?ghHref(x):(x.site||"#");const nm=x.kind==="repo"?shortName(x):cap(x.n);
       return `<a class="ucard" href="${href}" target="_blank" rel="noopener"><span class="uimg">${x.thumb?`<img src="${x.thumb}" alt="" loading="lazy" decoding="async">`:""}${x.kind==="repo"&&x.s!=null?`<span class="th-star" aria-label="GitHub 스타 ${fmt(x.s)}">${STAR}${fmt(x.s)}</span>`:""}</span><span class="uttl">${esc(title)}</span><span class="ucat">${esc(nm)}</span></a>`}).join("");
-    cards.style.scrollBehavior="auto";cards.scrollLeft=0;cards.style.scrollBehavior="";pg=0;sync()};
+    cards.style.scrollBehavior="auto";cards.scrollLeft=0;cards.style.scrollBehavior="";pg=0;sync();requestAnimationFrame(place)};
   tabs.addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;cur=b.dataset.t;try{sessionStorage.setItem("usePurpose",cur)}catch(_){}draw();tabs.querySelector(`[data-t="${cur}"]`).focus()});
   tabs.addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const i=PURPOSES.findIndex(p=>p.id===cur);cur=PURPOSES[(i+(e.key==="ArrowRight"?1:-1)+PURPOSES.length)%PURPOSES.length].id;draw();tabs.querySelector(`[data-t="${cur}"]`).focus()});
   const go=d=>{pg=Math.max(0,Math.min(last(),pg+d));cards.scrollTo({left:pg*step()});sync()};
-  prev.addEventListener("click",()=>go(-1));next.addEventListener("click",()=>go(1));
+  cprev.addEventListener("click",()=>go(-1));cnext.addEventListener("click",()=>go(1));
+  prev.addEventListener("click",()=>tabs.scrollBy({left:-tabs.clientWidth*.7,behavior:"smooth"}));next.addEventListener("click",()=>tabs.scrollBy({left:tabs.clientWidth*.7,behavior:"smooth"}));
+  addEventListener("resize",()=>{place();tsync()});
   cards.addEventListener("scrollend",()=>{pg=Math.round(cards.scrollLeft/step());sync()});addEventListener("resize",()=>{cards.style.scrollBehavior="auto";cards.scrollLeft=pg*step();cards.style.scrollBehavior=""});
-  draw()})();
+  draw();place();tsync()})();
 document.addEventListener("click",e=>{const p=e.target.closest(".post");if(!p||e.button!==0||e.target.closest("a,button,.tpop,.tmorew"))return;
   if(String(getSelection()).trim())return;const a=p.querySelector("h2 a, .tlead a.nm");if(!a)return;
   if(e.metaKey||e.ctrlKey){window.open(a.href,"_blank","noopener");return}a.click()});
