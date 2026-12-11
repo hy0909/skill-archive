@@ -13,7 +13,7 @@ const TOPICS=[
   {id:"ft",code:"FT",name:"폰트",desc:"프리텐다드와 파생 한글 서체"},
   {id:"gr",code:"GR",name:"편집·효과 도구",desc:"화면 효과와 이미지 편집 도구"},
   {id:"gd",code:"GD",name:"그라데이션·배경",desc:"그라데이션과 무늬 배경을 만드는 웹 도구"},
-  {id:"ui",code:"UI",name:"UI 컴포넌트",desc:"바로 가져다 쓰는 차트, 화면 부품, 템플릿"},
+  {id:"ui",code:"UI",name:"UI 컴포넌트",desc:"바로 가져다 쓰는 차트, UI 컴포넌트, 템플릿"},
   {id:"qa",code:"QA",name:"QA·테스트 자동화",desc:"에이전트가 화면과 흐름을 점검하게 하는 도구"},
   {id:"rf",code:"RF",name:"디자인 레퍼런스",desc:"잘 만든 웹과 앱 디자인 모음"}
 ];
@@ -272,7 +272,7 @@ const ITEMS=[
   {n:"kkoppenhaver/cc-nano-banana",t:"sk",s:387,l:"Markdown",
    d:"말로 이미지를 만들고 고치는 Nano Banana 스킬",
    tags:["agent-skills","image","nano-banana"],
-   r:{mkt:"SNS 게시물 이미지를 디자이너 없이 여러 버전으로 뽑아 보기",dsn:"시안에 넣을 이미지를 빠르게 만들기"}},
+   r:{mkt:"SNS 게시물 이미지를 디자이너 도움 없이 여러 버전으로 뽑아 보기",dsn:"시안에 넣을 이미지를 빠르게 만들기"}},
   {n:"AgriciDaniel/banana-claude",t:"sk",s:1303,l:"Python",
    d:"Gemini 모델로 이미지를 만드는 스킬",
    tags:["agent-skills","image","gemini"],
@@ -942,9 +942,9 @@ const ITEMS=[
    tags:["react","chart","svg","mcp"],
    r:{dev:"대시보드 차트를 가볍게 붙이기",dsn:"강조색 하나로 요점을 보여 주는 차트 표현을 참고하기",pm:"보고서·대시보드 차트를 에이전트에게 맡겨 뽑기",mkt:"성과 지표 차트를 이미지로 뽑아 콘텐츠에 쓰기"}},
   {n:"ThreeUI",kind:"site",site:"https://threeui.com/",t:"ui",s:null,l:"웹",
-   d:"Three.js로 만든 화면 부품과 랜딩 템플릿 모음",
+   d:"Three.js로 만든 UI 컴포넌트와 랜딩 템플릿 모음",
    tags:["threejs","webgl","components","landing-page"],
-   r:{dsn:"3D·WebGL 효과가 들어간 화면 부품을 참고하기",dev:"소스를 가져와 3D 섹션을 바로 붙이기",mkt:"눈에 띄는 랜딩 페이지 히어로 시안을 찾기"}},
+   r:{dsn:"3D·WebGL 효과가 들어간 UI 컴포넌트를 참고하기",dev:"소스를 가져와 3D 섹션을 바로 붙이기",mkt:"눈에 띄는 랜딩 페이지 히어로 시안을 찾기"}},
   {n:"uiGradients",kind:"site",site:"https://uigradients.com",t:"gd",s:null,l:"웹",
    d:"그라데이션 견본에서 CSS를 복사하는 사이트",
    tags:["gradient","css","palette"],
@@ -1033,6 +1033,6 @@ ITEMS.forEach(x=>{if(!x.sub&&THUMBS[x.n])x.thumb=THUMBS[x.n]});
 
 // 대상별 섹션: 하는 일 묶음과 대상별 카드
 const USES={"shop": {"name": "가게 운영", "keys": ["NomaDamas/k-skill", "chrisryugj/kordoc", "jkf87/hwpx-skill", "chrisryugj/korean-law-mcp", "selfishclub/privacy-build", "Marker-Inc-Korea/AutoRAG", "sergebulaev/instagram-skills"]}, "dash": {"name": "대시보드", "keys": ["abdiraimov-otabek/dashboard-design-skill", "Junhan2/ztd-charts", "felipebasurto/unslop-ui", "retentioneering/retentioneering-tools"]}, "promo": {"name": "홍보물", "keys": ["canvas-design", "alchaincyf/huashu-design", "theme-factory", "brandkit", "Nutlope/logocreator", "kaankiziltug/logo-design-skill", "op7418/logo-generator-skill", "sergebulaev/instagram-skills", "Font In Logo"]}, "video": {"name": "영상", "keys": ["heygen-com/hyperframes", "Vincentwei1021/video-shotcraft", "nexu-io/openmotion", "remotion-dev/skills", "iart-ai/motion-skills", "sergebulaev/instagram-skills", "SupercmoHQ/superCMO-skills", "LottieFiles/motion-design-skill", "slack-gif-creator"]}, "web": {"name": "홈페이지", "keys": ["frontend-design", "nextlevelbuilder/ui-ux-pro-max-skill", "copywriting", "Leonxlnx/taste-skill", "pbakaus/impeccable", "nateherkai/scroll-craft", "Yuzzyuk/marketing-os", "Land-book", "Landdding", "ThreeUI"]}, "proto": {"name": "시제품", "keys": ["alchaincyf/huashu-design", "figma-design-to-code", "oil-oil/oil-ui", "oil-oil/draw-ui", "superdesigndev/superdesign-skill", "franklinxkk/ai-delivery-spec", "zarazhangrui/frontend-slides"]}};
-const TARGETS=[{"id": "owner", "name": "가게 사장님", "cards": [["shop", "택배 조회부터 서류 떼기까지 가게 잡무 맡기기", "NomaDamas/k-skill"], ["promo", "전단지와 메뉴판, 디자이너 없이 오늘 만들기", "alchaincyf/huashu-design"], ["video", "인스타 릴스에 올릴 가게 소개 영상 만들기", "Vincentwei1021/video-shotcraft"], ["web", "가게 홈페이지, 하루 만에 열어 보기", "Landdding"]]}, {"id": "founder", "name": "창업자", "cards": [["proto", "투자자에게 보여 줄 시제품, 개발자 없이 만들기", "alchaincyf/huashu-design"], ["web", "첫 화면에서 써 볼 이유가 보이는 홈페이지", "nextlevelbuilder/ui-ux-pro-max-skill"], ["dash", "매출과 가입자 수를 한눈에 보는 대시보드", "retentioneering/retentioneering-tools"], ["promo", "로고와 브랜드 색, 한 번에 정하기", "kaankiziltug/logo-design-skill"]]}, {"id": "dm", "name": "디자이너 · 마케터", "cards": [["promo", "로고부터 포스터, 카드뉴스까지 한 번에 맞추기", "kaankiziltug/logo-design-skill"], ["video", "편집 프로그램 없이 제품 홍보 영상 만들기", "heygen-com/hyperframes"], ["web", "AI가 만든 티 없는 랜딩 페이지 만들기", "Leonxlnx/taste-skill"], ["dash", "광고 성과를 한눈에 보는 대시보드 만들기", "retentioneering/retentioneering-tools"]]}, {"id": "pd", "name": "기획자 · 개발자", "cards": [["proto", "회의 전에 화면 시안부터 보여 주기", "alchaincyf/huashu-design"], ["dash", "데이터를 읽기 쉬운 대시보드로 바꾸기", "retentioneering/retentioneering-tools"], ["web", "기획서를 바로 동작하는 웹 화면으로", "nextlevelbuilder/ui-ux-pro-max-skill"], ["video", "새 기능 소개 영상, 화면 녹화로 만들기", "Vincentwei1021/video-shotcraft"]]}];
+const TARGETS=[{"id": "owner", "name": "가게 사장님", "cards": [["shop", "택배 조회부터 서류 떼기까지 가게 잡무 맡기기", "NomaDamas/k-skill"], ["promo", "전단지와 메뉴판, 디자이너 도움 없이 오늘 만들기", "alchaincyf/huashu-design"], ["video", "인스타 릴스에 올릴 가게 소개 영상 만들기", "Vincentwei1021/video-shotcraft"], ["web", "가게 홈페이지, 하루 만에 열어 보기", "Landdding"]]}, {"id": "founder", "name": "창업자", "cards": [["proto", "투자자에게 보여 줄 시제품, 개발자 도움 없이 만들기", "alchaincyf/huashu-design"], ["web", "첫 화면에서 써 볼 이유가 보이는 홈페이지", "nextlevelbuilder/ui-ux-pro-max-skill"], ["dash", "매출과 가입자 수를 한눈에 보는 대시보드", "retentioneering/retentioneering-tools"], ["promo", "로고와 브랜드 색, 한 번에 정하기", "kaankiziltug/logo-design-skill"]]}, {"id": "dm", "name": "디자이너 · 마케터", "cards": [["promo", "로고부터 포스터, 카드뉴스까지 한 번에 맞추기", "kaankiziltug/logo-design-skill"], ["video", "편집 프로그램 없이 제품 홍보 영상 만들기", "heygen-com/hyperframes"], ["web", "AI가 만든 티 없는 랜딩 페이지 만들기", "Leonxlnx/taste-skill"], ["dash", "광고 성과를 한눈에 보는 대시보드 만들기", "retentioneering/retentioneering-tools"]]}, {"id": "pd", "name": "기획자 · 개발자", "cards": [["proto", "회의 전에 화면 시안부터 보여 주기", "alchaincyf/huashu-design"], ["dash", "데이터를 읽기 쉬운 대시보드로 바꾸기", "retentioneering/retentioneering-tools"], ["web", "기획서를 바로 동작하는 웹 화면으로", "nextlevelbuilder/ui-ux-pro-max-skill"], ["video", "새 기능 소개 영상, 화면 녹화로 만들기", "Vincentwei1021/video-shotcraft"]]}];
 Object.entries(USES).forEach(([id,u])=>{u.items=u.keys.map(k=>{const x=ITEMS.find(x=>x.sub===k||x.n===k);if(!x)throw new Error("USES 항목 없음: "+k);return x})});
 
