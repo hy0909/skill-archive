@@ -180,8 +180,8 @@ body[data-view="rank"] main>.pagehead .pagetitle{display:none}
 @media (min-width:641px){body[data-view="rank"] main>.pagehead{margin-top:-50px;margin-bottom:27px;justify-content:flex-end}}
 .listhd{padding-top:68px}
 /* 목록 영역은 흰 바탕을 화면 끝까지 */
-.listhd,.listhd+.layout{--canvas:var(--paper);--surface-soft:var(--l-soft);--surface-card:var(--l-card);--hairline:var(--l-hair);--hairline-soft:var(--l-hair-soft);--use-bg:var(--l-use);position:relative;isolation:isolate}
-.listhd::before,.listhd+.layout::before{content:"";position:absolute;z-index:-1;inset:0;background:var(--canvas);box-shadow:0 0 0 100vmax var(--canvas);clip-path:inset(0 -100vmax);pointer-events:none}
+#uses,.listhd,.listhd+.layout{--canvas:var(--paper);--surface-soft:var(--l-soft);--surface-card:var(--l-card);--hairline:var(--l-hair);--hairline-soft:var(--l-hair-soft);--use-bg:var(--l-use);position:relative;isolation:isolate}
+#uses::before,.listhd::before,.listhd+.layout::before{content:"";position:absolute;z-index:-1;inset:0;background:var(--canvas);box-shadow:0 0 0 100vmax var(--canvas);clip-path:inset(0 -100vmax);pointer-events:none}
 @media (min-width:901px){.listhd+.layout::before{top:24px}}
 .listhd+.layout{padding-top:0;margin-top:-24px}
 @media (max-width:900px){.listhd+.layout{margin-top:0}}
@@ -212,7 +212,7 @@ body[data-view="rank"] main>.pagehead .pagetitle{display:none}
 .ucard{display:flex;flex-direction:column;text-decoration:none;color:inherit}
 /* PC: 카드에 안쪽 여백을 주고 목록처럼 호버 때 연회색 배경. 여백만큼 바깥으로 빼서 글자 시작선은 제목과 맞춤 */
 @media (min-width:901px){
-.uses-cards{gap:8px;grid-auto-columns:calc((100% - 24px) / 4);margin-left:-2px;margin-right:-12px;padding-inline:0}
+.uses-cards{gap:32px;grid-auto-columns:calc((100% - 96px) / 4);margin-top:12px;margin-left:-2px;margin-right:-12px;padding-inline:0}
 .ucard{padding:12px 12px 16px;border-radius:16px;transition:background .15s}
 .ucard:hover{background:var(--surface-soft)}
 .ucard:hover .uimg img{transform:none}
