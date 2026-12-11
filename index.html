@@ -319,8 +319,9 @@ body[data-view="rank"] .uses{display:none}
 .post .fragment{color:color-mix(in srgb,var(--ink) 72%,var(--canvas))}
 /* 글 어디를 눌러도 스킬 링크로 간다. 마우스를 올리면 밑선 안쪽에 바탕이 깔린다(밑선은 직선 그대로) */
 .post h2 a::after{content:"";position:absolute;inset:0;z-index:1}
-.post::before{content:"";position:absolute;inset:12px -14px 13px -10px;z-index:-1;border-radius:14px;background:transparent;transition:background .15s}
+.post::before{content:"";position:absolute;inset:4px -24px 5px -20px;z-index:-1;border-radius:14px;background:transparent;transition:background .15s}
 .post:hover::before{background:var(--surface-soft)}
+@media (max-width:640px){.post::before{inset:4px -12px 5px -12px}}
 .post .tags,.post .thumb{position:relative;z-index:2}
 
 :root[data-theme="dark"]{--frag-hover:#222326}
