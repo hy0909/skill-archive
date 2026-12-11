@@ -166,15 +166,18 @@ a.rb:hover{filter:brightness(.96)}
 :root[data-theme="dark"] .useclear{background:#f4f4f5;color:#52525b}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .useclear{background:#f4f4f5;color:#52525b}}
 @media (pointer:coarse){.useclear{width:28px;height:28px}.useclear svg{width:15px;height:15px}}
-.pcount{margin-left:10px;font:600 18px/1 var(--f-body);--ls:-.3px;letter-spacing:calc(var(--ls) - .01em);color:color-mix(in srgb,var(--faint) 50%,var(--canvas))}
+.pcount{margin-left:10px;font:600 17px/1 var(--f-body);--ls:-.3px;letter-spacing:calc(var(--ls) - .01em);color:color-mix(in srgb,var(--faint) 80%,var(--canvas))}
 .pcount:empty{display:none}
 .pagetitle{font:600 18px/1.2 "Pretendard Variable",Pretendard,var(--f-body);--ls:-.3px;letter-spacing:calc(var(--ls) - .01em);color:color-mix(in srgb,var(--ink) 72%,var(--canvas));margin:0;display:flex;align-items:center}
 .uses{padding-top:48px;padding-bottom:8px}
-body[data-view="rank"] .uses{display:none}
-@media (min-width:901px){.uses{--brand-pad:10px}.uses>*{margin-left:var(--brand-pad)}}
+body[data-view="rank"] .uses,body[data-view="rank"] .listhd{display:none}
+.listhd{padding-top:68px}
+body:not([data-view="rank"]) .listhd+.layout{padding-top:0;margin-top:-24px}
+@media (max-width:900px){body:not([data-view="rank"]) .listhd+.layout{margin-top:0}}
+@media (min-width:901px){.uses,.listhd{--brand-pad:10px}.uses>*,.listhd>*{margin-left:var(--brand-pad)}}
 .uses-hd h2{margin:0;font:700 24px/1.3 var(--f-body);color:var(--ink);--ls:-.3px;letter-spacing:calc(var(--ls) - .01em)}
 .uses-hd p{margin:8px 0 0;font-size:16px;color:var(--muted)}
-.uses-tabs{display:flex;gap:8px;margin-top:12px;overflow-x:auto;scrollbar-width:none}
+.uses-tabs{display:flex;gap:8px;margin-top:11px;overflow-x:auto;scrollbar-width:none}
 .uses-tabs::-webkit-scrollbar{display:none}
 .uses-tabs button{flex:none;height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--hairline);background:var(--canvas);color:var(--muted);font:600 14px/1 var(--f-body);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
 .uses-tabs button:hover{color:var(--ink);border-color:var(--muted-soft)}
@@ -185,7 +188,7 @@ body[data-view="rank"] .uses{display:none}
 .uimg{display:block;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:var(--surface-card);border:1px solid var(--hairline-soft,var(--hairline))}
 .uimg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
 .ucard:hover .uimg img{transform:scale(1.03)}
-.ucat{margin-top:16px;font:500 14px/1.4 var(--f-body);color:var(--muted)}
+.ucat{margin-top:17px;font:500 14px/1.4 var(--f-body);color:var(--muted)}
 .uttl{margin-top:4px;font:600 18px/1.4 var(--f-body);color:var(--ink);--ls:-.2px;letter-spacing:calc(var(--ls) - .01em)}
 .umeta{margin-top:10px;font:500 14px/1.4 var(--f-body);color:var(--muted)}
 @media (max-width:900px){.uses{padding-top:32px}.uses-cards{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;scrollbar-width:none}.uses-cards::-webkit-scrollbar{display:none}.ucard{scroll-snap-align:start}.uses-hd h2{font-size:20px}.uses-hd p{font-size:15px}.uttl{font-size:17px}.uses-tabs button{height:40px}}
@@ -257,7 +260,7 @@ body[data-view="rank"] .uses{display:none}
 .feedhead.bare{padding-bottom:16px;justify-content:flex-end}
 .feedhead.bare .fh-text{display:none}
 .dd{position:relative;flex:none}
-.dd-btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px 0 14px;border:1px solid var(--hairline);border-radius:999px;background:var(--canvas);color:var(--muted);font:500 13px/1 var(--f-body);cursor:pointer;white-space:nowrap;transition:color .15s,border-color .15s}
+.dd-btn{display:inline-flex;align-items:center;justify-content:space-between;gap:6px;min-width:112px;height:36px;padding:0 12px 0 14px;border:1px solid var(--hairline);border-radius:999px;background:var(--canvas);color:var(--muted);font:500 13px/1 var(--f-body);cursor:pointer;white-space:nowrap;transition:color .15s,border-color .15s}
 .dd-btn:hover,.dd-btn[aria-expanded="true"]{border-color:var(--muted-soft);color:var(--ink)}
 .dd-btn:focus-visible{outline:2px solid #4752C4;outline-offset:2px}
 .dd-chev{width:14px;height:14px;color:var(--faint);transition:transform .15s}
@@ -267,7 +270,7 @@ body[data-view="rank"] .uses{display:none}
 .dd-list li{padding:9px 12px;border-radius:8px;font:500 14px/1.3 var(--f-body);color:var(--body);white-space:nowrap;cursor:pointer;outline:none}
 .dd-list li:hover,.dd-list li:focus{background:var(--surface-soft);color:var(--ink)}
 .dd-list li[aria-selected="true"]{color:var(--ink);font-weight:700}
-.sortsel{position:relative;flex:none;margin-top:6px}
+.sortsel{position:relative;flex:none}
 .feedhead.bare .sortsel{margin-top:0}
 .sortsel .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .sortsel select{appearance:none;-webkit-appearance:none;height:36px;padding:0 34px 0 14px;border:1px solid var(--hairline);border-radius:999px;background:var(--canvas);color:var(--ink);font:600 14px/1 var(--f-body);cursor:pointer}
@@ -315,7 +318,7 @@ body[data-view="rank"] .uses{display:none}
 .post .meta .star{color:var(--muted-soft)}
 .post h2{font-family:var(--f-body);font-weight:500;font-size:clamp(11px,1.1vw,12px);line-height:1.3;--ls:0px;letter-spacing:calc(var(--ls) - .01em);overflow-wrap:anywhere}
 .post h2 a{color:inherit;text-decoration:none}
-.post h2{color:var(--muted)}
+.post h2{color:color-mix(in srgb,var(--muted) 82%,var(--canvas))}
 .post .fragment{color:color-mix(in srgb,var(--ink) 72%,var(--canvas))}
 /* 글 어디를 눌러도 스킬 링크로 간다. 마우스를 올리면 밑선 안쪽에 바탕이 깔린다(밑선은 직선 그대로) */
 .post h2 a::after{content:"";position:absolute;inset:0;z-index:1}
@@ -359,8 +362,8 @@ a.chip{text-decoration:none}a.chip:hover{color:var(--ink);background:var(--surfa
 .post .tags a:hover,.rrow .tags a:hover{color:var(--ink);--rb-fg:var(--ink);background:none;transform:none}
 .tags>.tmorew::before{content:none!important}
 .tmorew{position:relative;display:inline-flex;margin-left:8px}
-.tmore{display:inline-flex;align-items:center;justify-content:center;gap:3px;height:20px;min-width:24px;padding:0 7px;border:0;border-radius:6px;background:var(--surface-card);color:var(--muted);cursor:pointer;transition:background .15s,color .15s}
-.tmore i{display:block;width:3px;height:3px;border-radius:50%;background:currentColor}
+.tmore{display:inline-flex;align-items:center;justify-content:center;gap:2.5px;height:20px;min-width:24px;padding:0 7px;border:0;border-radius:6px;background:var(--surface-card);color:var(--muted);cursor:pointer;transition:background .15s,color .15s}
+.tmore i{display:block;width:2px;height:2px;border-radius:50%;background:currentColor}
 .tmore:hover,.tmore[aria-expanded="true"]{background:var(--surface-strong);color:var(--ink)}
 .tmore:focus-visible{outline:2px solid #4752C4;outline-offset:2px}
 .tpop{position:absolute;left:-10px;top:calc(100% + 10px);z-index:20;display:flex;flex-wrap:wrap;gap:6px;width:max-content;max-width:min(300px,calc(100vw - 24px));padding:12px;border-radius:12px;background:var(--canvas);border:1px solid var(--hairline);box-shadow:0 8px 24px rgba(0,0,0,.12)}
@@ -638,7 +641,7 @@ body::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100v
   .hero{height:calc(170px + var(--nav-h,65px))}
   .hero-slide .go{display:none}
   .hero-slide strong{font-size:19px;white-space:normal;--ls:-.4px;letter-spacing:calc(var(--ls) - .01em)}
-  .pagetitle{font-size:19px;--ls:-.4px;letter-spacing:calc(var(--ls) - .01em)}.pcount{font-size:15px}
+  .pagetitle{font-size:19px;--ls:-.4px;letter-spacing:calc(var(--ls) - .01em)}.pcount{font-size:14px}
   .hero-slide span.sub{font-size:15px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
   .hero-in{padding-bottom:24px}.hero-slide .tx{max-width:100%}.hero-ctl{bottom:30px;top:auto;justify-content:flex-start;padding-left:16px}.hero-in{padding-bottom:74px}.hero-ctl .bars button{width:20px}
 }
@@ -664,7 +667,7 @@ body::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100v
 </head>
 <body>
 <nav class="topnav"><div class="inner">
-  <div class="brand"><a class="wordmark" href="#all" aria-label="Skill Archive 처음으로"><svg class="logo-mark" viewBox="7.5 7.5 17 17" aria-hidden="true"><rect x="11" y="9.9" width="13" height="4.6" rx="2.3" fill="#fff"/><rect x="8" y="17.3" width="13" height="4.6" rx="2.3" fill="#fff"/></svg>Skill Archive</a></div><nav class="mainnav" aria-label="보기"><a href="#all" id="vt-list">전체</a><a href="#rank" id="vt-rank">TOP 100</a></nav>
+  <div class="brand"><a class="wordmark" href="#all" aria-label="Skill Archive 처음으로"><svg class="logo-mark" viewBox="7.5 7.5 17 17" aria-hidden="true"><rect x="11" y="9.9" width="13" height="4.6" rx="2.3" fill="#fff"/><rect x="8" y="17.3" width="13" height="4.6" rx="2.3" fill="#fff"/></svg>Skill Archive</a></div><nav class="mainnav" aria-label="보기"><a href="#all" id="vt-list">홈</a><a href="#rank" id="vt-rank">TOP 100</a></nav>
   <button type="button" class="menubtn" id="menubtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mmenu"><svg class="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <div class="navtools">
     <label class="field">
@@ -695,6 +698,8 @@ body::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100v
   <div class="uses-tabs" role="tablist" aria-label="대상" id="uses-tabs"></div>
   <div class="uses-cards" id="uses-cards"></div>
 </section>
+
+<section class="inner listhd" aria-labelledby="list-h"><div class="uses-hd"><h2 id="list-h">목록</h2></div></section>
 
 <div class="inner layout">
   <aside class="side" aria-label="카테고리">
