@@ -167,7 +167,7 @@ a.rb:hover{filter:brightness(.96)}
 @media (max-width:640px){.pagehead{flex-wrap:wrap;row-gap:14px}.headctl{width:100%;justify-content:space-between}}
 .post .desc+.fragment,.rrow .desc+.fragment{margin-top:-11px}
 .post .fragment+.tags,.rrow .fragment+.tags{margin-top:3px}
-.post .body>div:first-child+.desc{margin-top:-6px}
+.post .body>div:first-child+.desc{margin-top:-8px}
 .rank{--rk:var(--ink);padding:14px 12px 6px;border-radius:14px;border:1px solid var(--hairline);background:var(--canvas)}
 .rank .rankhd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 4px 8px}
 .rank .rankhd h2{margin:0;font:700 15px/1.3 var(--f-body);--ls:0px;letter-spacing:calc(var(--ls) - .01em);color:var(--ink)}
@@ -285,7 +285,7 @@ a.rb:hover{filter:brightness(.96)}
 .post .meta .sep{color:var(--hairline)}
 .post .meta .code{font-family:var(--f-code);font-weight:400}
 .post .meta .star{color:var(--muted-soft)}
-.post h2{font-family:var(--f-body);font-weight:500;font-size:clamp(14px,1.5vw,16px);line-height:1.3;--ls:0px;letter-spacing:calc(var(--ls) - .01em);overflow-wrap:anywhere}
+.post h2{font-family:var(--f-body);font-weight:500;font-size:clamp(13px,1.3vw,14px);line-height:1.3;--ls:0px;letter-spacing:calc(var(--ls) - .01em);overflow-wrap:anywhere}
 .post h2 a{color:inherit;text-decoration:none}
 /* 글 어디를 눌러도 스킬 링크로 간다. 마우스를 올리면 밑선 안쪽에 바탕이 깔린다(밑선은 직선 그대로) */
 .post h2 a::after{content:"";position:absolute;inset:0;z-index:1}
@@ -300,18 +300,18 @@ a.rb:hover{filter:brightness(.96)}
 .post .desc,.rrow .desc{margin:0;font-size:20px;line-height:1.45;color:var(--ink);max-width:40em}
 .post .desc,.rrow .desc{font-weight:700}
 @media (max-width:640px){.post,.rrow{padding-top:21px;padding-bottom:21px}}
-@media (max-width:640px){.post .desc,.rrow .desc{font-size:19px}.post .fragment,.rrow .fragment{font-size:14px}.post .note,.rrow .note{display:none}}
+@media (max-width:640px){.post .desc,.rrow .desc{font-size:19px}.post .fragment,.rrow .fragment{font-size:15px}.post .note,.rrow .note{display:none}}
 @media (max-width:640px){.layout>main{margin-top:12px}main>.pagehead{margin-bottom:8px;row-gap:10px}}
 @media (max-width:900px){#nav-role,#nav-topic{margin-inline:-24px;padding-inline:24px;scroll-padding-inline:24px}#nav-role,#nav-topic,#nav-topic ul{column-gap:4px}#nav-topic{margin-top:-8px}}
 @media (max-width:640px){#nav-role,#nav-topic{margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px}}
 @media (max-width:640px){.post .tags>:nth-child(n+5),.rrow .tags>:nth-child(n+5){display:none!important}}
-.fragment{display:flex;align-items:flex-start;gap:5px;background:none;border-radius:0;padding:0;font-size:15px;line-height:1.55;color:var(--faint);max-width:40em}
-.fragment .tip{flex:none;width:14px;height:14px;margin-top:2px;color:var(--faint)}
+.fragment{display:flex;align-items:flex-start;gap:5px;background:none;border-radius:0;padding:0;font-size:16px;line-height:1.55;color:var(--muted);max-width:40em}
+.fragment .tip{flex:none;width:14px;height:14px;margin-top:3px;color:var(--muted)}
 .fragment .ft{min-width:0}
 .fragment .who{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);margin-bottom:4px}
 .fragment .uses{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
 .fragment .uses li{padding:0}
-.rrow .fragment{font-size:15px}
+.rrow .fragment{font-size:16px}
 .post .tags,.rrow .tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 a.chip{text-decoration:none}a.chip:hover{color:var(--ink);background:var(--surface-strong)}
 .tstar{display:inline-flex;align-items:center;font:500 11.5px/1.4 var(--f-body);color:var(--muted-soft);margin-left:2px}
@@ -377,9 +377,9 @@ a.chip{text-decoration:none}a.chip:hover{color:var(--ink);background:var(--surfa
 .rrow .tp{display:inline}
 .rrow.top .no{color:var(--ink)}
 .rrow .rbody{margin-left:-12px;min-width:0;display:flex;flex-direction:column;gap:14px}
-.rrow .rbody>h2+.desc{margin-top:-6px}
+.rrow .rbody>h2+.desc{margin-top:-8px}
 .rrow .added{font:400 12px/1.4 var(--f-body);color:var(--faint);margin-top:-6px}
-.rrow h2{font:500 clamp(14px,1.5vw,16px)/1.3 var(--f-body);color:var(--ink);overflow-wrap:anywhere}
+.rrow h2{font:500 clamp(13px,1.3vw,14px)/1.3 var(--f-body);color:var(--ink);overflow-wrap:anywhere}
 .rrow h2 a{color:inherit;text-decoration:none}
 .rrow h2 a:hover{text-decoration:none}
 .rec{display:inline-flex;align-items:center;vertical-align:middle;height:20px;padding:0 7px;margin-left:8px;border-radius:5px;font:600 11.5px/1 var(--f-body);background:var(--rec-bg);color:var(--rec-fg);--ls:0px;letter-spacing:calc(var(--ls) - .01em)}
