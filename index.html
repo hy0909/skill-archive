@@ -597,15 +597,14 @@ body{position:relative}
 body::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100vh;pointer-events:none;background:radial-gradient(42vw 442px at 92% calc(100% - 88px),var(--hero-glow,transparent) 0%,transparent 70%),#08090a;transition:background .7s}
 :root[data-theme="dark"] body::before{background:radial-gradient(42vw 442px at 92% calc(100% - 88px),var(--hero-glow,transparent) 0%,transparent 70%),#0b0c0e}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body::before{background:radial-gradient(42vw 442px at 92% calc(100% - 88px),var(--hero-glow,transparent) 0%,transparent 70%),#0b0c0e}}
-.hero-in{height:100%;display:flex;flex-direction:row;justify-content:space-between;align-items:flex-end;gap:24px;padding-bottom:78px}
+.hero-in{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding-bottom:42px}
 .hero-slide .tx{min-width:0;max-width:calc(100% - 220px);display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding-left:var(--brand-pad,0px)}
 .hero-slide .ey{font:700 10.5px/1 var(--f-body);--ls:.08em;letter-spacing:calc(var(--ls) - .01em);color:rgba(255,255,255,.6);padding:5px 9px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
 .hero-slide strong{max-width:100%;font:700 clamp(20px,2.1vw,27px)/1.2 var(--f-body);--ls:-.6px;letter-spacing:calc(var(--ls) - .01em);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hero-slide span.sub{max-width:100%;font:400 18px/1.4 var(--f-body);color:rgba(255,255,255,.66);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hero-slide .go{margin:0;flex:none;display:inline-flex;align-items:center;gap:6px;height:46px;padding:0 20px;border-radius:999px;background:#fff;color:#111;font:700 14px/1 var(--f-body);transition:transform .2s}
+.hero-slide .go{margin:24px 0 0 var(--brand-pad,0px);flex:none;display:inline-flex;align-items:center;gap:6px;height:46px;padding:0 20px;border-radius:999px;background:#fff;color:#111;font:700 14px/1 var(--f-body);transition:transform .2s}
 .hero-slide:hover .go{transform:translateY(-2px)}
-.hero-ctl{position:absolute;left:0;right:0;bottom:36px;z-index:2;display:flex;justify-content:flex-start;pointer-events:none}
-.hero-ctl .pg{margin-left:var(--brand-pad,0px)}
+.hero-ctl{position:absolute;left:0;right:0;bottom:55px;z-index:2;display:flex;justify-content:flex-end;pointer-events:none}
 .hero-ctl .pg{pointer-events:auto;display:inline-flex;align-items:center;gap:14px}
 .hero-ctl .num{font:600 12px/1 var(--f-body);--ls:.04em;letter-spacing:calc(var(--ls) - .01em);color:rgba(255,255,255,.45);font-variant-numeric:tabular-nums}
 .hero-ctl .num b{color:#fff;font-weight:700}
@@ -622,7 +621,7 @@ body::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100v
 .hero-ctl .ar svg{width:18px;height:18px}
 .hero-ctl .ar.prev svg{transform:translateX(-1px)}
 .hero-ctl .ar.next svg{transform:translateX(1px)}
-.hero-ctl .bars button{position:relative;width:20px;height:14px;padding:0;border:0;background:none;cursor:pointer}
+.hero-ctl .bars button{position:relative;width:32px;height:14px;padding:0;border:0;background:none;cursor:pointer}
 .hero-ctl .bars button::before,.hero-ctl .bars i{content:"";position:absolute;left:0;top:6px;height:2px;border-radius:2px}
 .hero-ctl .bars button::before{right:0;background:rgba(255,255,255,.22);transition:background .15s}
 .hero-ctl .bars button:hover::before{background:rgba(255,255,255,.4)}
@@ -639,7 +638,7 @@ body::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100v
   .hero-slide strong{font-size:19px;white-space:normal;--ls:-.4px;letter-spacing:calc(var(--ls) - .01em)}
   .pagetitle{font-size:19px;--ls:-.4px;letter-spacing:calc(var(--ls) - .01em)}.pcount{font-size:15px}
   .hero-slide span.sub{font-size:15px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-  .hero-in{padding-bottom:24px}.hero-slide .tx{max-width:100%}.hero-ctl{bottom:30px;top:auto;justify-content:flex-start;padding-left:16px}.hero-in{padding-bottom:74px}.hero-ctl .bars button{width:14px}
+  .hero-in{padding-bottom:24px}.hero-slide .tx{max-width:100%}.hero-ctl{bottom:30px;top:auto;justify-content:flex-start;padding-left:16px}.hero-in{padding-bottom:74px}.hero-ctl .bars button{width:20px}
 }
 @media (prefers-reduced-motion:reduce){.hero-slide{transition:none}}
 
