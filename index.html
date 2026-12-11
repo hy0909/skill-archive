@@ -918,7 +918,7 @@ function render(){
   // 목록 제목은 왼쪽에서 고른 카테고리 이름을 따른다 (전체 / 주제 / 직군)
   $("#list-h").textContent=isRank?"TOP 100":"목록";
   $("#ptitle").textContent=isRank?(sel.id==="all"?"전체":roleName(sel.id)):sel&&sel.type==="topic"?dot(topicOf(sel.id).name):sel&&sel.type==="role"?roleName(sel.id):sel&&sel.type==="lang"?"#"+sel.id:sel&&sel.type==="use"?USES[sel.id].name:"전체";
-  $("#ptitle").insertAdjacentHTML("beforeend",`<span class="pcount" id="pcount"></span>`+(sel&&sel.type==="use"?`<button type="button" class="useclear" id="useclear" aria-label="${USES[sel.id].name} 보기 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>`:""));
+  $("#ptitle").insertAdjacentHTML("beforeend",`<span class="pcount" id="pcount"></span>`+((sel&&sel.type==="use")||(q&&!isRank)?`<button type="button" class="useclear" id="useclear" aria-label="${sel&&sel.type==="use"?USES[sel.id].name+" 보기":"검색"} 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>`:""));
   if(!isRank)lastList=location.hash||"#all";
   $("#vt-list").href="#all";$("#vt-list").setAttribute("aria-current",isRank?"false":"page");$("#vt-rank").setAttribute("aria-current",isRank?"page":"false");
   if(isRank){rankRole=sel.id;renderRank();rankPage(sel.id,sel.sort);return}
@@ -973,6 +973,7 @@ document.addEventListener("click",e=>{const p=e.target.closest(".post");if(!p||e
   if(String(getSelection()).trim())return;const a=p.querySelector("h2 a, .tlead a.nm");if(!a)return;
   if(e.metaKey||e.ctrlKey){window.open(a.href,"_blank","noopener");return}a.click()});
 document.addEventListener("click",e=>{if(!e.target.closest("#useclear"))return;e.preventDefault();
+  if($("#q").value.trim()&&parseHash()?.type!=="use"){$("#q").value="";pin=null;bannerQ=null;render();return}
   if(history.state&&history.state.fromUse)history.back();else{history.pushState({},"","#all");render()}});
 // 태그 … 버튼: 말풍선 열기·닫기, 키워드로 검색
 (()=>{const closeAll=except=>document.querySelectorAll(".tmore[aria-expanded=true]").forEach(b=>{if(b===except)return;b.setAttribute("aria-expanded","false");b.nextElementSibling.hidden=true});
