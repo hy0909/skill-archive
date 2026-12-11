@@ -164,6 +164,7 @@ a.rb:hover{filter:brightness(.96)}
 .pagetitle{font:600 18px/1.2 "Pretendard Variable",Pretendard,var(--f-body);--ls:-.3px;letter-spacing:calc(var(--ls) - .01em);color:color-mix(in srgb,var(--ink) 72%,var(--canvas));margin:0;display:flex;align-items:center}
 .uses{padding-top:48px;padding-bottom:8px}
 body[data-view="rank"] .uses{display:none}
+@media (min-width:901px){.uses{--brand-pad:10px}.uses>*{margin-left:var(--brand-pad)}}
 .uses-hd h2{margin:0;font:700 24px/1.3 var(--f-body);color:var(--ink);--ls:-.3px;letter-spacing:calc(var(--ls) - .01em)}
 .uses-hd p{margin:8px 0 0;font-size:16px;color:var(--muted)}
 .uses-tabs{display:flex;gap:8px;margin-top:22px;overflow-x:auto;scrollbar-width:none}
@@ -172,13 +173,13 @@ body[data-view="rank"] .uses{display:none}
 .uses-tabs button:hover{color:var(--ink);border-color:var(--muted-soft)}
 .uses-tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--canvas)}
 .uses-tabs button:focus-visible,.ucard:focus-visible{outline:2px solid #4752C4;outline-offset:3px}
-.uses-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:24px}
+.uses-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:24px}
 .ucard{display:flex;flex-direction:column;text-decoration:none;color:inherit}
 .uimg{display:block;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:var(--surface-card);border:1px solid var(--hairline-soft,var(--hairline))}
 .uimg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
 .ucard:hover .uimg img{transform:scale(1.03)}
 .ucat{margin-top:16px;font:500 14px/1.4 var(--f-body);color:var(--muted)}
-.uttl{margin-top:6px;font:600 19px/1.4 var(--f-body);color:var(--ink);--ls:-.2px;letter-spacing:calc(var(--ls) - .01em)}
+.uttl{margin-top:6px;font:600 18px/1.4 var(--f-body);color:var(--ink);--ls:-.2px;letter-spacing:calc(var(--ls) - .01em)}
 .ucard:hover .uttl{text-decoration:underline;text-underline-offset:4px}
 .umeta{margin-top:10px;font:500 14px/1.4 var(--f-body);color:var(--muted)}
 @media (max-width:900px){.uses{padding-top:32px}.uses-cards{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;scrollbar-width:none}.uses-cards::-webkit-scrollbar{display:none}.ucard{scroll-snap-align:start}.uses-hd h2{font-size:20px}.uses-hd p{font-size:15px}.uttl{font-size:17px}.uses-tabs button{height:40px}}
@@ -663,7 +664,7 @@ body::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100v
 </section>
 
 <section class="inner uses" id="uses" aria-labelledby="uses-h">
-  <div class="uses-hd"><h2 id="uses-h">무엇을 만들고 싶나요?</h2><p>하는 일에 맞춰 바로 쓸 수 있는 스킬을 골라 두었어요</p></div>
+  <div class="uses-hd"><h2 id="uses-h">무엇을 만들고 싶나요?</h2></div>
   <div class="uses-tabs" role="tablist" aria-label="대상" id="uses-tabs"></div>
   <div class="uses-cards" id="uses-cards"></div>
 </section>
