@@ -374,8 +374,8 @@ body[data-view="rank"] main>.pagehead .pagetitle{display:none}
 @media (max-width:640px){.layout>main{margin-top:12px}main>.pagehead{margin-bottom:8px;row-gap:10px}}
 @media (max-width:900px){#nav-role,#nav-topic{margin-inline:-24px;padding-inline:24px;scroll-padding-inline:24px}#nav-role,#nav-topic,#nav-topic ul{column-gap:4px}#nav-topic{margin-top:-8px}}
 @media (max-width:640px){#nav-role,#nav-topic{margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px}}
-@media (min-width:641px){.tags>.tmorew.only4{display:none!important}.tpop>.p4{display:none!important}}
-@media (max-width:640px){.post .tags>.t4,.rrow .tags>.t4{display:none!important}}
+@media (min-width:641px){.tags>.tmorew.only4,.tags>.dh,.tpop>.pm{display:none!important}}
+@media (max-width:640px){.post .tags>.mh,.rrow .tags>.mh,.tpop>.pd{display:none!important}}
 .fragment{display:flex;align-items:flex-start;gap:5px;background:none;border-radius:0;padding:0;font-size:16px;line-height:1.55;color:var(--muted);max-width:40em}
 .fragment .tip{flex:none;width:14px;height:14px;margin-top:3px;color:var(--muted)}
 .fragment .ft{min-width:0}
@@ -876,12 +876,14 @@ function useHtml(x,role){
 // 태그 줄: 직군 + 분류 + 언어 (영문 키워드는 화면에 안 보이고 검색에만 쓰임). 목록·순위 같이 씀
 function tagsHtml(x,lead=""){const t=topicOf(x.t),lang=langOf(x);
   const all=[...ROLES.filter(r=>x.r[r.id]).map(r=>`<a class="rb ${r.id}" href="#role-${r.id}">${r.name}</a>`),`<a class="chip" href="#topic-${x.t}">${t.name}</a>`,...(x.also||[]).map(id=>`<a class="chip" href="#topic-${id}">${topicOf(id).name}</a>`),...(lang?[`<a class="chip" href="${langHref(lang)}">${esc(lang)}</a>`]:[])];
-  if(all.length<4)return `<div class="tags">${lead}${all.join("")}</div>`;
-  // PC는 4개까지, 휴대폰은 3개까지 보이고 나머지는 말풍선으로
-  const vis=all.slice(0,4).map((s,i)=>i===3?s.replace(/^<a class="/,'<a class="t4 '):s).join("");
-  const rest=all.slice(3).map((s,i)=>i===0?s.replace(/^<a class="/,'<a class="p4 '):s).join("");
-  const kws=(x.tags||[]).map(k=>`<button type="button" class="chip kw" data-kw="${esc(k)}">${esc(kwLabel(k))}</button>`).join("");
-  return `<div class="tags">${lead}${vis}<span class="tmorew${all.length===4?" only4":""}"><button type="button" class="tmore" aria-expanded="false" aria-label="태그 더 보기"><i></i><i></i></button><span class="tpop" role="dialog" aria-label="태그" hidden>${rest}${kws}</span></span></div>`}
+  // PC는 4개까지, 휴대폰은 직군 1개 + 분류 1개만 보이고 나머지는 말풍선으로
+  const nR=ROLES.filter(r=>x.r[r.id]).length,mob=new Set([nR?0:-1,nR<all.length?nR:-1]);
+  if(all.length<=mob.size-(mob.has(-1)?1:0))return `<div class="tags">${lead}${all.join("")}</div>`;
+  const cls=(s,c)=>c?s.replace(/^<a class="/,`<a class="${c} `):s;
+  const vis=all.map((s,i)=>i<4?cls(s,mob.has(i)?"":"mh"):mob.has(i)?cls(s,"dh"):"").join("");
+  const rest=all.map((s,i)=>{const d=i<4,m=mob.has(i);return d&&m?"":cls(s,d?"pm":m?"pd":"")}).join("");
+  const kws=(x.tags||[]).filter(k=>!lang||kwLabel(k).toLowerCase()!==String(lang).toLowerCase()).map(k=>`<button type="button" class="chip kw" data-kw="${esc(k)}">${esc(kwLabel(k))}</button>`).join("");
+  return `<div class="tags">${lead}${vis}<span class="tmorew${all.length<=4?" only4":""}"><button type="button" class="tmore" aria-expanded="false" aria-label="태그 더 보기"><i></i><i></i></button><span class="tpop" role="dialog" aria-label="태그" hidden>${rest}${kws}</span></span></div>`}
 function post(x,role){
   const t=topicOf(x.t);const isRepo=x.kind==="repo",noLink=x.kind==="name";
   const [owner,name]=noLink?["저장소 없음",cap(x.n)]:isRepo?[x.sub?x.n:x.n.split("/")[0],shortName(x)]:[new URL(x.site).hostname.replace(/^www\./,""),cap(x.n)];
