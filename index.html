@@ -718,6 +718,41 @@ body::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100v
 .ucirc[disabled]{opacity:0!important;pointer-events:none}
 .ucirc:focus-visible{outline:2px solid #4752C4;outline-offset:2px}
 @media (max-width:900px){.ucirc{display:none}}
+
+/* 스킬 찾기 검색창: 문장으로 적어도 맞는 스킬을 점수로 골라 미리보기로 보여 준다 */
+.ask{position:relative;margin:0 0 48px var(--brand-pad,0px)}
+.ask-box{display:flex;align-items:center;gap:12px;height:60px;padding:0 16px 0 20px;border-radius:14px;background:var(--paper);border:1.5px solid var(--hairline);cursor:text;transition:border-color .15s,box-shadow .15s}
+.ask-box:focus-within{border-color:var(--ink);box-shadow:0 0 0 4px color-mix(in srgb,var(--ink) 7%,transparent)}
+.ask.open .ask-box{border-color:var(--ink)}
+.ask-box>svg{flex:none;width:22px;height:22px;color:var(--muted)}
+.ask-in{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;padding:0;font:500 17px/1 var(--f-body);color:var(--ink)}
+.ask-in::placeholder{color:var(--faint)}
+.ask-in::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.ask-kbd{flex:none;font:500 12px/1 var(--f-body);color:var(--faint);border:1px solid var(--hairline);border-radius:6px;padding:4px 7px}
+.ask-box:focus-within .ask-kbd{display:none}
+.ask-x{flex:none;display:none;width:28px;height:28px;border:0;border-radius:50%;background:var(--surface-soft);color:var(--muted);cursor:pointer;place-items:center}
+.ask-x svg{width:14px;height:14px}
+.ask.has .ask-x{display:grid}.ask.has .ask-kbd{display:none}
+.ask-pop{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:70;background:var(--paper);border:1px solid var(--hairline);border-radius:14px;box-shadow:0 16px 40px rgba(17,17,17,.14);padding:8px;max-height:min(70vh,560px);overflow:auto;overscroll-behavior:contain}
+.ask-pop[hidden]{display:none}
+.ask-hd{padding:8px 12px 6px;font:500 12px/1.4 var(--f-body);color:var(--muted)}
+.ask-hd b{color:var(--ink);font-weight:600}
+.ask-row{display:flex;align-items:center;gap:14px;padding:10px 12px;border-radius:10px;text-decoration:none;color:inherit}
+.ask-row[aria-selected="true"],.ask-row:hover{background:var(--surface-soft)}
+.ask-row .im{flex:none;width:84px;aspect-ratio:2/1;border-radius:6px;overflow:hidden;background:var(--surface-card)}
+.ask-row .im img{display:block;width:100%;height:100%;object-fit:cover}
+.ask-row .tx{flex:1;min-width:0}
+.ask-row .tx b{display:block;font:600 15px/1.4 var(--f-body);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ask-row .tx>.nm{display:block;margin-top:3px;font:700 12px/1.2 var(--f-body);color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ask-row .st{flex:none;display:inline-flex;align-items:center;gap:3px;font:500 12px/1 var(--f-body);color:var(--muted)}
+.ask-row .st svg{width:12px;height:12px}
+.ask-all{display:flex;align-items:center;gap:6px;width:100%;margin-top:2px;padding:12px;border:0;border-top:1px solid var(--hairline-soft);border-radius:0 0 8px 8px;background:none;font:600 14px/1 var(--f-body);color:var(--ink);cursor:pointer;text-align:left}
+.ask-all:hover,.ask-all[aria-selected="true"]{background:var(--surface-soft)}
+.ask-empty{padding:14px 12px 10px;font:400 14px/1.5 var(--f-body);color:var(--muted)}
+.ask-ex{display:flex;flex-wrap:wrap;gap:6px;padding:4px 12px 10px}
+.ask-ex button{border:0;border-radius:999px;background:var(--surface-soft);padding:7px 12px;font:500 13px/1 var(--f-body);color:var(--body);cursor:pointer}
+.ask-ex button:hover{background:var(--surface-card);color:var(--ink)}
+@media (max-width:640px){.ask{margin-bottom:36px}.ask-box{height:52px;padding:0 12px 0 16px}.ask-in{font-size:16px}.ask-kbd{display:none}.ask-row{gap:12px;padding:10px 8px}.ask-row .im{width:64px}.ask-row .st{display:none}}
 </style>
 </head>
 <body>
@@ -749,6 +784,10 @@ body::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100v
 </section>
 
 <section class="inner uses" id="uses" aria-labelledby="uses-h">
+  <div class="ask" id="ask" role="search">
+    <label class="ask-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="ask-in" id="ask-q" type="search" placeholder="어떤 스킬을 찾으시나요? 예: 상세페이지 잘 만드는 스킬" aria-label="스킬 찾기" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="ask-pop" aria-autocomplete="list"><kbd class="ask-kbd" aria-hidden="true">/</kbd><button type="button" class="ask-x" aria-label="검색어 지우기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></label>
+    <div class="ask-pop" id="ask-pop" role="listbox" aria-label="찾은 스킬" hidden></div>
+  </div>
   <div class="uses-hd"><h2 id="uses-h">추천 스킬</h2></div>
   <div class="uses-bar">
     <div class="uses-tabs" role="tablist" aria-label="목적" id="uses-tabs"></div>
@@ -915,7 +954,8 @@ function post(x,role){
 
 function render(){
   const sel=parseHash();const q=$("#q").value.trim();
-  const base=ITEMS.filter(x=>match(x,q)&&srcOk(x));
+  const smart=!!q&&q!==bannerQ&&!ASK_TAGS.has(q.toLowerCase());const sc=smart?askScores(q):null;
+  const base=ITEMS.filter(x=>(smart?sc.has(x):match(x,q))&&srcOk(x));
   document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.src===src));
   const cur=(t,id)=>sel?(sel.type===t&&sel.id===id):(t==="all");
   const tli=t=>`<li><a href="#topic-${t.id}" aria-current="${cur("topic",t.id)}">${dot(t.name)}</a></li>`;
@@ -948,6 +988,7 @@ function render(){
   const lhref=rid=>tid?`#topic-${tid}`+(rid==="all"?"":"/"+rid):(rid==="all"?"#all":"#role-"+rid);
   $("#bar").innerHTML=barHtml(listSort,segHtml());
   items=sortList(items,listSort);
+  if(smart)items.sort((a,b)=>sc.get(b)-sc.get(a));
   if(pin&&q===pin.q){const i=items.findIndex(x=>ghHref(x)===pin.url);if(i>0)items.unshift(...items.splice(i,1))}
   $("#feed").innerHTML=`<div class="rows">${q?`<p class="qnote">“${esc(q)}” 검색 결과 ${items.length}개</p>`:""}${items.map(x=>post(x,role)).join("")||`<p class="empty">조건에 맞는 항목이 없어요.</p>`}</div>`;
   $("#pcount").textContent=items.length;
@@ -965,6 +1006,116 @@ addEventListener("hashchange",()=>{if(popping)return;render();$("main").scrollTo
 // 오른쪽 사이드 버튼은 같은 주소를 다시 눌러도 맨 위로
 document.addEventListener("click",e=>{if(e.target.closest(".side a[href^='#'],.side button"))setTimeout(()=>{$("main").scrollTo({top:0,behavior:"auto"});scrollTo({top:0,behavior:"auto"})},0)});
 $("#bar").addEventListener("click",e=>{const b=e.target.closest("[data-src]");if(b){src=b.dataset.src;render()}});
+
+// 스킬 찾기: 문장으로 적어도 무료로, 브라우저 안에서 맞는 스킬을 고른다.
+// 1) 군더더기 말과 조사를 걸러 핵심 낱말만 남기고 2) 비슷한 말로 넓힌 뒤 3) 설명·활용 목적·태그·추천 칩에서 맞는 정도를 점수로 매긴다.
+const ASK_TAGS=new Set(ITEMS.flatMap(x=>x.tags||[]).map(t=>String(t).toLowerCase()));
+const ASK_STOP=new Set("스킬 스킬들 스킬을 도구 도구들 툴 추천 추천해 추천해줘 추천좀 찾아 찾아줘 찾기 알려줘 알려 줘 좀 잘 더 하는 해주는 해 주는 할 수 있는 있는 쓸 만한 위한 같은 관련 방법 쉽게 빨리 좋은 괜찮은 최고 무료 오픈소스 것 거 게 걸 뭐 뭐가 어떤 무슨 있어 있나 있을까 없나 해줘 하고 싶어 싶은 싶다 원해 필요해 필요한 만드는 만들어 만들 만드는데 만들어주는 만들어 주는 만들기 하기 쓰는 쓰기 돕는 도와주는 다듬기 다듬는 다듬어 정리 정리해 정리하는 자동 자동으로 지우는 지우기 없애는 파일 읽기 읽는 바꾸는 고치는 찾는 보는 화면 ai 에이전트 agent skill skills tool tools for the a an to with of and".split(" "));
+const ASK_SUF=["에서는","으로는","에서","으로","하는","해주는","하기","하게","되는","이랑","에게","한테","을","를","이","가","은","는","에","로","와","과","랑","의","도","만","용"];
+const ASK_SYN=[
+ ["상세페이지","상세 페이지","상세","상품 페이지","제품 페이지","쇼핑몰","커머스","ecommerce","e-commerce","detail","product page"],
+ ["랜딩 페이지","랜딩","랜딩페이지","landing","홈페이지","첫 화면","히어로","hero"],
+ ["전환","전환율","cro","conversion","가입","구매"],
+ ["문구","카피","카피라이팅","copywriting","copy","헤드라인","글귀"],
+ ["글쓰기","글","작성","writing","윤문","문장","블로그","humanizer"],
+ ["번역","translate","translation","i18n","다국어","현지화"],
+ ["ppt","pptx","발표","슬라이드","slides","장표","프레젠테이션","presentation","deck"],
+ ["문서","docx","워드","word","pdf","보고서","report"],
+ ["회의록","회의 내용","meeting","미팅","녹취","transcript"],
+ ["폰트","글꼴","서체","font","typography","타이포"],
+ ["아이콘","icon","icons","svg"],
+ ["로고","logo","브랜드","brand","브랜딩"],
+ ["이미지","사진","그림","image","photo","생성","일러스트","illustration","썸네일"],
+ ["배경 제거","배경 지우기","배경 지우는","배경 없애기","배경 지우","배경 제거하기","누끼","rembg","background removal","remove background"],
+ ["영상","동영상","video","릴스","쇼츠","유튜브","youtube","remotion","영상 편집"],
+ ["움짤","애니메이션","animation","모션","motion","lottie","gif"],
+ ["디자인","design","ui","ux","시안","figma","피그마"],
+ ["디자인 시스템","design system","토큰","token","컴포넌트","component"],
+ ["색","색상","컬러","color","palette","팔레트","그라데이션","gradient"],
+ ["qa","테스트","test","testing","점검","검수","e2e","playwright","버그","bug"],
+ ["코드 리뷰","리뷰","review","검토","code review"],
+ ["최적화","성능","performance","용량","경량화","리팩터링","refactor","simplify"],
+ ["보안","security","취약점","해킹","secret","비밀키"],
+ ["자동화","automation","workflow","워크플로","n8n","zapier","반복"],
+ ["리서치","조사","research","자료","논문","paper","arxiv","딥리서치","deep research"],
+ ["데이터","data","분석","analytics","차트","chart","대시보드","dashboard","시각화","sql","통계","지표"],
+ ["a/b","ab","ab 테스트","실험","experiment","가설"],
+ ["기획","기획서","prd","요구사항","spec","명세","스펙","로드맵","우선순위"],
+ ["마케팅","marketing","광고","seo","검색 노출","sns","소셜","홍보","캠페인"],
+ ["사내","사내 ai","work os","work-os","slack","슬랙","노션","notion","jira","지라","협업","그룹웨어"],
+ ["메모리","기억","memory","위키","wiki","rag","지식","knowledge","검색 증강"],
+ ["한국","한국어","korean","카톡","카카오","hwp","hwpx","한글 파일","공공","법령","korea"],
+ ["게임","game","유니티","unity","godot","언리얼"],
+ ["모바일","앱","app","ios","android","안드로이드","아이폰"],
+ ["웹","웹사이트","website","web","프론트","frontend","react","next"],
+ ["클론","복제","clone","베끼기","크롤링","crawl","scrape","스크랩"],
+ ["매장","가게","자영업","사장","소상공인","오프라인","전단지","메뉴판"],
+ ["음성","voice","tts","음악","music","오디오","audio","자막"],
+ ["조언","멘토","토론","advisor","council","페르소나","persona"]
+];
+const askNorm=s=>String(s||"").toLowerCase().replace(/[“”"'`·,.!?()\[\]{}:;]/g," ").replace(/\s+/g," ").trim();
+const askStem=w=>{if(ASK_STOP.has(w))return "";for(const s of ASK_SUF){if(w.length>s.length+1&&w.endsWith(s)){const b=w.slice(0,-s.length);return ASK_STOP.has(b)?"":b}}return w};
+function askConcepts(q){const t=askNorm(q);if(!t)return [];
+  // 비슷한 말 묶음에 든 여러 낱말 표현(예: "상세 페이지")을 먼저 찾는다
+  const out=[],used=new Set();let rest=" "+t+" ";
+  ASK_SYN.forEach((g,gi)=>{for(const term of g){if(term.includes(" ")&&rest.includes(" "+term+" ")){out.push({w:term,terms:g});used.add(gi);rest=rest.replace(" "+term+" "," ");break}}});
+  let words=rest.trim().split(" ").filter(Boolean);
+  let kept=words.map(askStem).filter(w=>w&&w.length>=1&&!(w.length===1&&/[a-z0-9]/.test(w)===false&&!/[가-힣]/.test(w)));
+  if(!kept.length&&!out.length)kept=words.filter(w=>w.length>=2);
+  kept.forEach(w=>{const gi=ASK_SYN.findIndex(g=>g.some(term=>term===w||(!term.includes(" ")&&term.length>=2&&w.length>term.length&&w.includes(term))));
+    if(gi>=0){if(used.has(gi))return;used.add(gi);out.push({w,terms:[w,...ASK_SYN[gi]]})}else out.push({w,terms:[w]})});
+  return out}
+const askHay=new Map();
+const askPurp=new Map();
+PURPOSES.forEach(p=>p.items.forEach(([k,title])=>{const a=askPurp.get(k)||[];a.push(p.name,title);askPurp.set(k,a)}));
+Object.values(USES).forEach(u=>(u.keys||[]).forEach(k=>{const a=askPurp.get(k)||[];a.push(u.name);askPurp.set(k,a)}));
+function askFields(x){let f=askHay.get(x);if(f)return f;const key=x.sub?x.n+"#"+x.sub:x.n;
+  f=[[askNorm(x.n.replace(/[\/_-]/g," ")+" "+(x.sub||"").replace(/[_-]/g," ")),5],[askNorm(x.d),5],[askNorm((askPurp.get(key)||[]).join(" ")),4],
+     [askNorm((x.tags||[]).map(t=>t+" "+String(t).replace(/[-_]/g," ")).join(" ")),4],[askNorm(Object.values(x.r||{}).join(" ")),3],
+     [askNorm([x.t,...(x.also||[])].map(id=>topicOf(id)?.name||"").join(" ")),3],[askNorm(x.note||""),1]];
+  askHay.set(x,f);return f}
+const askHit=(hay,term)=>/^[a-z0-9][a-z0-9 +#./-]*$/.test(term)&&term.length<=3?new RegExp("(^|[^a-z0-9])"+term.replace(/[.+#/-]/g,"\\$&")+"($|[^a-z0-9])").test(hay):hay.includes(term);
+function askScores(q){const cs=askConcepts(q),res=new Map();if(!cs.length)return res;
+  const tmp=[];let maxHits=0;
+  ITEMS.forEach(x=>{const f=askFields(x);let score=0,hits=0;
+    cs.forEach(c=>{let best=0;c.terms.forEach((term,ti)=>{const tw=ti===0?1:.8;f.forEach(([hay,w])=>{if(w*tw>best&&askHit(hay,term))best=w*tw})});if(best){score+=best;hits++}});
+    if(hits){tmp.push([x,score,hits]);if(hits>maxHits)maxHits=hits}});
+  const need=cs.length>=3?Math.max(1,maxHits-1):maxHits;
+  tmp.forEach(([x,score,hits])=>{if(hits<need)return;res.set(x,score*(hits/cs.length)+Math.log10((x.s||0)+1)*.3+(x.rec?.5:0))});
+  return res}
+(()=>{const box=document.getElementById("ask");if(!box)return;const inp=box.querySelector(".ask-in"),pop=box.querySelector(".ask-pop"),clr=box.querySelector(".ask-x");
+  const EX=["상세페이지 잘 만드는 스킬","랜딩 페이지 문구 다듬기","회의록 자동 정리","PPT 만들기","앱 화면 QA","폰트 만들기"];
+  let sel=-1,rows=[],timer=0;
+  const close=()=>{pop.hidden=true;box.classList.remove("open");inp.setAttribute("aria-expanded","false");inp.removeAttribute("aria-activedescendant");sel=-1};
+  const mark=()=>{pop.querySelectorAll("[data-i]").forEach(el=>el.setAttribute("aria-selected",String(+el.dataset.i===sel)));const cur=pop.querySelector(`[data-i="${sel}"]`);if(cur){inp.setAttribute("aria-activedescendant",cur.id);cur.scrollIntoView({block:"nearest"})}else inp.removeAttribute("aria-activedescendant")};
+  const exHtml=()=>`<div class="ask-ex">${EX.map(e=>`<button type="button" data-ex="${esc(e)}">${esc(e)}</button>`).join("")}</div>`;
+  const draw=()=>{const q=inp.value.trim();box.classList.toggle("has",!!q);
+    if(!q){pop.innerHTML=`<div class="ask-hd">이렇게 찾아 보세요</div>${exHtml()}`;rows=[];sel=-1;open();return}
+    const sc=askScores(q);rows=[...sc.keys()].sort((a,b)=>sc.get(b)-sc.get(a));sel=-1;
+    if(!rows.length){pop.innerHTML=`<p class="ask-empty">맞는 스킬을 찾지 못했어요. 하고 싶은 일을 다른 말로 적어 보세요.</p>${exHtml()}`;open();return}
+    const top=rows.slice(0,5);
+    pop.innerHTML=`<div class="ask-hd"><b>“${esc(q)}”</b>와 맞는 스킬 ${rows.length}개</div>`+top.map((x,i)=>{const href=x.kind==="repo"?ghHref(x):(x.site||"#");const nm=x.kind==="repo"?shortName(x):cap(x.n);
+      return `<a class="ask-row" role="option" id="ask-o${i}" data-i="${i}" aria-selected="false" href="${href}" target="_blank" rel="noopener"><span class="im">${x.thumb?`<img src="${x.thumb}" alt="" loading="lazy" decoding="async">`:""}</span><span class="tx"><b>${esc(x.d)}</b><span class="nm">${esc(nm)}</span></span>${x.kind==="repo"&&x.s!=null?`<span class="st">${STAR}${fmt(x.s)}</span>`:""}</a>`}).join("")+
+      `<button type="button" class="ask-all" role="option" id="ask-o${top.length}" data-i="${top.length}" aria-selected="false" data-all>${rows.length}개 모두 보기 <span aria-hidden="true">→</span></button>`;
+    open()};
+  const open=()=>{pop.hidden=false;box.classList.add("open");inp.setAttribute("aria-expanded","true")};
+  const showAll=()=>{const q=inp.value.trim();if(!q)return;close();inp.blur();
+    if(typeof resetDefaults==="function")resetDefaults();pin=null;bannerQ=null;$("#q").value=q;
+    if(location.hash&&location.hash!=="#all")history.pushState({},"","#all");render();
+    const ph=$(".pagehead"),nav=$(".topnav");if(ph)scrollTo({top:ph.getBoundingClientRect().top+scrollY-(nav?nav.offsetHeight:0)-16,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})};
+  inp.addEventListener("input",()=>{clearTimeout(timer);timer=setTimeout(draw,90)});
+  inp.addEventListener("focus",draw);
+  inp.addEventListener("keydown",e=>{const n=pop.querySelectorAll("[data-i]").length;
+    if(e.key==="ArrowDown"&&n){e.preventDefault();if(pop.hidden)draw();sel=(sel+1)%n;mark()}
+    else if(e.key==="ArrowUp"&&n){e.preventDefault();sel=sel<=0?n-1:sel-1;mark()}
+    else if(e.key==="Enter"){e.preventDefault();const cur=pop.querySelector(`[data-i="${sel}"]`);if(cur&&!cur.hasAttribute("data-all")){window.open(cur.href,"_blank","noopener")}else showAll()}
+    else if(e.key==="Escape"){if(!pop.hidden){e.preventDefault();close()}else if(inp.value){inp.value="";box.classList.remove("has")}}});
+  pop.addEventListener("mousedown",e=>{if(e.target.closest("button"))e.preventDefault()});
+  pop.addEventListener("click",e=>{const ex=e.target.closest("[data-ex]");if(ex){inp.value=ex.dataset.ex;draw();inp.focus();return}if(e.target.closest("[data-all]"))showAll()});
+  clr.addEventListener("click",()=>{inp.value="";draw();inp.focus()});
+  document.addEventListener("pointerdown",e=>{if(!box.contains(e.target))close()});
+  document.addEventListener("keydown",e=>{if(e.key==="/"&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||"")&&!document.activeElement?.isContentEditable){e.preventDefault();inp.focus()}});
+})();
 // 목적별 추천 스킬: 목적 칩을 고르면 스킬 12개, 화살표로 4개씩 넘김
 (()=>{const tabs=document.getElementById("uses-tabs"),cards=document.getElementById("uses-cards"),prev=document.getElementById("uses-prev"),next=document.getElementById("uses-next");if(!tabs)return;
   const byKey=new Map(ITEMS.map(x=>[x.sub?x.n+"#"+x.sub:x.n,x]));
