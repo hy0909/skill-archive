@@ -25,7 +25,7 @@ const ROLES=[
 ];
 const ITEMS=[
   {n:"code-yeongyu/oh-my-openagent",t:"sk",s:71433,l:"TypeScript",site:"https://omo.dev",
-   d:"여러 에이전트를 묶어 큰 작업을 나눠 맡기는 OpenCode 확장",
+   d:"작업을 여러 에이전트에 나눠 맡기고 결과까지 검증하는 코딩 에이전트",
    tags:["agent-harness","opencode","multi-agent"],
    r:{dev:"큰 기능을 여러 작업으로 나눠 병렬로 개발하기"}},
   {n:"Yeachan-Heo/oh-my-claudecode",t:"sk",s:41292,l:"TypeScript",site:"https://oh-my-claudecode.dev",
