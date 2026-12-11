@@ -396,6 +396,11 @@ a.chip{text-decoration:none}a.chip:hover{color:var(--ink);background:var(--surfa
 .post .tags>*+*::before,.rrow .tags>*+*::before{content:"·";margin:0 5px;color:color-mix(in srgb,var(--faint) 60%,var(--canvas))}
 .post .tags a:hover,.rrow .tags a:hover{color:var(--ink);--rb-fg:var(--ink);background:none;transform:none}
 .tags>.tmorew::before{content:none!important}
+/* 목록: 스킬명을 태그 줄 맨 앞에, 태그와 같은 모양에 두 단계 굵게 */
+.post .tags .tlead{display:inline-flex;align-items:center;gap:6px}
+.post .tags .tlead .nm{font:700 13px/1 var(--f-body);color:var(--faint);text-decoration:none}
+.post .tags .tlead a.nm:hover{color:var(--ink)}
+.post .tags .tlead .rec,.post .tags .tlead .top{transform:none}
 .tmorew{position:relative;display:inline-flex;margin-left:8px}
 .tmore{display:inline-flex;align-items:center;justify-content:center;gap:2.5px;height:20px;min-width:24px;padding:0 7px;border:0;border-radius:6px;background:var(--surface-card);color:var(--muted);cursor:pointer;transition:background .15s,color .15s}
 .tmore i{display:block;width:2px;height:2px;border-radius:50%;background:currentColor}
@@ -868,14 +873,14 @@ function useHtml(x,role){
   // 활용 목적은 한 줄만 (직군 순서상 첫 번째)
   const r=ROLES.find(r=>x.r[r.id]);return r?fragBox(esc(x.r[r.id])):""}
 // 태그 줄: 직군 + 분류 + 언어 (영문 키워드는 화면에 안 보이고 검색에만 쓰임). 목록·순위 같이 씀
-function tagsHtml(x){const t=topicOf(x.t),lang=langOf(x);
+function tagsHtml(x,lead=""){const t=topicOf(x.t),lang=langOf(x);
   const all=[...ROLES.filter(r=>x.r[r.id]).map(r=>`<a class="rb ${r.id}" href="#role-${r.id}">${r.name}</a>`),`<a class="chip" href="#topic-${x.t}">${t.name}</a>`,...(x.also||[]).map(id=>`<a class="chip" href="#topic-${id}">${topicOf(id).name}</a>`),...(lang?[`<a class="chip" href="${langHref(lang)}">${esc(lang)}</a>`]:[])];
-  if(all.length<4)return `<div class="tags">${all.join("")}</div>`;
+  if(all.length<4)return `<div class="tags">${lead}${all.join("")}</div>`;
   // PC는 4개까지, 휴대폰은 3개까지 보이고 나머지는 말풍선으로
   const vis=all.slice(0,4).map((s,i)=>i===3?s.replace(/^<a class="/,'<a class="t4 '):s).join("");
   const rest=all.slice(3).map((s,i)=>i===0?s.replace(/^<a class="/,'<a class="p4 '):s).join("");
   const kws=(x.tags||[]).map(k=>`<button type="button" class="chip kw" data-kw="${esc(k)}">${esc(kwLabel(k))}</button>`).join("");
-  return `<div class="tags">${vis}<span class="tmorew${all.length===4?" only4":""}"><button type="button" class="tmore" aria-expanded="false" aria-label="태그 더 보기"><i></i><i></i></button><span class="tpop" role="dialog" aria-label="태그" hidden>${rest}${kws}</span></span></div>`}
+  return `<div class="tags">${lead}${vis}<span class="tmorew${all.length===4?" only4":""}"><button type="button" class="tmore" aria-expanded="false" aria-label="태그 더 보기"><i></i><i></i></button><span class="tpop" role="dialog" aria-label="태그" hidden>${rest}${kws}</span></span></div>`}
 function post(x,role){
   const t=topicOf(x.t);const isRepo=x.kind==="repo",noLink=x.kind==="name";
   const [owner,name]=noLink?["저장소 없음",cap(x.n)]:isRepo?[x.sub?x.n:x.n.split("/")[0],shortName(x)]:[new URL(x.site).hostname.replace(/^www\./,""),cap(x.n)];
@@ -886,9 +891,8 @@ function post(x,role){
 
   return `<article class="post">
     <div class="body">
-      <div><h2>${noLink?esc(name):`<a href="${href}" target="_blank" rel="noopener">${esc(name)}</a>`}${recB(x)}</h2></div>
       <p class="desc">${esc(x.d)}</p>${frag}${noteHtml(x)}
-      ${tagsHtml(x)}
+      ${tagsHtml(x,`<span class="tlead">${noLink?`<span class="nm">${esc(name)}</span>`:`<a class="nm" href="${href}" target="_blank" rel="noopener">${esc(name)}</a>`}${recB(x)}</span>`)}
     </div>
     ${thumbHtml(x,href,isRepo?"GitHub":"사이트",name)}
   </article>`;
@@ -966,7 +970,7 @@ $("#bar").addEventListener("click",e=>{const b=e.target.closest("[data-src]");if
   cards.addEventListener("scrollend",()=>{pg=Math.round(cards.scrollLeft/step());sync()});addEventListener("resize",()=>{cards.style.scrollBehavior="auto";cards.scrollLeft=pg*step();cards.style.scrollBehavior=""});
   draw()})();
 document.addEventListener("click",e=>{const p=e.target.closest(".post");if(!p||e.button!==0||e.target.closest("a,button,.tpop,.tmorew"))return;
-  if(String(getSelection()).trim())return;const a=p.querySelector("h2 a");if(!a)return;
+  if(String(getSelection()).trim())return;const a=p.querySelector("h2 a, .tlead a.nm");if(!a)return;
   if(e.metaKey||e.ctrlKey){window.open(a.href,"_blank","noopener");return}a.click()});
 document.addEventListener("click",e=>{if(!e.target.closest("#useclear"))return;e.preventDefault();
   if(history.state&&history.state.fromUse)history.back();else{history.pushState({},"","#all");render()}});
