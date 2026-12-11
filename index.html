@@ -285,7 +285,7 @@ a.rb:hover{filter:brightness(.96)}
 .post .meta .sep{color:var(--hairline)}
 .post .meta .code{font-family:var(--f-code);font-weight:400}
 .post .meta .star{color:var(--muted-soft)}
-.post h2{font-family:var(--f-body);font-weight:500;font-size:clamp(16px,1.7vw,18px);line-height:1.3;--ls:0px;letter-spacing:calc(var(--ls) - .01em);overflow-wrap:anywhere}
+.post h2{font-family:var(--f-body);font-weight:500;font-size:clamp(14px,1.5vw,16px);line-height:1.3;--ls:0px;letter-spacing:calc(var(--ls) - .01em);overflow-wrap:anywhere}
 .post h2 a{color:inherit;text-decoration:none}
 /* 글 어디를 눌러도 스킬 링크로 간다. 마우스를 올리면 밑선 안쪽에 바탕이 깔린다(밑선은 직선 그대로) */
 .post h2 a::after{content:"";position:absolute;inset:0;z-index:1}
@@ -297,8 +297,8 @@ a.rb:hover{filter:brightness(.96)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--frag-hover:#222326}}
 .post .owner{font:400 13px/1.4 var(--f-code);color:var(--faint);margin-top:4px;overflow-wrap:anywhere}
 .post .body{grid-column:1;grid-row:1;align-self:center;min-width:0;display:flex;flex-direction:column;gap:14px}
-.post .desc,.rrow .desc{margin:0;font-size:20px;line-height:1.45;color:color-mix(in srgb,var(--body) 86%,var(--canvas));max-width:40em}
-.post .desc,.rrow .desc{font-weight:800}
+.post .desc,.rrow .desc{margin:0;font-size:20px;line-height:1.45;color:var(--ink);max-width:40em}
+.post .desc,.rrow .desc{font-weight:700}
 @media (max-width:640px){.post,.rrow{padding-top:21px;padding-bottom:21px}}
 @media (max-width:640px){.post .desc,.rrow .desc{font-size:19px}.post .fragment,.rrow .fragment{font-size:14px}.post .note,.rrow .note{display:none}}
 @media (max-width:640px){.layout>main{margin-top:12px}main>.pagehead{margin-bottom:8px;row-gap:10px}}
@@ -379,7 +379,7 @@ a.chip{text-decoration:none}a.chip:hover{color:var(--ink);background:var(--surfa
 .rrow .rbody{margin-left:-12px;min-width:0;display:flex;flex-direction:column;gap:14px}
 .rrow .rbody>h2+.desc{margin-top:-6px}
 .rrow .added{font:400 12px/1.4 var(--f-body);color:var(--faint);margin-top:-6px}
-.rrow h2{font:500 clamp(16px,1.7vw,18px)/1.3 var(--f-body);color:var(--ink);overflow-wrap:anywhere}
+.rrow h2{font:500 clamp(14px,1.5vw,16px)/1.3 var(--f-body);color:var(--ink);overflow-wrap:anywhere}
 .rrow h2 a{color:inherit;text-decoration:none}
 .rrow h2 a:hover{text-decoration:none}
 .rec{display:inline-flex;align-items:center;vertical-align:middle;height:20px;padding:0 7px;margin-left:8px;border-radius:5px;font:600 11.5px/1 var(--f-body);background:var(--rec-bg);color:var(--rec-fg);--ls:0px;letter-spacing:calc(var(--ls) - .01em)}
@@ -634,7 +634,7 @@ body::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100v
 
 <section class="hero" id="hero" aria-roledescription="슬라이드 배너" aria-label="소개">
     <a class="hero-slide on" href="#all" data-q="설계" data-pin="https://github.com/mattpocock/skills" style="--glow:rgba(99,102,241,.6)"><span class="inner hero-in"><span class="tx"><strong>이 설계대로 바로 개발해도 될까?</strong><span class="sub">개발 전에 빠진 요구사항을 짚어 주는 grill-me의 질문</span></span><span class="go">바로가기</span></span></a>
-    <a class="hero-slide" href="#all" data-q="anti-slop" data-pin="https://github.com/pbakaus/impeccable" style="--glow:rgba(236,72,153,.55)"><span class="inner hero-in"><span class="tx"><strong>홈페이지에서 AI가 만든 티 빼기</strong><span class="sub">보라색 그라데이션, 똑같은 카드 배치처럼 뻔한 화면을 찾아 고쳐 주는 디자인 스킬</span></span><span class="go">바로가기</span></span></a>
+    <a class="hero-slide" href="#all" data-q="ui-design" data-pin="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" style="--glow:rgba(236,72,153,.55)"><span class="inner hero-in"><span class="tx"><strong>디자이너가 만든 서비스처럼 보이게</strong><span class="sub">서비스 성격에 맞는 글꼴, 색, 아이콘을 골라 주는 UI UX Pro Max와 디자인 스킬</span></span><span class="go">바로가기</span></span></a>
     <a class="hero-slide" href="#all" data-q="PRD" data-pin="https://github.com/alirezarezvani/claude-skills/tree/main/product-team" style="--glow:rgba(16,185,129,.5)"><span class="inner hero-in"><span class="tx"><strong>다음 출시의 범위, 어디까지 잡을까?</strong><span class="sub">기능별 RICE 점수와 우선순위를 담은 기획서 초안</span></span><span class="go">바로가기</span></span></a>
     <a class="hero-slide" href="#all" data-q="랜딩" data-pin="https://github.com/coreyhaines31/marketingskills/tree/main/skills/copywriting" style="--glow:rgba(249,115,22,.5)"><span class="inner hero-in"><span class="tx"><strong>랜딩 페이지, 첫 화면에서 써 볼 이유가 보이게</strong><span class="sub">헤드라인부터 버튼 문구까지 고객이 쓰는 말로 다시 써 주는 카피 스킬과 참고 사이트</span></span><span class="go">바로가기</span></span></a>
     <a class="hero-slide" href="#rank" style="--glow:rgba(245,179,1,.5)"><span class="inner hero-in"><span class="tx"><strong>어떤 스킬에 스타가 가장 많이 달렸을까?</strong><span class="sub">아카이브에 담긴 GitHub 저장소의 스타 순위 TOP 100</span></span><span class="go">바로가기</span></span></a>
