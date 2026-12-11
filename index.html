@@ -219,7 +219,7 @@ body[data-view="rank"] main>.pagehead .pagetitle{display:none}
 }
 .ucard .uimg .th-star{right:7px;top:7px}
 @media (max-width:640px){.ucard .uimg .th-star{right:4px;top:4px}}
-.uimg{position:relative;display:block;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:var(--surface-card);border:1px solid var(--hairline-soft,var(--hairline))}
+.uimg{position:relative;display:block;aspect-ratio:2/1;border-radius:16px;overflow:hidden;background:var(--surface-card);border:1px solid var(--hairline-soft,var(--hairline))}
 .uimg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
 .ucard:hover .uimg img{transform:scale(1.03)}
 .ucat{margin-top:8px;font:700 13px/1 var(--f-body);color:var(--faint)}
@@ -321,7 +321,7 @@ body[data-view="rank"] main>.pagehead .pagetitle{display:none}
 .viewtabs i{width:1px;height:.9em;font-size:clamp(28px,3.4vw,40px);background:var(--hairline)}
 .feedhead p{margin:0;font-size:17px;color:var(--muted);max-width:36em}
 .post{position:relative;z-index:0;padding:26px 0 26px 4px;border-bottom:0;display:grid;grid-template-columns:minmax(0,1fr) 208px;gap:8px 32px}
-.thumb{grid-column:2;grid-row:1;width:208px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--surface-card);position:relative;align-self:center}
+.thumb{grid-column:2;grid-row:1;width:208px;aspect-ratio:2/1;border-radius:12px;overflow:hidden;background:var(--surface-card);position:relative;align-self:center}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .thumb .th-ic{display:none}
 .thumb.noimg{display:flex;align-items:center;justify-content:center;background:var(--ic-fg,#888)}
@@ -433,8 +433,7 @@ a.chip{text-decoration:none}a.chip:hover{color:var(--ink);background:var(--surfa
 .rankbar .ranktabs::-webkit-scrollbar{display:none}
 .rankbar .ranktabs a{flex:none}
 .rankbar .sortsel{margin-top:0}
-#feed .rows{position:relative}.qnote{position:absolute;left:0;top:-30px;margin:0;font:500 14px/1.4 var(--f-body);color:var(--muted)}
-@media (max-width:900px){.qnote{position:static;margin:0 0 4px}}
+#feed .rows{position:relative}.qnote{margin:0 0 8px;font:500 14px/1.4 var(--f-body);color:var(--muted)}
 .sortseg{display:inline-flex;padding:3px;border-radius:999px;background:var(--surface-soft);gap:2px}
 .sortseg a{display:inline-flex;align-items:center;height:30px;padding:0 14px;border-radius:999px;font:600 13.5px/1 var(--f-body);color:var(--muted);text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}
 .sortseg a:hover{color:var(--ink)}
@@ -521,7 +520,7 @@ footer small{display:block;margin-top:12px;font-size:13px;color:var(--on-dark-so
 .sk-post{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:32px;padding:32px 0;border-bottom:1px solid var(--hairline)}
 .sk-post>div{display:flex;flex-direction:column;gap:12px}
 .sk.w40{width:40%;height:24px}.sk.w70{width:70%;height:16px}.sk.w55{width:55%;height:16px}.sk.tall{height:30px}.sk.w30{width:30%;height:18px}
-.sk.th{aspect-ratio:16/9;border-radius:12px}
+.sk.th{aspect-ratio:2/1;border-radius:12px}
 @media (max-width:1200px){.sk-post{grid-template-columns:minmax(0,1fr) 200px}}
 @media (max-width:640px){.sk-post{grid-template-columns:minmax(0,1fr) 112px;gap:16px}}
 /* 썸네일 그림이 오는 동안 같은 회색 반짝임 */
@@ -729,7 +728,7 @@ body::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100v
 <div class="menu-dim" id="menu-dim" aria-hidden="true"></div>
 
 <section class="hero" id="hero" aria-roledescription="슬라이드 배너" aria-label="소개">
-    <a class="hero-slide on" href="#all" data-q="설계" data-pin="https://github.com/mattpocock/skills" style="--glow:rgba(99,102,241,.6)"><span class="inner hero-in"><span class="tx"><strong>만들고 나서 다시 고치지 않으려면</strong><span class="sub">개발 전에 요구사항을 다시 묻는 스킬</span></span><span class="go">바로가기</span></span></a>
+    <a class="hero-slide on" href="#all" data-q="code-optimize" data-pin="https://github.com/vercel-labs/agent-skills" style="--glow:rgba(99,102,241,.6)"><span class="inner hero-in"><span class="tx"><strong>개발자처럼 코드 다듬기</strong><span class="sub">성능과 용량을 함께 챙기는 최적화 스킬</span></span><span class="go">바로가기</span></span></a>
     <a class="hero-slide" href="#all" data-q="ui-design" data-pin="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" style="--glow:rgba(236,72,153,.55)"><span class="inner hero-in"><span class="tx"><strong>디자이너가 만든 서비스처럼 보이게</strong><span class="sub">화면에 남은 AI 흔적을 지우는 스킬</span></span><span class="go">바로가기</span></span></a>
     <a class="hero-slide" href="#all" data-q="PRD" data-pin="https://github.com/alirezarezvani/claude-skills/tree/main/product-team" style="--glow:rgba(16,185,129,.5)"><span class="inner hero-in"><span class="tx"><strong>다음 출시 범위, 어디까지 잡을까?</strong><span class="sub">기능별 RICE 점수와 우선순위를 담은 초안 제작 스킬</span></span><span class="go">바로가기</span></span></a>
     <a class="hero-slide" href="#all" data-q="랜딩" data-pin="https://github.com/coreyhaines31/marketingskills/tree/main/skills/copywriting" style="--glow:rgba(249,115,22,.5)"><span class="inner hero-in"><span class="tx"><strong>랜딩 페이지 문구, AI에게 맡기기</strong><span class="sub">고객의 언어로 메인 문구를 다듬는 스킬</span></span><span class="go">바로가기</span></span></a>
@@ -768,7 +767,7 @@ body::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100v
 </div></footer>
 
 
-<script src="data.js?v=20261211w"></script>
+<script src="data.js?v=20261211x"></script>
 <script>
 const $=s=>document.querySelector(s);
 const fmt=n=>n>=1000?(n/1000).toFixed(n>=100000?0:1).replace(/\.0$/,"")+"k":String(n);
