@@ -152,6 +152,9 @@ a.rb:hover{filter:brightness(.96)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rb.all{--rb-bg:#262a31;--rb-fg:#e5e7eb}}
 .rrow .no.n3{margin-left:-12px}
 .en{letter-spacing:0}
+/* 글자를 끌어 선택할 때 항목끼리 섞이지 않게: 썸네일 위 장식은 선택에서 빼고, 링크 글자도 끌면 선택되게 */
+.thumb,.th-star,.tmore,.rrow .meter,.rrow .no{-webkit-user-select:none;user-select:none}
+.post h2 a,.rrow h2 a,.ucard,.ucard img,.thumb img,.tags a,.chip{-webkit-user-drag:none}
 .rb.L.all{padding:0 12px}
 #nav-all:empty{display:none}
 /* 스타 순위 */
@@ -170,10 +173,11 @@ a.rb:hover{filter:brightness(.96)}
 .pcount:empty{display:none}
 .pagetitle{font:500 18px/1.2 "Pretendard Variable",Pretendard,var(--f-body);--ls:-.3px;letter-spacing:calc(var(--ls) - .01em);color:color-mix(in srgb,var(--ink) 72%,var(--canvas));margin:0;display:flex;align-items:center}
 .uses{padding-top:48px;padding-bottom:8px}
-body[data-view="rank"] .uses,body[data-view="rank"] .listhd{display:none}
+body[data-view="rank"] .uses{display:none}
+body[data-view="rank"] .listhd{padding-top:48px}
 .listhd{padding-top:68px}
-body:not([data-view="rank"]) .listhd+.layout{padding-top:0;margin-top:-24px}
-@media (max-width:900px){body:not([data-view="rank"]) .listhd+.layout{margin-top:0}}
+.listhd+.layout{padding-top:0;margin-top:-24px}
+@media (max-width:900px){.listhd+.layout{margin-top:0}}
 @media (min-width:901px){.uses,.listhd{--brand-pad:10px}.uses>*,.listhd>*{margin-left:var(--brand-pad)}}
 .uses-hd h2{margin:0;font:700 24px/1.3 var(--f-body);color:var(--ink);--ls:-.3px;letter-spacing:calc(var(--ls) - .01em)}
 .uses-hd p{margin:8px 0 0;font-size:16px;color:var(--muted)}
@@ -191,6 +195,9 @@ body:not([data-view="rank"]) .listhd+.layout{padding-top:0;margin-top:-24px}
 .uimg{display:block;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:var(--surface-card);border:1px solid var(--hairline-soft,var(--hairline))}
 .uimg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
 .ucard:hover .uimg img{transform:scale(1.03)}
+.ucard .ucat{order:0;margin-top:0}
+.ucard .uttl{order:1;flex:1 0 auto}
+.ucard .uimg{order:2;margin-top:14px}
 .ucat{margin-top:17px;font:500 14px/1.4 var(--f-body);color:var(--muted)}
 .uttl{margin-top:4px;font:600 18px/1.4 var(--f-body);color:var(--ink);--ls:-.2px;letter-spacing:calc(var(--ls) - .01em)}
 .umeta{margin-top:10px;font:500 14px/1.4 var(--f-body);color:var(--muted)}
@@ -325,7 +332,8 @@ body:not([data-view="rank"]) .listhd+.layout{padding-top:0;margin-top:-24px}
 .post h2{color:color-mix(in srgb,var(--muted) 82%,var(--canvas))}
 .post .fragment{color:color-mix(in srgb,var(--ink) 72%,var(--canvas))}
 /* 글 어디를 눌러도 스킬 링크로 간다. 마우스를 올리면 밑선 안쪽에 바탕이 깔린다(밑선은 직선 그대로) */
-.post h2 a::after{content:"";position:absolute;inset:0;z-index:1}
+.post{cursor:pointer}
+.post .desc,.post .fragment,.post .note,.post h2{cursor:text}
 .post::before{content:"";position:absolute;inset:4px -24px 5px -20px;z-index:-1;border-radius:14px;background:transparent;transition:background .15s}
 .post:hover::before{background:var(--surface-soft)}
 @media (max-width:640px){.post::before{inset:4px -12px 5px -12px}}
@@ -809,7 +817,7 @@ function rankPage(role,sort){
   const rows=list.slice(usePod?3:0).map((x,i)=>{const t=topicOf(x.t);const no=i+(usePod?4:1);
     return `<div class="rrow"><span class="no${no>=100?" n3":""}">${no}</span><div class="rbody"><h2><a href="${ghHref(x)}" target="_blank" rel="noopener">${esc(shortName(x))}</a>${recB(x)}</h2><p class="desc">${esc(x.d)}</p>${useHtml(x,role)}${noteHtml(x)}${tagsHtml(x)}${(sort==="new"||sort==="old")&&x.added?`<span class="added">${fmtDate(x.added)}</span>`:""}</div><div class="meter"><span class="st">${STAR}${fmt(x.s)}</span><div class="bar"><i style="width:${Math.max(2,Math.round(x.s/top*100))}%"></i></div></div></div>`}).join("");
   $("#feed").innerHTML=(usePod?`<div class="podium">${pod}</div>`:"")+`<div class="rows">${rows||`<p class="empty">조건에 맞는 항목이 없어요.</p>`}</div>`;
-  $("#pcount").textContent="";
+  $("#pcount").textContent=list.length;
 }
 
 // 언어 태그: 언어가 없거나 "웹"인 웹사이트 항목은 "웹사이트"로 묶는다
@@ -850,12 +858,12 @@ function post(x,role){
   const frag=useHtml(x,role);
 
   return `<article class="post">
-    ${thumbHtml(x,href,isRepo?"GitHub":"사이트",name)}
     <div class="body">
       <div><h2>${noLink?esc(name):`<a href="${href}" target="_blank" rel="noopener">${esc(name)}</a>`}${recB(x)}</h2></div>
       <p class="desc">${esc(x.d)}</p>${frag}${noteHtml(x)}
       ${tagsHtml(x)}
     </div>
+    ${thumbHtml(x,href,isRepo?"GitHub":"사이트",name)}
   </article>`;
 }
 
@@ -877,7 +885,8 @@ function render(){
   if(document.body.dataset.view&&document.body.dataset.view!==(isRank?"rank":"list")){const sd=$(".layout>.side");if(sd)sd.scrollTop=0}
   document.body.dataset.view=isRank?"rank":"list";
   // 목록 제목은 왼쪽에서 고른 카테고리 이름을 따른다 (전체 / 주제 / 직군)
-  $("#ptitle").textContent=isRank?"TOP 100":sel&&sel.type==="topic"?dot(topicOf(sel.id).name):sel&&sel.type==="role"?roleName(sel.id):sel&&sel.type==="lang"?"#"+sel.id:sel&&sel.type==="use"?USES[sel.id].name:"전체";
+  $("#list-h").textContent=isRank?"TOP 100":"목록";
+  $("#ptitle").textContent=isRank?(sel.id==="all"?"전체":roleName(sel.id)):sel&&sel.type==="topic"?dot(topicOf(sel.id).name):sel&&sel.type==="role"?roleName(sel.id):sel&&sel.type==="lang"?"#"+sel.id:sel&&sel.type==="use"?USES[sel.id].name:"전체";
   $("#ptitle").insertAdjacentHTML("beforeend",`<span class="pcount" id="pcount"></span>`+(sel&&sel.type==="use"?`<button type="button" class="useclear" id="useclear" aria-label="${USES[sel.id].name} 보기 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>`:""));
   if(!isRank)lastList=location.hash||"#all";
   $("#vt-list").href="#all";$("#vt-list").setAttribute("aria-current",isRank?"false":"page");$("#vt-rank").setAttribute("aria-current",isRank?"page":"false");
@@ -922,6 +931,9 @@ $("#bar").addEventListener("click",e=>{const b=e.target.closest("[data-src]");if
     history.replaceState(Object.assign({},history.state,{y:scrollY}),"");history.pushState({fromUse:true},"","#use-"+a.dataset.u);render();document.querySelector(".layout>.side")?.scrollTo({top:0});
     const ph=$(".pagehead"),nav=$(".topnav");if(ph)scrollTo({top:ph.getBoundingClientRect().top+scrollY-(nav?nav.offsetHeight:0)-16,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
   draw()})();
+document.addEventListener("click",e=>{const p=e.target.closest(".post");if(!p||e.button!==0||e.target.closest("a,button,.tpop,.tmorew"))return;
+  if(String(getSelection()).trim())return;const a=p.querySelector("h2 a");if(!a)return;
+  if(e.metaKey||e.ctrlKey){window.open(a.href,"_blank","noopener");return}a.click()});
 document.addEventListener("click",e=>{if(!e.target.closest("#useclear"))return;e.preventDefault();
   if(history.state&&history.state.fromUse)history.back();else{history.pushState({},"","#all");render()}});
 // 태그 … 버튼: 말풍선 열기·닫기, 키워드로 검색
