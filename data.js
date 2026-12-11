@@ -7,7 +7,7 @@ const TOPICS=[
   {id:"pl",code:"PL",name:"기획 스킬",desc:"PRD 작성과 제품 결정을 돕는 스킬"},
   {id:"gm",code:"GM",name:"모바일 게임 스킬",desc:"모바일 게임을 만들고 출시할 때 쓰는 스킬"},
   {id:"gp",code:"GP",name:"PC 게임 스킬",desc:"게임 엔진 에디터를 에이전트로 다루는 스킬"},
-  {id:"ic",code:"IC",name:"아이콘·로고",desc:"아이콘과 로고를 만들고 SVG를 정리하는 도구"},
+  {id:"ic",code:"IC",name:"로고·아이콘",desc:"로고와 아이콘을 만들고 SVG를 정리하는 도구"},
   {id:"kr",code:"KR",name:"한국 스킬",desc:"한국 서비스와 한국어 문서를 다루는 스킬"},
   {id:"ds",code:"DS",name:"디자인 시스템·규격",desc:"사람과 에이전트가 같이 읽는 디자인 규칙"},
   {id:"ft",code:"FT",name:"폰트",desc:"프리텐다드와 파생 한글 서체"},
