@@ -354,6 +354,18 @@ a.chip{text-decoration:none}a.chip:hover{color:var(--ink);background:var(--surfa
 .post .tags,.rrow .tags{gap:0}
 .post .tags>*+*::before,.rrow .tags>*+*::before{content:"·";margin:0 5px;color:color-mix(in srgb,var(--faint) 60%,var(--canvas))}
 .post .tags a:hover,.rrow .tags a:hover{color:var(--ink);--rb-fg:var(--ink);background:none;transform:none}
+.tags>.tmorew::before{content:none!important}
+.tmorew{position:relative;display:inline-flex;margin-left:8px}
+.tmore{display:inline-flex;align-items:center;justify-content:center;height:20px;min-width:26px;padding:0 7px 3px;border:0;border-radius:6px;background:var(--surface-card);color:var(--muted);font:700 12px/1 var(--f-body);cursor:pointer;transition:background .15s,color .15s}
+.tmore:hover,.tmore[aria-expanded="true"]{background:var(--surface-strong);color:var(--ink)}
+.tmore:focus-visible{outline:2px solid #4752C4;outline-offset:2px}
+.tpop{position:absolute;left:-10px;top:calc(100% + 10px);z-index:20;display:flex;flex-wrap:wrap;gap:6px;width:max-content;max-width:min(300px,calc(100vw - 24px));padding:12px;border-radius:12px;background:var(--canvas);border:1px solid var(--hairline);box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.tpop[hidden]{display:none}
+.tpop::before{content:"";position:absolute;left:var(--ax,18px);top:-6px;width:10px;height:10px;background:var(--canvas);border-left:1px solid var(--hairline);border-top:1px solid var(--hairline);transform:rotate(45deg)}
+.post .tags .tpop>*,.rrow .tags .tpop>*{display:inline-flex;align-items:center;height:26px;padding:0 10px;border:0;border-radius:6px;background:var(--surface-card);color:var(--body);--rb-fg:var(--body);font:500 12.5px/1 var(--f-body);text-decoration:none;white-space:nowrap;cursor:pointer}
+.post .tags .tpop>*::before,.rrow .tags .tpop>*::before{content:none!important}
+.post .tags .tpop>*:hover,.rrow .tags .tpop>*:hover{background:var(--surface-strong);color:var(--ink);--rb-fg:var(--ink)}
+.tpop>*:focus-visible{outline:2px solid #4752C4;outline-offset:1px}
 .rb.L{flex:0 1 auto;min-width:0;gap:6px;height:32px;padding:0 11px 0 8px;border-radius:8px;font-size:15px}
 .rb.L .ri{width:20px;height:20px}
 .ri{width:18px;height:18px;flex:none;display:inline-flex}
@@ -800,7 +812,10 @@ function useHtml(x,role){
   const r=ROLES.find(r=>x.r[r.id]);return r?fragBox(esc(x.r[r.id])):""}
 // 태그 줄: 직군 + 분류 + 언어 (영문 키워드는 화면에 안 보이고 검색에만 쓰임). 목록·순위 같이 씀
 function tagsHtml(x){const t=topicOf(x.t),lang=langOf(x);
-  return `<div class="tags">${ROLES.filter(r=>x.r[r.id]).map(r=>`<a class="rb ${r.id}" href="#role-${r.id}">${r.name}</a>`).join("")}<a class="chip" href="#topic-${x.t}">${t.name}</a>${(x.also||[]).map(id=>`<a class="chip" href="#topic-${id}">${topicOf(id).name}</a>`).join("")}${lang?`<a class="chip" href="${langHref(lang)}">${esc(lang)}</a>`:""}</div>`}
+  const all=[...ROLES.filter(r=>x.r[r.id]).map(r=>`<a class="rb ${r.id}" href="#role-${r.id}">${r.name}</a>`),`<a class="chip" href="#topic-${x.t}">${t.name}</a>`,...(x.also||[]).map(id=>`<a class="chip" href="#topic-${id}">${topicOf(id).name}</a>`),...(lang?[`<a class="chip" href="${langHref(lang)}">${esc(lang)}</a>`]:[])];
+  if(all.length<4)return `<div class="tags">${all.join("")}</div>`;
+  const kws=(x.tags||[]).map(k=>`<button type="button" class="chip kw" data-kw="${esc(k)}">#${esc(k)}</button>`).join("");
+  return `<div class="tags">${all.slice(0,3).join("")}<span class="tmorew"><button type="button" class="tmore" aria-expanded="false" aria-label="태그 더 보기">…</button><span class="tpop" role="dialog" aria-label="태그" hidden>${all.slice(3).join("")}${kws}</span></span></div>`}
 function post(x,role){
   const t=topicOf(x.t);const isRepo=x.kind==="repo",noLink=x.kind==="name";
   const [owner,name]=noLink?["저장소 없음",cap(x.n)]:isRepo?[x.sub?x.n:x.n.split("/")[0],shortName(x)]:[new URL(x.site).hostname.replace(/^www\./,""),cap(x.n)];
@@ -884,6 +899,17 @@ $("#bar").addEventListener("click",e=>{const b=e.target.closest("[data-src]");if
   draw()})();
 document.addEventListener("click",e=>{if(!e.target.closest("#useclear"))return;e.preventDefault();
   if(history.state&&history.state.fromUse)history.back();else{history.pushState({},"","#all");render()}});
+// 태그 … 버튼: 말풍선 열기·닫기, 키워드로 검색
+(()=>{const closeAll=except=>document.querySelectorAll(".tmore[aria-expanded=true]").forEach(b=>{if(b===except)return;b.setAttribute("aria-expanded","false");b.nextElementSibling.hidden=true});
+  document.addEventListener("click",e=>{
+    const m=e.target.closest(".tmore");
+    if(m){e.preventDefault();e.stopPropagation();const open=m.getAttribute("aria-expanded")!=="true";closeAll(m);m.setAttribute("aria-expanded",String(open));const pop=m.nextElementSibling;pop.hidden=!open;
+      if(open){pop.style.left="";pop.style.setProperty("--ax","18px");const pr=pop.getBoundingClientRect(),vw=document.documentElement.clientWidth,over=pr.right-(vw-12);if(over>0){const sh=Math.min(over,pr.left-12);pop.style.left=(-10-sh)+"px";pop.style.setProperty("--ax",(18+sh)+"px")}}return}
+    const k=e.target.closest("[data-kw]");
+    if(k){e.preventDefault();closeAll();resetDefaults();$("#q").value=k.dataset.kw;history.pushState({},"","#all");render();
+      const ph=$(".pagehead"),nav=$(".topnav");if(ph)scrollTo({top:ph.getBoundingClientRect().top+scrollY-(nav?nav.offsetHeight:0)-16,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});return}
+    if(!e.target.closest(".tpop"))closeAll()});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"){const o=document.querySelector(".tmore[aria-expanded=true]");closeAll();o&&o.focus()}})})();
 function resetDefaults(){src="all";pin=null;const q=$("#q");if(q)q.value="";listSort=DEF_SORT;try{sessionStorage.removeItem("listSort")}catch(_){}}
 document.querySelectorAll("#vt-list,#vt-rank,.topnav .wordmark").forEach(a=>a.addEventListener("click",()=>{resetDefaults();const to=a.id==="vt-rank"?"#rank":"#all";if(location.hash===to)render();document.querySelector(".layout>.side")?.scrollTo({top:0})}));
 $("#q").addEventListener("input",()=>{pin=null;bannerQ=null;if(parseHash()?.type==="rank")location.hash="#all";render()});
