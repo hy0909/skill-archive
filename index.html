@@ -165,7 +165,7 @@ a.rb:hover{filter:brightness(.96)}
 .pagehead{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;margin:0 0 20px}
 .headctl{display:flex;align-items:center;gap:10px;flex:none}
 @media (max-width:640px){.pagehead{flex-wrap:wrap;row-gap:14px}.headctl{width:100%;justify-content:space-between}}
-.post .desc+.fragment,.rrow .desc+.fragment{margin-top:-13px}
+.post .desc+.fragment,.rrow .desc+.fragment{margin-top:-11px}
 .post .fragment+.tags,.rrow .fragment+.tags{margin-top:3px}
 .post .body>div:first-child+.desc{margin-top:-6px}
 .rank{--rk:var(--ink);padding:14px 12px 6px;border-radius:14px;border:1px solid var(--hairline);background:var(--canvas)}
@@ -285,7 +285,7 @@ a.rb:hover{filter:brightness(.96)}
 .post .meta .sep{color:var(--hairline)}
 .post .meta .code{font-family:var(--f-code);font-weight:400}
 .post .meta .star{color:var(--muted-soft)}
-.post h2{font-family:var(--f-body);font-weight:800;font-size:clamp(19px,2vw,21px);line-height:1.3;--ls:0px;letter-spacing:calc(var(--ls) - .01em);overflow-wrap:anywhere}
+.post h2{font-family:var(--f-body);font-weight:500;font-size:clamp(16px,1.7vw,18px);line-height:1.3;--ls:0px;letter-spacing:calc(var(--ls) - .01em);overflow-wrap:anywhere}
 .post h2 a{color:inherit;text-decoration:none}
 /* 글 어디를 눌러도 스킬 링크로 간다. 마우스를 올리면 밑선 안쪽에 바탕이 깔린다(밑선은 직선 그대로) */
 .post h2 a::after{content:"";position:absolute;inset:0;z-index:1}
@@ -297,10 +297,10 @@ a.rb:hover{filter:brightness(.96)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--frag-hover:#222326}}
 .post .owner{font:400 13px/1.4 var(--f-code);color:var(--faint);margin-top:4px;overflow-wrap:anywhere}
 .post .body{grid-column:1;grid-row:1;align-self:center;min-width:0;display:flex;flex-direction:column;gap:14px}
-.post .desc,.rrow .desc{margin:0;font-size:16px;line-height:1.45;color:color-mix(in srgb,var(--body) 86%,var(--canvas));max-width:40em}
-.post .desc,.rrow .desc{font-weight:600}
+.post .desc,.rrow .desc{margin:0;font-size:20px;line-height:1.45;color:color-mix(in srgb,var(--body) 86%,var(--canvas));max-width:40em}
+.post .desc,.rrow .desc{font-weight:800}
 @media (max-width:640px){.post,.rrow{padding-top:21px;padding-bottom:21px}}
-@media (max-width:640px){.post .desc,.rrow .desc{font-size:15px}.post .fragment,.rrow .fragment{font-size:14px}.post .note,.rrow .note{display:none}}
+@media (max-width:640px){.post .desc,.rrow .desc{font-size:19px}.post .fragment,.rrow .fragment{font-size:14px}.post .note,.rrow .note{display:none}}
 @media (max-width:640px){.layout>main{margin-top:12px}main>.pagehead{margin-bottom:8px;row-gap:10px}}
 @media (max-width:900px){#nav-role,#nav-topic{margin-inline:-24px;padding-inline:24px;scroll-padding-inline:24px}#nav-role,#nav-topic,#nav-topic ul{column-gap:4px}#nav-topic{margin-top:-8px}}
 @media (max-width:640px){#nav-role,#nav-topic{margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px}}
@@ -379,7 +379,7 @@ a.chip{text-decoration:none}a.chip:hover{color:var(--ink);background:var(--surfa
 .rrow .rbody{margin-left:-12px;min-width:0;display:flex;flex-direction:column;gap:14px}
 .rrow .rbody>h2+.desc{margin-top:-6px}
 .rrow .added{font:400 12px/1.4 var(--f-body);color:var(--faint);margin-top:-6px}
-.rrow h2{font:800 clamp(19px,2vw,21px)/1.3 var(--f-body);color:var(--ink);overflow-wrap:anywhere}
+.rrow h2{font:500 clamp(16px,1.7vw,18px)/1.3 var(--f-body);color:var(--ink);overflow-wrap:anywhere}
 .rrow h2 a{color:inherit;text-decoration:none}
 .rrow h2 a:hover{text-decoration:none}
 .rec{display:inline-flex;align-items:center;vertical-align:middle;height:20px;padding:0 7px;margin-left:8px;border-radius:5px;font:600 11.5px/1 var(--f-body);background:var(--rec-bg);color:var(--rec-fg);--ls:0px;letter-spacing:calc(var(--ls) - .01em)}
@@ -563,6 +563,18 @@ body::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100v
 .hero-ctl .num{font:600 12px/1 var(--f-body);--ls:.04em;letter-spacing:calc(var(--ls) - .01em);color:rgba(255,255,255,.45);font-variant-numeric:tabular-nums}
 .hero-ctl .num b{color:#fff;font-weight:700}
 .hero-ctl .bars{display:flex;gap:6px}
+.hero-ctl .arrows{display:none}
+@media (hover:hover) and (min-width:901px){
+  .hero-ctl .arrows{display:flex;gap:8px;margin-left:6px;opacity:0;transform:translateX(-4px);transition:opacity .2s ease,transform .2s ease}
+  .hero:hover .hero-ctl .arrows,.hero-ctl .arrows:focus-within{opacity:1;transform:none}
+}
+.hero-ctl .ar{display:grid;place-items:center;width:36px;height:36px;padding:0;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .15s,border-color .15s}
+.hero-ctl .ar:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.32)}
+.hero-ctl .ar:active{background:rgba(255,255,255,.22)}
+.hero-ctl .ar:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.hero-ctl .ar svg{width:18px;height:18px}
+.hero-ctl .ar.prev svg{transform:translateX(-1px)}
+.hero-ctl .ar.next svg{transform:translateX(1px)}
 .hero-ctl .bars button{position:relative;width:32px;height:14px;padding:0;border:0;background:none;cursor:pointer}
 .hero-ctl .bars button::before,.hero-ctl .bars i{content:"";position:absolute;left:0;top:6px;height:2px;border-radius:2px}
 .hero-ctl .bars button::before{right:0;background:rgba(255,255,255,.22);transition:background .15s}
@@ -622,9 +634,9 @@ body::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100v
 
 <section class="hero" id="hero" aria-roledescription="슬라이드 배너" aria-label="소개">
     <a class="hero-slide on" href="#all" data-q="설계" data-pin="https://github.com/mattpocock/skills" style="--glow:rgba(99,102,241,.6)"><span class="inner hero-in"><span class="tx"><strong>이 설계대로 바로 개발해도 될까?</strong><span class="sub">개발 전에 빠진 요구사항을 짚어 주는 grill-me의 질문</span></span><span class="go">바로가기</span></span></a>
-    <a class="hero-slide" href="#all" data-q="폰트" data-pin="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" style="--glow:rgba(236,72,153,.55)"><span class="inner hero-in"><span class="tx"><strong>우리 서비스엔 어떤 색과 글꼴이 어울릴까?</strong><span class="sub">첫 시안에 어울리는 UI UX Pro Max의 색상·글꼴 조합</span></span><span class="go">바로가기</span></span></a>
+    <a class="hero-slide" href="#all" data-q="anti-slop" data-pin="https://github.com/pbakaus/impeccable" style="--glow:rgba(236,72,153,.55)"><span class="inner hero-in"><span class="tx"><strong>홈페이지에서 AI가 만든 티 빼기</strong><span class="sub">보라색 그라데이션, 똑같은 카드 배치처럼 뻔한 화면을 찾아 고쳐 주는 디자인 스킬</span></span><span class="go">바로가기</span></span></a>
     <a class="hero-slide" href="#all" data-q="PRD" data-pin="https://github.com/alirezarezvani/claude-skills/tree/main/product-team" style="--glow:rgba(16,185,129,.5)"><span class="inner hero-in"><span class="tx"><strong>다음 출시의 범위, 어디까지 잡을까?</strong><span class="sub">기능별 RICE 점수와 우선순위를 담은 기획서 초안</span></span><span class="go">바로가기</span></span></a>
-    <a class="hero-slide" href="#all" data-q="문구" data-pin="https://github.com/coreyhaines31/marketingskills/tree/main/skills/copywriting" style="--glow:rgba(249,115,22,.5)"><span class="inner hero-in"><span class="tx"><strong>첫 문장만 읽어도 쓸 이유가 보이게</strong><span class="sub">제품의 장점을 고객의 언어로 풀어낸 랜딩 페이지 헤드라인</span></span><span class="go">바로가기</span></span></a>
+    <a class="hero-slide" href="#all" data-q="랜딩" data-pin="https://github.com/coreyhaines31/marketingskills/tree/main/skills/copywriting" style="--glow:rgba(249,115,22,.5)"><span class="inner hero-in"><span class="tx"><strong>랜딩 페이지, 첫 화면에서 써 볼 이유가 보이게</strong><span class="sub">헤드라인부터 버튼 문구까지 고객이 쓰는 말로 다시 써 주는 카피 스킬과 참고 사이트</span></span><span class="go">바로가기</span></span></a>
     <a class="hero-slide" href="#rank" style="--glow:rgba(245,179,1,.5)"><span class="inner hero-in"><span class="tx"><strong>어떤 스킬에 스타가 가장 많이 달렸을까?</strong><span class="sub">아카이브에 담긴 GitHub 저장소의 스타 순위 TOP 100</span></span><span class="go">바로가기</span></span></a>
     <div class="inner hero-ctl" id="hero-ctl"></div>
 </section>
@@ -865,7 +877,7 @@ render();
 (()=>{const box=document.getElementById("hero");if(!box)return;
   const sl=[...box.querySelectorAll(".hero-slide")],ctl=document.getElementById("hero-ctl"),N=sl.length,pad=n=>String(n).padStart(2,"0");
   box.querySelectorAll(".hero-n").forEach(b=>b.textContent=ITEMS.length);
-  ctl.innerHTML=`<div class="pg"><span class="num"><b id="hero-i">01</b> / ${pad(N)}</span><div class="bars">${sl.map((_,k)=>`<button type="button" aria-label="${k+1}번째 배너"><i></i></button>`).join("")}</div></div>`;
+  ctl.innerHTML=`<div class="pg"><span class="num"><b id="hero-i">01</b> / ${pad(N)}</span><div class="bars">${sl.map((_,k)=>`<button type="button" aria-label="${k+1}번째 배너"><i></i></button>`).join("")}</div><div class="arrows"><button type="button" class="ar prev" aria-label="이전 배너"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" class="ar next" aria-label="다음 배너"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></div>`;
   const bars=[...ctl.querySelectorAll(".bars button")];let i=0;
   const show=k=>{i=(k+N)%N;document.documentElement.style.setProperty("--hero-glow",sl[i].style.getPropertyValue("--glow")||"transparent");sl.forEach((e,n)=>{e.classList.toggle("on",n===i);e.tabIndex=n===i?0:-1;e.setAttribute("aria-hidden",n!==i)});
     bars.forEach((b,n)=>{b.classList.remove("on");b.setAttribute("aria-current",n===i)});void ctl.offsetWidth;bars[i].classList.add("on");
@@ -887,6 +899,8 @@ render();
   box.addEventListener("pointerup",end);box.addEventListener("pointercancel",end);
   box.addEventListener("click",e=>{if(moved){e.preventDefault();e.stopImmediatePropagation();moved=false}},true);
   bars.forEach((b,n)=>b.addEventListener("click",()=>sl.forEach(e=>e.classList.remove("in-l","in-r"))));
+  ctl.querySelector(".ar.prev").addEventListener("click",e=>{e.preventDefault();go(i-1,-1)});
+  ctl.querySelector(".ar.next").addEventListener("click",e=>{e.preventDefault();go(i+1,1)});
   show(0);
 })();
 
