@@ -74,6 +74,8 @@ h1,h2,h3{font-family:var(--f-display);font-weight:600;color:var(--ink);margin:0;
 .topnav .seg{width:300px}
 .topnav .navtools{justify-self:end;width:100%;max-width:340px}
 .navtools{display:flex;align-items:center;gap:8px;flex:0 1 340px;min-width:0}
+/* 위쪽 「이름, 설명, 태그로 찾기」 검색창은 숨김 — 가운데 큰 검색창만 쓴다 */
+.navtools{justify-content:flex-end}
 .navtools .field{flex:1;min-width:0;height:38px}
 .navtools .field input{width:100%}
 .themebtn{flex:none;width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--hairline);border-radius:8px;background:var(--canvas);color:var(--muted-soft);cursor:pointer;transition:color .15s,background .15s}
@@ -87,8 +89,9 @@ h1,h2,h3{font-family:var(--f-display);font-weight:600;color:var(--ink);margin:0;
 .wordmark{font-family:"Syne",var(--f-display);font-weight:700;font-size:21px;--ls:-.4px;letter-spacing:calc(var(--ls) - .01em);color:var(--ink);text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
 .logo-mark{width:20px;height:20px;flex:none;transition:transform .25s}
 .logo-mark{overflow:visible}.logo-mark rect{transform-box:fill-box}
-@keyframes logodrop{0%{transform:translateY(0);opacity:1}25%{transform:translateY(0);opacity:0}26%{transform:translateY(-14px);opacity:0}70%{transform:translateY(1.5px);opacity:1}84%{transform:translateY(-1px)}100%{transform:translateY(0);opacity:1}}
-.wordmark:hover .logo-mark rect{animation:logodrop .7s cubic-bezier(.3,.7,.4,1) both}
+/* 로고에 마우스를 올려 두는 동안 계속 반복(한 번 떨어진 뒤 잠깐 쉬었다가 다시) */
+@keyframes logodrop{0%{transform:translateY(0);opacity:1}13.5%{transform:translateY(0);opacity:0}14%{transform:translateY(-14px);opacity:0}38%{transform:translateY(1.5px);opacity:1}45%{transform:translateY(-1px)}54%,100%{transform:translateY(0);opacity:1}}
+.wordmark:hover .logo-mark rect{animation:logodrop 1.3s cubic-bezier(.3,.7,.4,1) infinite both}
 .wordmark:hover .logo-mark rect:nth-of-type(1){animation-delay:.18s}
 @media (prefers-reduced-motion:reduce){.wordmark:hover .logo-mark rect{animation:none}}
 @media (max-width:640px){.logo-mark{width:18px;height:18px}.wordmark{gap:7px}}
@@ -763,6 +766,47 @@ body::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100v
 .post.rk .added{font:400 12px/1.4 var(--f-body);color:var(--faint);margin-top:-6px}
 @media (max-width:1200px){.post.rk{grid-template-columns:40px 144px minmax(0,1fr);gap:8px 20px}.post.rk>.thumb{width:144px}}
 @media (max-width:640px){.post.rk{grid-template-columns:30px 96px minmax(0,1fr);gap:8px 12px}.post.rk>.thumb{display:block;width:96px;border-radius:8px}.post.rk>.no{font-size:22px}.post.rk>.no.n3{font-size:18px}}
+
+/* 10안: 검색 중심 첫 화면 + 배너는 작은 카드 */
+.hero.hero-ask{height:auto;overflow:visible;z-index:5;cursor:auto;touch-action:auto;user-select:auto;-webkit-user-select:auto;padding:calc(var(--nav-h,65px) + 72px) 0 60px;text-align:center}
+.hero-ask::before{content:"";position:absolute;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(46% 120% at 50% -25%,rgba(99,102,241,.5) 0%,transparent 70%),radial-gradient(30% 80% at 85% 120%,rgba(236,72,153,.28) 0%,transparent 70%)}
+.hq{max-width:860px}
+.hq-t{margin:0 0 30px;font:700 clamp(28px,3.4vw,42px)/1.2 var(--f-body);--ls:-.8px;letter-spacing:calc(var(--ls) - .01em);color:#fff}
+.hq-s{margin:12px 0 30px;font:400 17px/1.5 var(--f-body);color:rgba(255,255,255,.66)}
+.hq-s b{color:#fff;font-weight:600}
+.hero-ask .ask{margin:0;text-align:left}
+.hero-ask .ask-box{height:62px;border-color:transparent;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.hero-ask .ask-box:focus-within,.hero-ask .ask.open .ask-box{border-color:transparent;box-shadow:0 0 0 4px rgba(255,255,255,.22),0 10px 30px rgba(0,0,0,.25)}
+:root[data-theme="dark"] .hero-ask .ask-box{border-color:rgba(255,255,255,.16)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero-ask .ask-box{border-color:rgba(255,255,255,.16)}}
+/* 첫 화면 검색창은 테마와 상관없이 다크 모드 모양으로 */
+.hero-ask .ask-box{background:#0b0b0b;border-color:rgba(255,255,255,.16)}
+.hero-ask .ask-box>svg{color:#9ca3af}
+.hero-ask .ask-in{color:#f5f5f5}
+.hero-ask .ask-in::placeholder{color:#6b6f76}
+.hero-ask .ask-kbd{color:#6b6f76;border-color:#262626}
+.hero-ask .ask-x{color:#9ca3af;background:#1a1a1a}
+.hq-ex{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hq-ex button{border:0;border-radius:999px;background:rgba(255,255,255,.1);padding:8px 14px;font:500 13px/1 var(--f-body);color:rgba(255,255,255,.82);cursor:pointer;transition:background .15s}
+.hq-ex button:hover{background:rgba(255,255,255,.18);color:#fff}
+.bcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:56px}
+.bcard{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;min-height:136px;padding:22px;border-radius:16px;background:#0e0f12;color:#fff;text-decoration:none;overflow:hidden;isolation:isolate;transition:transform .2s}
+.bcard::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(75% 130% at 100% -10%,var(--glow) 0%,transparent 70%)}
+.bcard:hover{transform:translateY(-2px)}
+.bcard:focus-visible{outline:2px solid #4752C4;outline-offset:2px}
+.bcard strong{font:700 18px/1.35 var(--f-body);--ls:-.3px;letter-spacing:calc(var(--ls) - .01em)}
+.bcard .sub{font:400 14px/1.45 var(--f-body);color:rgba(255,255,255,.66)}
+.bcard .go{position:absolute;top:18px;right:18px;font:600 12px/1 var(--f-body);color:rgba(255,255,255,.75);padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.1)}
+/* 배너 카드: 연한 바탕 + 어두운 글씨. 카드마다 원래 강조색(--glow)을 옅게 깔아 톤을 맞춤 */
+.bcard{background:color-mix(in srgb,var(--glow) 16%,#fbfbfc);color:#16181d;box-shadow:none;border:0}
+.bcard::before{background:radial-gradient(70% 120% at 100% -10%,color-mix(in srgb,var(--glow) 55%,transparent) 0%,transparent 70%)}
+.bcard .sub{color:#5b6170}
+.bcard .go{color:#2a2e37;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px rgba(17,24,39,.07)}
+.bcard:hover{box-shadow:none}
+/* 높이는 내용만큼, 위아래 여백 같게 */
+.bcard{min-height:0;justify-content:center;padding:22px 24px}
+@media (max-width:900px){.bcards{grid-template-columns:repeat(2,minmax(0,1fr))}.hero.hero-ask{padding:calc(var(--nav-h,57px) + 44px) 0 40px}}
+@media (max-width:640px){.bcards{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-left:calc(-1 * var(--gx-l));margin-right:calc(-1 * var(--gx-r));padding:0 var(--gx-r) 0 var(--gx-l);scroll-padding-inline:var(--gx-l);margin-bottom:40px}.bcards::-webkit-scrollbar{display:none}.bcard{scroll-snap-align:start;min-height:120px}.hq-s{font-size:15px;margin-bottom:22px}}
 </style>
 </head>
 <body>
@@ -770,7 +814,7 @@ body::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100v
   <div class="brand"><a class="wordmark" href="#all" aria-label="Skill Archive 처음으로"><svg class="logo-mark" viewBox="7.5 7.5 17 17" aria-hidden="true"><rect x="11" y="9.9" width="13" height="4.6" rx="2.3" fill="#fff"/><rect x="8" y="17.3" width="13" height="4.6" rx="2.3" fill="#fff"/></svg>Skill Archive</a></div><nav class="mainnav" aria-label="보기"><a href="#all" id="vt-list">홈</a><a href="#rank" id="vt-rank">TOP 100</a></nav>
   <button type="button" class="menubtn" id="menubtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mmenu"><svg class="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <div class="navtools">
-    <label class="field">
+    <label class="field" hidden style="display:none">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="q" type="search" placeholder="이름, 설명, 태그로 찾기" aria-label="검색">
     </label>
@@ -783,20 +827,25 @@ body::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100v
 </div><div class="mmenu" id="mmenu"></div></nav>
 <div class="menu-dim" id="menu-dim" aria-hidden="true"></div>
 
-<section class="hero" id="hero" aria-roledescription="슬라이드 배너" aria-label="소개">
-    <a class="hero-slide on" href="#all" data-q="ui-design" data-pin="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" style="--glow:rgba(236,72,153,.55)"><span class="inner hero-in"><span class="tx"><strong>디자이너가 만든 서비스처럼 보이게</strong><span class="sub">화면에 남은 AI 흔적을 지우는 스킬</span></span><span class="go">바로가기</span></span></a>
-    <a class="hero-slide" href="#all" data-q="pro-research" data-pin="https://github.com/assafelovic/gpt-researcher" style="--glow:rgba(249,115,22,.5)"><span class="inner hero-in"><span class="tx"><strong>전문가처럼 자료 조사하기</strong><span class="sub">믿을 만한 출처로 보고서 작성하는 스킬</span></span><span class="go">바로가기</span></span></a>
-    <a class="hero-slide" href="#all" data-q="end-to-end" data-pin="https://github.com/garrytan/gstack" style="--glow:rgba(16,185,129,.5)"><span class="inner hero-in"><span class="tx"><strong>기획부터 디자인, 개발까지 한 번에</strong><span class="sub">혼자서도 제품 하나를 끝까지 만드는 스킬</span></span><span class="go">바로가기</span></span></a>
-    <a class="hero-slide" href="#all" data-q="work-os" data-pin="https://github.com/langgenius/dify" style="--glow:rgba(14,165,233,.55)"><span class="inner hero-in"><span class="tx"><strong>팀 전체가 쓰는 사내 AI 만들기</strong><span class="sub">사내 문서와 툴을 에이전트에 잇는 도구</span></span><span class="go">바로가기</span></span></a>
-    <a class="hero-slide" href="#all" data-q="code-optimize" data-pin="https://github.com/vercel-labs/agent-skills" style="--glow:rgba(99,102,241,.6)"><span class="inner hero-in"><span class="tx"><strong>개발자처럼 코드 다듬기</strong><span class="sub">성능과 용량을 함께 챙기는 최적화 스킬</span></span><span class="go">바로가기</span></span></a>
-    <a class="hero-slide" href="#rank" style="--glow:rgba(245,179,1,.5)"><span class="inner hero-in"><span class="tx"><strong>깃허브에서 검증된 TOP 100 스킬</strong><span class="sub">GitHub 저장소에서 스타 수가 많은 스킬 모음</span></span><span class="go">바로가기</span></span></a>
-    <div class="inner hero-ctl" id="hero-ctl"></div>
+<section class="hero hero-ask" id="hero" aria-labelledby="hq-t">
+  <div class="inner hq">
+    <h1 class="hq-t" id="hq-t">어떤 스킬을 찾으시나요?</h1>
+    <div class="ask" id="ask" role="search">
+    <label class="ask-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="ask-in" id="ask-q" type="search" placeholder="예: 상세페이지 잘 만드는 스킬" aria-label="스킬 찾기" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="ask-pop" aria-autocomplete="list"><kbd class="ask-kbd" aria-hidden="true">/</kbd><button type="button" class="ask-x" aria-label="검색어 지우기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></label>
+    <div class="ask-pop" id="ask-pop" role="listbox" aria-label="찾은 스킬" hidden></div>
+  </div>
+    <div class="hq-ex" aria-label="검색 예시"><button type="button" data-hq="상세페이지 잘 만드는 스킬">상세페이지</button><button type="button" data-hq="랜딩 페이지 문구 다듬기">랜딩 페이지</button><button type="button" data-hq="PPT 만들기">PPT 만들기</button><button type="button" data-hq="사내 AI 만들기">사내 AI</button><button type="button" data-hq="앱 화면 QA">앱 QA</button></div>
+  </div>
 </section>
 
 <section class="inner uses" id="uses" aria-labelledby="uses-h">
-  <div class="ask" id="ask" role="search">
-    <label class="ask-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="ask-in" id="ask-q" type="search" placeholder="어떤 스킬을 찾으시나요? 예: 상세페이지 잘 만드는 스킬" aria-label="스킬 찾기" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="ask-pop" aria-autocomplete="list"><kbd class="ask-kbd" aria-hidden="true">/</kbd><button type="button" class="ask-x" aria-label="검색어 지우기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></label>
-    <div class="ask-pop" id="ask-pop" role="listbox" aria-label="찾은 스킬" hidden></div>
+  <div class="bcards" aria-label="추천 모음">
+    <a class="bcard" href="#all" data-q="ui-design" data-pin="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" style="--glow:rgba(236,72,153,.55)"><strong>디자이너가 만든 서비스처럼</strong><span class="sub">화면에 남은 AI 흔적을 지우는 스킬</span></a>
+    <a class="bcard" href="#all" data-q="pro-research" data-pin="https://github.com/assafelovic/gpt-researcher" style="--glow:rgba(249,115,22,.5)"><strong>전문가처럼 자료 조사하기</strong><span class="sub">믿을 만한 출처로 보고서 작성하는 스킬</span></a>
+    <a class="bcard" href="#all" data-q="end-to-end" data-pin="https://github.com/garrytan/gstack" style="--glow:rgba(16,185,129,.5)"><strong>기획부터 디자인, 개발까지 한 번에</strong><span class="sub">혼자서도 제품 하나를 끝까지 만드는 스킬</span></a>
+    <a class="bcard" href="#all" data-q="work-os" data-pin="https://github.com/langgenius/dify" style="--glow:rgba(14,165,233,.55)"><strong>팀 전체가 쓰는 사내 AI 만들기</strong><span class="sub">사내 문서와 툴을 에이전트에 잇는 도구</span></a>
+    <a class="bcard" href="#all" data-q="code-optimize" data-pin="https://github.com/vercel-labs/agent-skills" style="--glow:rgba(99,102,241,.6)"><strong>개발자처럼 코드 다듬기</strong><span class="sub">성능과 용량을 함께 챙기는 최적화 스킬</span></a>
+    <a class="bcard" href="#rank" style="--glow:rgba(245,179,1,.5)"><strong>깃허브에서 검증된 TOP 100 스킬</strong><span class="sub">GitHub 저장소에서 스타 수가 가장 많은 스킬 모음</span></a>
   </div>
   <div class="uses-hd"><h2 id="uses-h">추천 스킬</h2></div>
   <div class="uses-bar">
@@ -1002,7 +1051,7 @@ function render(){
   $("#feed").innerHTML=`<div class="rows">${q?`<p class="qnote">“${esc(q)}” 검색 결과 ${items.length}개</p>`:""}${items.map(x=>post(x,role)).join("")||`<p class="empty">조건에 맞는 항목이 없어요.</p>`}</div>`;
   $("#pcount").textContent=items.length;
 }
-document.querySelectorAll(".hero-slide[data-q]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();resetDefaults();
+document.querySelectorAll(".hero-slide[data-q],.bcard[data-q]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();resetDefaults();
   pin={q:a.dataset.q,url:a.dataset.pin};$("#q").value=a.dataset.q;bannerQ=a.dataset.q;
   history.replaceState(Object.assign({},history.state,{y:scrollY}),"");history.pushState({bq:a.dataset.q,bp:a.dataset.pin},"","#all");render();document.querySelector(".layout>.side")?.scrollTo({top:0});
   const ph=$(".pagehead"),nav=$(".topnav");if(ph)scrollTo({top:ph.getBoundingClientRect().top+scrollY-(nav?nav.offsetHeight:0)-16,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}));
@@ -1010,12 +1059,10 @@ let popping=false,bannerQ=null;
 addEventListener("popstate",e=>{const st=e.state||{};popping=true;setTimeout(()=>{popping=false},50);
   if(st.bq){pin={q:st.bq,url:st.bp};$("#q").value=st.bq;bannerQ=st.bq}
   else if(bannerQ!==null){if($("#q").value===bannerQ)$("#q").value="";pin=null;bannerQ=null}
-  render();if(typeof st.y==="number")requestAnimationFrame(()=>scrollTo({top:st.y,behavior:"auto"}));else toListHead()});
-// 카테고리를 바꿔도 페이지 맨 위(배너)로 올리지 않는다. 목록 머리가 화면 위로 지나가 있을 때만 목록 머리까지 올린다.
-function toListHead(){$("main").scrollTo({top:0,behavior:"auto"});
-  const ph=$(".pagehead"),nav=$(".topnav");if(!ph)return;const y=ph.getBoundingClientRect().top+scrollY-(nav?nav.offsetHeight:0)-16;if(scrollY>y)scrollTo({top:y,behavior:"auto"})}
-addEventListener("hashchange",()=>{if(popping)return;render();toListHead()});
-
+  render();if(typeof st.y==="number")requestAnimationFrame(()=>scrollTo({top:st.y,behavior:"auto"}))});
+addEventListener("hashchange",()=>{if(popping)return;render();$("main").scrollTo({top:0,behavior:"auto"});scrollTo({top:0,behavior:"auto"})});
+// 오른쪽 사이드 버튼은 같은 주소를 다시 눌러도 맨 위로
+document.addEventListener("click",e=>{if(e.target.closest(".side a[href^='#'],.side button"))setTimeout(()=>{$("main").scrollTo({top:0,behavior:"auto"});scrollTo({top:0,behavior:"auto"})},0)});
 $("#bar").addEventListener("click",e=>{const b=e.target.closest("[data-src]");if(b){src=b.dataset.src;render()}});
 
 // 스킬 찾기: 문장으로 적어도 무료로, 브라우저 안에서 맞는 스킬을 고른다.
@@ -1127,6 +1174,8 @@ function askScores(q){const cs=askConcepts(q),res=new Map();if(!cs.length)return
   document.addEventListener("pointerdown",e=>{if(!box.contains(e.target))close()});
   document.addEventListener("keydown",e=>{if(e.key==="/"&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||"")&&!document.activeElement?.isContentEditable){e.preventDefault();inp.focus()}});
 })();
+(()=>{const n=document.getElementById("hq-n");if(n)n.textContent=ITEMS.length;const inp=document.getElementById("ask-q");
+  document.querySelectorAll("[data-hq]").forEach(b=>b.addEventListener("click",()=>{inp.value=b.dataset.hq;inp.focus();inp.dispatchEvent(new Event("input"))}))})();
 // 목적별 추천 스킬: 목적 칩을 고르면 스킬 12개, 화살표로 4개씩 넘김
 (()=>{const tabs=document.getElementById("uses-tabs"),cards=document.getElementById("uses-cards"),prev=document.getElementById("uses-prev"),next=document.getElementById("uses-next");if(!tabs)return;
   const byKey=new Map(ITEMS.map(x=>[x.sub?x.n+"#"+x.sub:x.n,x]));
@@ -1136,7 +1185,7 @@ function askScores(q){const cs=askConcepts(q),res=new Map();if(!cs.length)return
   const cprev=document.getElementById("uses-cprev"),cnext=document.getElementById("uses-cnext"),stage=cards.parentElement;
   const sync=()=>{cprev.disabled=pg<=0;cnext.disabled=pg>=last()};
   // 동그란 화살표는 썸네일 세로 가운데, 썸네일 양 끝에 맞춤
-  const place=()=>{const im=cards.querySelectorAll(".uimg"),st=stage.getBoundingClientRect();if(!im.length)return;const a=im[0].getBoundingClientRect(),b=im[Math.min(3,im.length-1)].getBoundingClientRect();
+  const place=()=>{const cr=cards.getBoundingClientRect(),st=stage.getBoundingClientRect();const im=[...cards.querySelectorAll(".uimg")].map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.left>=cr.left-4&&r.right<=cr.right+4);if(!im.length)return;const a=im[0],b=im[im.length-1];
     const y=(a.top+a.bottom)/2-st.top;cprev.style.top=cnext.style.top=y+"px";cprev.style.left=(a.left-st.left-22)+"px";cnext.style.left=(b.right-st.left-22)+"px"};
   // 네모 화살표는 목적 칩을 넘김
   const tsync=()=>{prev.disabled=tabs.scrollLeft<=1;next.disabled=tabs.scrollLeft+tabs.clientWidth>=tabs.scrollWidth-1};
@@ -1153,7 +1202,9 @@ function askScores(q){const cs=askConcepts(q),res=new Map();if(!cs.length)return
   cprev.addEventListener("click",()=>go(-1));cnext.addEventListener("click",()=>go(1));
   prev.addEventListener("click",()=>tabs.scrollBy({left:-tabs.clientWidth*.7,behavior:"smooth"}));next.addEventListener("click",()=>tabs.scrollBy({left:tabs.clientWidth*.7,behavior:"smooth"}));
   addEventListener("resize",()=>{place();tsync()});
-  cards.addEventListener("scrollend",()=>{pg=Math.round(cards.scrollLeft/step());sync()});addEventListener("resize",()=>{cards.style.scrollBehavior="auto";cards.scrollLeft=pg*step();cards.style.scrollBehavior=""});
+  cards.addEventListener("scrollend",()=>{pg=Math.round(cards.scrollLeft/step());sync();place()});addEventListener("resize",()=>{cards.style.scrollBehavior="auto";cards.scrollLeft=pg*step();cards.style.scrollBehavior="";place()});
+  // 목록 화면이 숨었다가 다시 보일 때(TOP 100 → 홈)도 자리를 다시 잡음
+  new ResizeObserver(()=>place()).observe(stage);
   draw();place();tsync()})();
 document.addEventListener("click",e=>{const p=e.target.closest(".post");if(!p||e.button!==0||e.target.closest("a,button,.tpop,.tmorew"))return;
   if(String(getSelection()).trim())return;const a=p.querySelector("h2 a, .tlead a.nm");if(!a)return;
@@ -1216,7 +1267,7 @@ render();
   const solid=()=>nav.classList.toggle("solid",scrollY>2);
   fit();solid();addEventListener("resize",()=>{fit();solid()});addEventListener("scroll",solid,{passive:true});
 })();
-(()=>{const box=document.getElementById("hero");if(!box)return;
+(()=>{const box=document.getElementById("hero");if(!box||!box.querySelector(".hero-slide"))return;
   const sl=[...box.querySelectorAll(".hero-slide")],ctl=document.getElementById("hero-ctl"),N=sl.length,pad=n=>String(n).padStart(2,"0");
   box.querySelectorAll(".hero-n").forEach(b=>b.textContent=ITEMS.length);
   ctl.innerHTML=`<div class="pg"><span class="num"><b id="hero-i">01</b> / ${pad(N)}</span><div class="bars">${sl.map((_,k)=>`<button type="button" aria-label="${k+1}번째 배너"><i></i></button>`).join("")}</div><div class="arrows"><button type="button" class="ar prev" aria-label="이전 배너"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" class="ar next" aria-label="다음 배너"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></div>`;
