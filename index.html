@@ -404,6 +404,8 @@ a.chip{text-decoration:none}a.chip:hover{color:var(--ink);background:var(--surfa
 .tags>.tmorew::before{content:none!important}
 /* 목록: 스킬명을 태그 줄 맨 앞에, 태그와 같은 모양에 두 단계 굵게 */
 .post .tags .tlead{display:inline-flex;align-items:center;gap:6px}
+/* 스킬명과 오른쪽 첫 태그 사이는 2px 좁게(구분점 양옆 1px씩) */
+.post .tags>.tlead+*::before,.rrow .tags>.tlead+*::before{margin:0 4px}
 .post .tags .tlead .nm{font:700 13px/1 var(--f-body);color:var(--faint);text-decoration:none}
 .post .tags .tlead a.nm:hover{color:var(--ink)}
 .post .tags .tlead .rec,.post .tags .tlead .top{transform:none}
@@ -804,7 +806,7 @@ body::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100v
 .bcard .go{color:#2a2e37;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px rgba(17,24,39,.07)}
 .bcard:hover{box-shadow:none}
 /* 높이는 내용만큼, 위아래 여백 같게 */
-.bcard{min-height:0;justify-content:center;padding:22px 24px}
+.bcard{min-height:0;justify-content:center;padding:22px 24px;gap:5px}
 @media (max-width:900px){.bcards{grid-template-columns:repeat(2,minmax(0,1fr))}.hero.hero-ask{padding:calc(var(--nav-h,57px) + 44px) 0 40px}}
 @media (max-width:640px){.bcards{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-left:calc(-1 * var(--gx-l));margin-right:calc(-1 * var(--gx-r));padding:0 var(--gx-r) 0 var(--gx-l);scroll-padding-inline:var(--gx-l);margin-bottom:40px}.bcards::-webkit-scrollbar{display:none}.bcard{scroll-snap-align:start;min-height:120px}.hq-s{font-size:15px;margin-bottom:22px}}
 </style>
@@ -1031,6 +1033,8 @@ function render(){
   // 목록 제목은 왼쪽에서 고른 카테고리 이름을 따른다 (전체 / 주제 / 직군)
   $("#list-h").textContent=isRank?"TOP 100":"목록";
   $("#ptitle").textContent=isRank?(sel.id==="all"?"전체":roleName(sel.id)):sel&&sel.type==="topic"?dot(topicOf(sel.id).name):sel&&sel.type==="role"?roleName(sel.id):sel&&sel.type==="lang"?"#"+sel.id:sel&&sel.type==="use"?USES[sel.id].name:"전체";
+  // 검색 중이면 제목 자리에 “검색어” 검색 결과 + 개수
+  const qTitle=q&&!isRank&&!(sel&&sel.type==="use");if(qTitle)$("#ptitle").textContent=`“${q}” 검색 결과`;
   $("#ptitle").insertAdjacentHTML("beforeend",`<span class="pcount" id="pcount"></span>`+((sel&&sel.type==="use")||(q&&!isRank)?`<button type="button" class="useclear" id="useclear" aria-label="${sel&&sel.type==="use"?USES[sel.id].name+" 보기":"검색"} 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>`:""));
   if(!isRank)lastList=location.hash||"#all";
   $("#vt-list").href="#all";$("#vt-list").setAttribute("aria-current",isRank?"false":"page");$("#vt-rank").setAttribute("aria-current",isRank?"page":"false");
@@ -1048,7 +1052,7 @@ function render(){
   items=sortList(items,listSort);
   if(smart)items.sort((a,b)=>sc.get(b)-sc.get(a));
   if(pin&&q===pin.q){const i=items.findIndex(x=>ghHref(x)===pin.url);if(i>0)items.unshift(...items.splice(i,1))}
-  $("#feed").innerHTML=`<div class="rows">${q?`<p class="qnote">“${esc(q)}” 검색 결과 ${items.length}개</p>`:""}${items.map(x=>post(x,role)).join("")||`<p class="empty">조건에 맞는 항목이 없어요.</p>`}</div>`;
+  $("#feed").innerHTML=`<div class="rows">${items.map(x=>post(x,role)).join("")||`<p class="empty">조건에 맞는 항목이 없어요.</p>`}</div>`;
   $("#pcount").textContent=items.length;
 }
 document.querySelectorAll(".hero-slide[data-q],.bcard[data-q]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();resetDefaults();
@@ -1210,7 +1214,8 @@ document.addEventListener("click",e=>{const p=e.target.closest(".post");if(!p||e
   if(String(getSelection()).trim())return;const a=p.querySelector("h2 a, .tlead a.nm");if(!a)return;
   if(e.metaKey||e.ctrlKey){window.open(a.href,"_blank","noopener");return}a.click()});
 document.addEventListener("click",e=>{if(!e.target.closest("#useclear"))return;e.preventDefault();
-  if($("#q").value.trim()&&parseHash()?.type!=="use"){$("#q").value="";pin=null;bannerQ=null;render();return}
+  // 검색 결과의 × : 검색어·필터를 모두 지우고 처음 목록으로
+  if($("#q").value.trim()&&parseHash()?.type!=="use"){resetDefaults();bannerQ=null;const a=$("#ask-q");if(a){a.value="";a.dispatchEvent(new Event("input"))}if(location.hash&&location.hash!=="#all")history.pushState({},"","#all");render();return}
   if(history.state&&history.state.fromUse)history.back();else{history.pushState({},"","#all");render()}});
 // 태그 … 버튼: 말풍선 열기·닫기, 키워드로 검색
 (()=>{const closeAll=except=>document.querySelectorAll(".tmore[aria-expanded=true]").forEach(b=>{if(b===except)return;b.setAttribute("aria-expanded","false");b.nextElementSibling.hidden=true});
