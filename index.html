@@ -790,7 +790,10 @@ body::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100v
 .hero-ask .ask-x{color:#9ca3af;background:#1a1a1a}
 .hq-ex{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:16px}
 .hq-ex button{border:0;border-radius:999px;background:rgba(255,255,255,.1);padding:8px 14px;font:500 13px/1 var(--f-body);color:rgba(255,255,255,.82);cursor:pointer;transition:background .15s}
-.hq-ex button:hover{background:rgba(255,255,255,.18);color:#fff}
+.hq-ex button:hover,.hq-ex a:hover{background:rgba(255,255,255,.18);color:#fff}
+/* 검색창 아래 칩: 분야 칩은 그 분야 목록으로, 검색 칩(AI 설문·상세페이지)은 검색 결과 목록으로 */
+.hq-ex a{display:inline-flex;align-items:center;border-radius:999px;background:rgba(255,255,255,.1);padding:8px 14px;font:500 13px/1 var(--f-body);color:rgba(255,255,255,.82);text-decoration:none;transition:background .15s}
+.hq-ex a:focus-visible,.hq-ex button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .bcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:56px}
 .bcard{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;min-height:136px;padding:22px;border-radius:16px;background:#0e0f12;color:#fff;text-decoration:none;overflow:hidden;isolation:isolate;transition:transform .2s}
 .bcard::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(75% 130% at 100% -10%,var(--glow) 0%,transparent 70%)}
@@ -836,7 +839,7 @@ body::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100v
     <label class="ask-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="ask-in" id="ask-q" type="search" placeholder="예: 상세페이지 잘 만드는 스킬" aria-label="스킬 찾기" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="ask-pop" aria-autocomplete="list"><kbd class="ask-kbd" aria-hidden="true">/</kbd><button type="button" class="ask-x" aria-label="검색어 지우기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></label>
     <div class="ask-pop" id="ask-pop" role="listbox" aria-label="찾은 스킬" hidden></div>
   </div>
-    <div class="hq-ex" aria-label="검색 예시"><button type="button" data-hq="상세페이지 잘 만드는 스킬">상세페이지</button><button type="button" data-hq="랜딩 페이지 문구 다듬기">랜딩 페이지</button><button type="button" data-hq="PPT 만들기">PPT 만들기</button><button type="button" data-hq="사내 AI 만들기">사내 AI</button><button type="button" data-hq="앱 화면 QA">앱 QA</button></div>
+    <div class="hq-ex hq-topics" aria-label="분야로 둘러보기"><a href="#topic-sk">에이전트 스킬</a><a href="#topic-ar">자동 리서치</a><a href="#topic-av">AI 조언자·토론</a><button type="button" data-hq-go="설문">AI 설문</button><button type="button" data-hq-go="상세페이지 잘 만드는 스킬">상세페이지</button></div>
   </div>
 </section>
 
@@ -878,7 +881,7 @@ body::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100v
 </div></footer>
 
 
-<script src="data.js?v=20261211za"></script>
+<script src="data.js?v=20261213a"></script>
 <script>
 const $=s=>document.querySelector(s);
 const fmt=n=>n>=1000?(n/1000).toFixed(n>=100000?0:1).replace(/\.0$/,"")+"k":String(n);
@@ -1059,10 +1062,11 @@ document.querySelectorAll(".hero-slide[data-q],.bcard[data-q]").forEach(a=>a.add
   pin={q:a.dataset.q,url:a.dataset.pin};$("#q").value=a.dataset.q;bannerQ=a.dataset.q;
   history.replaceState(Object.assign({},history.state,{y:scrollY}),"");history.pushState({bq:a.dataset.q,bp:a.dataset.pin},"","#all");render();document.querySelector(".layout>.side")?.scrollTo({top:0});
   const ph=$(".pagehead"),nav=$(".topnav");if(ph)scrollTo({top:ph.getBoundingClientRect().top+scrollY-(nav?nav.offsetHeight:0)-16,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}));
-let popping=false,bannerQ=null;
+let popping=false,bannerQ=null,chipQ=null;
 addEventListener("popstate",e=>{const st=e.state||{};popping=true;setTimeout(()=>{popping=false},50);
   if(st.bq){pin={q:st.bq,url:st.bp};$("#q").value=st.bq;bannerQ=st.bq}
   else if(bannerQ!==null){if($("#q").value===bannerQ)$("#q").value="";pin=null;bannerQ=null}
+  else if(chipQ!==null){if($("#q").value===chipQ)$("#q").value="";chipQ=null}
   render();if(typeof st.y==="number")requestAnimationFrame(()=>scrollTo({top:st.y,behavior:"auto"}));else toListHead()});
 // 직군·카테고리를 바꿔도 페이지 맨 위(검색창)로 올리지 않는다. 목록 머리가 화면 위로 지나가 있을 때만 목록 머리까지 올린다.
 function toListHead(){$("main").scrollTo({top:0,behavior:"auto"});
@@ -1181,6 +1185,16 @@ function askScores(q){const cs=askConcepts(q),res=new Map();if(!cs.length)return
 })();
 (()=>{const n=document.getElementById("hq-n");if(n)n.textContent=ITEMS.length;const inp=document.getElementById("ask-q");
   document.querySelectorAll("[data-hq]").forEach(b=>b.addEventListener("click",()=>{inp.value=b.dataset.hq;inp.focus();inp.dispatchEvent(new Event("input"))}))})();
+// 분야로 둘러보기 칩: 누르면 목록이 바뀌고 목록 머리까지 내려간다
+(()=>{const box=document.querySelector(".hq-topics");if(!box)return;
+  // 부드럽게 내리면 목록이 다시 그려지는 동안 중간에 멈춰서, 한 번에 목록 머리로 옮긴다
+  const toList=()=>{const ph=$(".pagehead"),nav=$(".topnav");if(ph)scrollTo({top:ph.getBoundingClientRect().top+scrollY-(nav?nav.offsetHeight:0)-16,behavior:"auto"})};
+  box.addEventListener("click",e=>{const a=e.target.closest("a[href^='#'],[data-hq-go]");if(!a)return;e.preventDefault();
+    resetDefaults();pin=null;bannerQ=null;const ask=$("#ask-q");if(ask&&ask.value){ask.value="";ask.dispatchEvent(new Event("input"))}
+    // 검색 칩: 뒤로 가기 하면 이 검색어를 지운다(chipQ로 기억)
+    if(a.dataset.hqGo){$("#q").value=a.dataset.hqGo;chipQ=a.dataset.hqGo;history.pushState({},"","#all")}
+    else if(location.hash!==a.getAttribute("href"))history.pushState({},"",a.getAttribute("href"));
+    render();requestAnimationFrame(toList)})})();
 // 목적별 추천 스킬: 목적 칩을 고르면 스킬 12개, 화살표로 4개씩 넘김
 (()=>{const tabs=document.getElementById("uses-tabs"),cards=document.getElementById("uses-cards"),prev=document.getElementById("uses-prev"),next=document.getElementById("uses-next");if(!tabs)return;
   const byKey=new Map(ITEMS.map(x=>[x.sub?x.n+"#"+x.sub:x.n,x]));
