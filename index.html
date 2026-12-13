@@ -1063,10 +1063,11 @@ let popping=false,bannerQ=null;
 addEventListener("popstate",e=>{const st=e.state||{};popping=true;setTimeout(()=>{popping=false},50);
   if(st.bq){pin={q:st.bq,url:st.bp};$("#q").value=st.bq;bannerQ=st.bq}
   else if(bannerQ!==null){if($("#q").value===bannerQ)$("#q").value="";pin=null;bannerQ=null}
-  render();if(typeof st.y==="number")requestAnimationFrame(()=>scrollTo({top:st.y,behavior:"auto"}))});
-addEventListener("hashchange",()=>{if(popping)return;render();$("main").scrollTo({top:0,behavior:"auto"});scrollTo({top:0,behavior:"auto"})});
-// 오른쪽 사이드 버튼은 같은 주소를 다시 눌러도 맨 위로
-document.addEventListener("click",e=>{if(e.target.closest(".side a[href^='#'],.side button"))setTimeout(()=>{$("main").scrollTo({top:0,behavior:"auto"});scrollTo({top:0,behavior:"auto"})},0)});
+  render();if(typeof st.y==="number")requestAnimationFrame(()=>scrollTo({top:st.y,behavior:"auto"}));else toListHead()});
+// 직군·카테고리를 바꿔도 페이지 맨 위(검색창)로 올리지 않는다. 목록 머리가 화면 위로 지나가 있을 때만 목록 머리까지 올린다.
+function toListHead(){$("main").scrollTo({top:0,behavior:"auto"});
+  const ph=$(".pagehead"),nav=$(".topnav");if(!ph)return;const y=ph.getBoundingClientRect().top+scrollY-(nav?nav.offsetHeight:0)-16;if(scrollY>y)scrollTo({top:y,behavior:"auto"})}
+addEventListener("hashchange",()=>{if(popping)return;render();toListHead()});
 $("#bar").addEventListener("click",e=>{const b=e.target.closest("[data-src]");if(b){src=b.dataset.src;render()}});
 
 // 스킬 찾기: 문장으로 적어도 무료로, 브라우저 안에서 맞는 스킬을 고른다.
