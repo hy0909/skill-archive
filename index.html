@@ -812,6 +812,93 @@ body::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100v
 .bcard{min-height:0;justify-content:center;padding:22px 24px;gap:5px}
 @media (max-width:900px){.bcards{grid-template-columns:repeat(2,minmax(0,1fr))}.hero.hero-ask{padding:calc(var(--nav-h,57px) + 44px) 0 40px}}
 @media (max-width:640px){.bcards{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-left:calc(-1 * var(--gx-l));margin-right:calc(-1 * var(--gx-r));padding:0 var(--gx-r) 0 var(--gx-l);scroll-padding-inline:var(--gx-l);margin-bottom:40px}.bcards::-webkit-scrollbar{display:none}.bcard{scroll-snap-align:start;min-height:120px}.hq-s{font-size:15px;margin-bottom:22px}}
+
+/* ── 장바구니 시안 ── */
+:root{--c-accent:#2563eb;--c-on-accent:#fff;--c-ok:#0a6e3a;--c-ok-bg:#dcfae6;--c-bar:#111;--c-on-bar:#fff;--c-on-bar-soft:#a1a1aa;--c-panel:#fff;--c-lift:0 18px 48px rgba(17,17,17,.2),0 2px 6px rgba(17,17,17,.08)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-accent:#3b82f6;--c-ok:#6ee7a0;--c-ok-bg:#0f3320;--c-bar:#f5f5f5;--c-on-bar:#111;--c-on-bar-soft:#52525b;--c-panel:#141414;--c-lift:0 18px 48px rgba(0,0,0,.65)}}
+:root[data-theme="dark"]{--c-accent:#3b82f6;--c-ok:#6ee7a0;--c-ok-bg:#0f3320;--c-bar:#f5f5f5;--c-on-bar:#111;--c-on-bar-soft:#52525b;--c-panel:#141414;--c-lift:0 18px 48px rgba(0,0,0,.65)}
+.cartbtn{flex:none;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 12px;border-radius:8px;border:1px solid color-mix(in srgb,currentColor 28%,transparent);background:transparent;color:inherit;font:600 14px/1 var(--f-body);cursor:pointer;white-space:nowrap}
+.cartbtn:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+.cartbtn svg{width:18px;height:18px}
+.ccount{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--c-accent);color:var(--c-on-accent);font:700 12px/20px var(--f-body);text-align:center;font-variant-numeric:tabular-nums}
+.ccount[data-n="0"]{background:color-mix(in srgb,currentColor 16%,transparent);color:inherit}
+@media (max-width:640px){.cartbtn .lbl{display:none}.cartbtn{height:40px;padding:0 10px}}
+.cadd{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 12px 0 9px;border-radius:999px;border:1px solid var(--hairline);background:var(--canvas);color:var(--ink);font:600 13px/1 var(--f-body);cursor:pointer;transition:background .15s,transform .15s;position:relative;z-index:2;-webkit-user-select:none;user-select:none}
+.cadd:hover{background:var(--surface-soft)}
+.cadd:active{transform:scale(.96)}
+.cadd svg{width:14px;height:14px;flex:none}
+.cadd .i-on{display:none}
+.cadd[aria-pressed="true"]{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.cadd[aria-pressed="true"] .i-on{display:block}.cadd[aria-pressed="true"] .i-off{display:none}
+.post .cact{margin-top:-2px;display:flex}
+.uimg .cadd{position:absolute;left:8px;top:8px;height:28px;border-color:transparent;background:rgba(255,255,255,.94);color:#111;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.uimg .cadd:hover{background:#fff}
+.uimg .cadd[aria-pressed="true"]{background:#111;color:#fff}
+.uses-hd{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.uses-hd .calladd{margin-left:auto;height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--hairline);background:var(--canvas);color:var(--ink);font:600 14px/1 var(--f-body);cursor:pointer;white-space:nowrap}
+.uses-hd .calladd:hover{background:var(--surface-soft)}
+.uses-hd .calladd[disabled]{opacity:.5;cursor:default}
+.cbar{position:fixed;left:50%;bottom:20px;transform:translate(-50%,160%);z-index:40;width:min(640px,calc(100% - 32px));display:flex;align-items:center;gap:12px;padding:10px 10px 10px 14px;border-radius:16px;background:var(--c-bar);color:var(--c-on-bar);box-shadow:var(--c-lift);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.cbar.on{transform:translate(-50%,0)}
+.cstack{display:flex;flex:none}
+.cstack img{width:34px;height:34px;border-radius:9px;object-fit:cover;border:2px solid var(--c-bar);margin-left:-10px;background:var(--surface-card)}
+.cstack img:first-child{margin-left:0}
+.cbar .tx{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.cbar .tx b{font-size:15px;font-weight:700}
+.cbar .tx span{font-size:12.5px;color:var(--c-on-bar-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cbar .go{height:42px;padding:0 16px;border-radius:10px;border:0;background:var(--c-accent);color:var(--c-on-accent);font:700 14.5px/1 var(--f-body);cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.cbar .go:hover{filter:brightness(1.08)}
+.cbar .go svg{width:15px;height:15px}
+@media (max-width:480px){.cstack{display:none}}
+.cscrim{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s}
+.cscrim.on{opacity:1;pointer-events:auto}
+.cdrawer{position:fixed;top:0;right:0;bottom:0;z-index:51;width:min(460px,100%);background:var(--c-panel);color:var(--body);border-left:1px solid var(--hairline);box-shadow:var(--c-lift);display:flex;flex-direction:column;transform:translateX(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+.cdrawer.on{transform:none;visibility:visible}
+@media (prefers-reduced-motion:reduce){.cbar,.cdrawer,.cscrim{transition:none}}
+.cd-hd{display:flex;align-items:center;gap:10px;padding:18px 20px;border-bottom:1px solid var(--hairline-soft)}
+.cd-hd h2{font:700 18px/1.3 var(--f-body);display:flex;align-items:center;gap:8px;color:var(--ink)}
+.cd-hd .clr{margin-left:auto;border:0;background:transparent;color:var(--muted);font:600 13px/1 var(--f-body);cursor:pointer;padding:8px}
+.cd-hd .clr:hover{color:var(--ink)}
+.cd-hd .x{width:34px;height:34px;border-radius:8px;border:0;background:transparent;color:var(--muted);cursor:pointer;display:grid;place-items:center}
+.cd-hd .clr[hidden]+.x{margin-left:auto}
+.cd-hd .x:hover{background:var(--surface-soft);color:var(--ink)}
+.cd-hd .x svg{width:18px;height:18px}
+.cd-body{flex:1;overflow-y:auto;padding:8px 20px 20px}
+.cgrp{margin-top:16px}
+.cgrp-hd{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
+.cgrp-hd h3{font:600 13px/1.4 var(--f-body);color:var(--muted)}
+.cgrp-hd small{font-size:12px;color:var(--faint)}
+.ci{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--hairline-soft)}
+.ci:last-child{border-bottom:0}
+.ci img,.ci .ph{width:56px;height:40px;border-radius:8px;object-fit:cover;background:var(--surface-card);display:block}
+.ci b{display:block;font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.35}
+.ci div>span{display:block;font-size:12.5px;color:var(--faint);overflow-wrap:anywhere}
+.ci a{font-size:12.5px;font-weight:600;color:var(--link);text-decoration:none}
+.ci a:hover{text-decoration:underline}
+.ci .rm{width:30px;height:30px;border-radius:8px;border:0;background:transparent;color:var(--faint);cursor:pointer;display:grid;place-items:center}
+.ci .rm:hover{background:var(--surface-soft);color:var(--ink)}
+.ci .rm svg{width:15px;height:15px}
+.cempty{padding:56px 12px;text-align:center;color:var(--muted);font-size:15px}
+.cempty b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+.capply{border-top:1px solid var(--hairline);padding:16px 20px 20px;background:var(--canvas);display:flex;flex-direction:column;gap:12px}
+.capply[hidden]{display:none}
+.capply .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.capply .row>span{font-size:13px;font-weight:600;color:var(--muted)}
+.cseg{display:inline-flex;background:var(--surface-soft);border:1px solid var(--hairline-soft);border-radius:999px;padding:3px}
+.cseg button{font:500 13px/1.4 var(--f-body);border:0;background:transparent;color:var(--muted);height:28px;padding:0 12px;border-radius:999px;cursor:pointer}
+.cseg button[aria-pressed="true"]{background:var(--c-panel);color:var(--ink);box-shadow:var(--shadow)}
+.cprompt{border:1px solid var(--hairline);border-radius:12px;background:var(--c-panel);max-height:168px;overflow:auto}
+.cprompt pre{margin:0;padding:12px 14px;font:400 12.5px/1.6 ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:var(--body);white-space:pre-wrap;overflow-wrap:anywhere;letter-spacing:0}
+.ccopy{height:46px;border:0;border-radius:10px;width:100%;background:var(--c-accent);color:var(--c-on-accent);font:700 15.5px/1 var(--f-body);cursor:pointer}
+.ccopy:hover{filter:brightness(1.08)}
+.ccopy.done{background:var(--c-ok-bg);color:var(--c-ok)}
+.csteps{list-style:none;margin:0;padding:0;display:flex;gap:6px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
+.csteps li{display:flex;align-items:center;gap:6px}
+.csteps li+li::before{content:"→";color:var(--faint)}
+.csteps i{font-style:normal;width:18px;height:18px;border-radius:999px;background:var(--surface-card);color:var(--ink);font:700 11px/18px var(--f-body);text-align:center}
+.csteps li.now{color:var(--ink);font-weight:600}
+.csteps li.now i{background:var(--c-accent);color:var(--c-on-accent)}
+.cstatus{margin:0;font-size:13px;color:var(--c-ok);min-height:1.5em}
 </style>
 </head>
 <body>
@@ -823,6 +910,7 @@ body::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100v
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="q" type="search" placeholder="이름, 설명, 태그로 찾기" aria-label="검색">
     </label>
+    <button type="button" class="cartbtn" id="c-open" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 10.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="lbl">담은 스킬</span><span class="ccount" id="c-nav-n" data-n="0">0</span></button>
     <button type="button" class="themebtn" id="theme" aria-label="다크 모드로 바꾸기" title="화면 테마 변경"><span class="tlabel t-dark">다크 모드</span><span class="tlabel t-light">라이트 모드</span>
       <!-- Phosphor Icons fill (MIT) -->
       <svg class="i-moon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M235.54,150.21a104.84,104.84,0,0,1-37,52.91A104,104,0,0,1,32,120,103.09,103.09,0,0,1,52.88,57.48a104.84,104.84,0,0,1,52.91-37,8,8,0,0,1,10,10,88.08,88.08,0,0,0,109.8,109.8,8,8,0,0,1,10,10Z"/></svg>
@@ -852,7 +940,7 @@ body::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100v
     <a class="bcard" href="#all" data-q="code-optimize" data-pin="https://github.com/vercel-labs/agent-skills" style="--glow:rgba(99,102,241,.6)"><strong>개발자처럼 코드 다듬기</strong><span class="sub">성능과 용량을 함께 챙기는 최적화 스킬</span></a>
     <a class="bcard" href="#rank" style="--glow:rgba(245,179,1,.5)"><strong>깃허브에서 검증된 TOP 100 스킬</strong><span class="sub">GitHub 저장소에서 스타 수가 가장 많은 스킬 모음</span></a>
   </div>
-  <div class="uses-hd"><h2 id="uses-h">추천 스킬</h2></div>
+  <div class="uses-hd"><h2 id="uses-h">추천 스킬</h2><button type="button" class="calladd" id="c-bundle"></button></div>
   <div class="uses-bar">
     <div class="uses-tabs" role="tablist" aria-label="목적" id="uses-tabs"></div>
     <div class="uses-nav"><button type="button" class="unav" id="uses-prev" aria-label="이전 목적 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" class="unav" id="uses-next" aria-label="다음 목적 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>
@@ -881,7 +969,71 @@ body::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100v
 </div></footer>
 
 
-<script src="data.js?v=20261213b"></script>
+<div class="cbar" id="c-bar" role="region" aria-label="담은 스킬">
+  <div class="cstack" id="c-stack" aria-hidden="true"></div>
+  <div class="tx"><b id="c-bar-n"></b><span id="c-bar-names"></span></div>
+  <button type="button" class="go" id="c-go">Claude에 적용하기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</div>
+<div class="cscrim" id="c-scrim"></div>
+<aside class="cdrawer" id="c-drawer" role="dialog" aria-modal="true" aria-labelledby="c-h">
+  <div class="cd-hd"><h2 id="c-h">담은 스킬 <span class="ccount" id="c-d-n" data-n="0">0</span></h2>
+    <button type="button" class="clr" id="c-clear">모두 빼기</button>
+    <button type="button" class="x" id="c-close" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="cd-body" id="c-body"></div>
+  <div class="capply" id="c-apply">
+    <div class="row"><span id="c-scope-l">설치할 곳</span>
+      <div class="cseg" role="group" aria-labelledby="c-scope-l" id="c-scope"><button type="button" data-v="project" aria-pressed="true">지금 프로젝트만</button><button type="button" data-v="user" aria-pressed="false">내 컴퓨터 전체</button></div></div>
+    <div class="cprompt" tabindex="0" aria-label="Claude에 보낼 요청 문구"><pre id="c-prompt"></pre></div>
+    <button type="button" class="ccopy" id="c-copy"></button>
+    <ol class="csteps" id="c-steps"><li class="now"><i>1</i>문구 복사</li><li><i>2</i>Claude Code 열기</li><li><i>3</i>붙여넣고 Enter</li></ol>
+    <p class="cstatus" id="c-status" role="status" aria-live="polite"></p>
+  </div>
+</aside>
+<script src="data.js?v=20261214a"></script>
+<script>
+/* ── 장바구니 시안 ── 글꼴(ft)과 웹사이트는 담기만 되고 설치 문구에는 안 들어간다 */
+var CKEY="skill-cart",cCart=[],cScope="project",cBundle=[],cLast=null;
+function cKey(x){return x.sub?x.n+"#"+x.sub:x.n}
+var cMap=new Map(ITEMS.map(function(x){return [cKey(x),x]}));
+try{var _s=JSON.parse(localStorage.getItem(CKEY));if(Array.isArray(_s))cCart=_s.filter(function(k){return cMap.has(k)})}catch(e){}
+function cEl(id){return document.getElementById(id)}
+function cEsc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function cName(x){return x.sub||(x.kind==="repo"?x.n.split("/")[1]:x.n)}
+function cInst(x){return x.kind==="repo"&&x.t!=="ft"}
+function cUrl(x){return x.href||(x.kind==="repo"?"https://github.com/"+x.n:x.site||"")}
+function cartBtn(x){var k=cKey(x),on=cCart.indexOf(k)>=0;
+  return '<button type="button" class="cadd" data-add="'+cEsc(k)+'" aria-pressed="'+on+'" aria-label="'+cEsc(cName(x))+(on?" 빼기":" 담기")+'"><svg class="i-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><svg class="i-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span class="t">'+(on?"담김":"담기")+'</span></button>'}
+function cPrompt(list){var where=cScope==="user"?"내 컴퓨터 전체에서 쓰게 (~/.claude/skills)":"지금 프로젝트에서만 쓰게 (.claude/skills)";
+  return "아래 스킬 "+list.length+"개를 Claude Code에 설치해 줘.\n설치할 곳: "+where+"\n\n"+list.map(function(x,i){return (i+1)+". "+cKey(x)+"\n   "+x.d+"\n   "+cUrl(x)}).join("\n\n")+"\n\n저장소마다 README에 나온 설치 방법을 따라 줘.\n실행할 명령은 먼저 보여 주고, 다 끝나면 스킬마다 부르는 방법을 한 줄씩 정리해 줘."}
+function cartSync(){var picked=cCart.map(function(k){return cMap.get(k)}),sk=picked.filter(cInst),ln=picked.filter(function(x){return !cInst(x)}),n=picked.length;
+  document.querySelectorAll("[data-add]").forEach(function(b){var on=cCart.indexOf(b.dataset.add)>=0;b.setAttribute("aria-pressed",on);b.querySelector(".t").textContent=on?"담김":"담기"});
+  ["c-nav-n","c-d-n"].forEach(function(id){cEl(id).textContent=n;cEl(id).dataset.n=n});
+  cEl("c-bar").classList.toggle("on",n>0&&!cEl("c-drawer").classList.contains("on"));
+  cEl("c-bar-n").textContent=n+"개 담음";cEl("c-bar-names").textContent=picked.map(cName).join(", ");
+  cEl("c-stack").innerHTML=picked.filter(function(x){return x.thumb}).slice(-4).map(function(x){return '<img src="'+x.thumb+'" alt="">'}).join("");
+  var left=cBundle.filter(function(k){return cCart.indexOf(k)<0}).length,bb=cEl("c-bundle");
+  bb.disabled=!left;bb.textContent=left?(left===cBundle.length?"이 묶음 "+left+"개 모두 담기":"남은 "+left+"개 담기"):"묶음을 모두 담았어요";
+  function row(x,link){return '<div class="ci">'+(x.thumb?'<img src="'+x.thumb+'" alt="">':'<span class="ph"></span>')+'<div><b>'+cEsc(x.d)+'</b><span>'+cEsc(cKey(x))+'</span>'+(link&&cUrl(x)?'<a href="'+cEsc(cUrl(x))+'" target="_blank" rel="noopener">열기 ↗</a>':'')+'</div><button type="button" class="rm" data-rm="'+cEsc(cKey(x))+'" aria-label="'+cEsc(cName(x))+' 빼기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>'}
+  cEl("c-body").innerHTML=n?(sk.length?'<div class="cgrp"><div class="cgrp-hd"><h3>Claude에 설치할 스킬 '+sk.length+'</h3></div>'+sk.map(function(x){return row(x)}).join("")+'</div>':'')+(ln.length?'<div class="cgrp"><div class="cgrp-hd"><h3>링크로 쓰는 것 '+ln.length+'</h3><small>설치 문구에는 들어가지 않아요</small></div>'+ln.map(function(x){return row(x,1)}).join("")+'</div>':''):'<div class="cempty"><b>아직 담은 스킬이 없어요</b>목록에서 담기를 누르면 여기에 모여요.</div>';
+  cEl("c-clear").hidden=!n;cEl("c-apply").hidden=!sk.length;
+  if(sk.length){cEl("c-prompt").textContent=cPrompt(sk);cEl("c-copy").textContent="스킬 "+sk.length+"개 설치 문구 복사하기"}
+  cEl("c-copy").classList.remove("done");cEl("c-status").textContent="";[].forEach.call(cEl("c-steps").children,function(li,i){li.classList.toggle("now",i===0)})}
+function cSave(){try{localStorage.setItem(CKEY,JSON.stringify(cCart))}catch(e){}cartSync()}
+function cToggle(k){var i=cCart.indexOf(k);if(i>=0)cCart.splice(i,1);else cCart.push(k);cSave()}
+function cSetBundle(keys){cBundle=keys.filter(function(k){return cMap.has(k)});cartSync()}
+document.addEventListener("click",function(e){var a=e.target.closest("[data-add]");if(a){e.preventDefault();e.stopPropagation();cToggle(a.dataset.add);return}
+  var r=e.target.closest("[data-rm]");if(r){cToggle(r.dataset.rm);cEl("c-close").focus()}},true);
+cEl("c-bundle").addEventListener("click",function(){cBundle.forEach(function(k){if(cCart.indexOf(k)<0)cCart.push(k)});cSave()});
+cEl("c-clear").addEventListener("click",function(){cCart=[];cSave()});
+cEl("c-scope").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;cScope=b.dataset.v;[].forEach.call(cEl("c-scope").children,function(x){x.setAttribute("aria-pressed",x===b)});cartSync()});
+function cOpen(){cLast=document.activeElement;cEl("c-drawer").classList.add("on");cEl("c-scrim").classList.add("on");cEl("c-bar").classList.remove("on");cEl("c-close").focus()}
+function cClose(){cEl("c-drawer").classList.remove("on");cEl("c-scrim").classList.remove("on");cartSync();if(cLast)cLast.focus()}
+cEl("c-open").addEventListener("click",cOpen);cEl("c-go").addEventListener("click",cOpen);cEl("c-close").addEventListener("click",cClose);cEl("c-scrim").addEventListener("click",cClose);
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&cEl("c-drawer").classList.contains("on"))cClose()});
+cEl("c-copy").addEventListener("click",function(){var t=cEl("c-prompt").textContent;
+  navigator.clipboard.writeText(t).then(function(){cEl("c-copy").classList.add("done");cEl("c-copy").textContent="복사했어요";cEl("c-status").textContent="Claude Code 입력창에 붙여넣고 Enter를 누르면 설치가 시작돼요.";[].forEach.call(cEl("c-steps").children,function(li,i){li.classList.toggle("now",i===1)})})
+  .catch(function(){var s=getSelection(),g=document.createRange();g.selectNodeContents(cEl("c-prompt"));s.removeAllRanges();s.addRange(g);cEl("c-status").textContent="자동 복사가 막혀 있어요. 문구를 선택해 두었으니 Ctrl+C(맥은 ⌘C)로 복사하세요."})});
+</script>
 <script>
 const $=s=>document.querySelector(s);
 const fmt=n=>n>=1000?(n/1000).toFixed(n>=100000?0:1).replace(/\.0$/,"")+"k":String(n);
@@ -1010,6 +1162,7 @@ function post(x,role,rk){
     <div class="body">
       <p class="desc">${esc(x.d)}</p>${frag}${noteHtml(x)}
       ${tagsHtml(x,`<span class="tlead">${noLink?`<span class="nm">${esc(name)}</span>`:`<a class="nm" href="${href}" target="_blank" rel="noopener">${esc(name)}</a>`}${recB(x)}</span>`)}${rk&&rk.added||""}
+      <div class="cact">${cartBtn(x)}</div>
     </div>
     ${thumbHtml(x,href,isRepo?"GitHub":"사이트",name)}
   </article>`;
@@ -1213,8 +1366,8 @@ function askScores(q){const cs=askConcepts(q),res=new Map();if(!cs.length)return
     tabs.innerHTML=PURPOSES.map(p=>`<button type="button" role="tab" id="ut-${p.id}" aria-selected="${p.id===cur}" aria-controls="uses-cards" data-t="${p.id}">${p.name}</button>`).join("");
     const p=PURPOSES.find(p=>p.id===cur);cards.setAttribute("role","tabpanel");cards.setAttribute("aria-labelledby","ut-"+cur);
     cards.innerHTML=p.items.map(([k,title])=>{const x=byKey.get(k);if(!x)return "";const href=x.kind==="repo"?ghHref(x):(x.site||"#");const nm=x.kind==="repo"?shortName(x):cap(x.n);
-      return `<a class="ucard" href="${href}" target="_blank" rel="noopener"><span class="uimg">${x.thumb?`<img src="${x.thumb}" alt="" loading="lazy" decoding="async">`:""}${x.kind==="repo"&&x.s!=null?`<span class="th-star" aria-label="GitHub 스타 ${fmt(x.s)}">${STAR}${fmt(x.s)}</span>`:""}</span><span class="uttl">${esc(title)}</span><span class="ucat">${esc(nm)}</span></a>`}).join("");
-    cards.style.scrollBehavior="auto";cards.scrollLeft=0;cards.style.scrollBehavior="";pg=0;sync();requestAnimationFrame(place)};
+      return `<a class="ucard" href="${href}" target="_blank" rel="noopener"><span class="uimg">${x.thumb?`<img src="${x.thumb}" alt="" loading="lazy" decoding="async">`:""}${x.kind==="repo"&&x.s!=null?`<span class="th-star" aria-label="GitHub 스타 ${fmt(x.s)}">${STAR}${fmt(x.s)}</span>`:""}${cartBtn(x)}</span><span class="uttl">${esc(title)}</span><span class="ucat">${esc(nm)}</span></a>`}).join("");
+    cards.style.scrollBehavior="auto";cards.scrollLeft=0;cards.style.scrollBehavior="";pg=0;sync();requestAnimationFrame(place);cSetBundle(p.items.map(i=>i[0]))};
   tabs.addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;cur=b.dataset.t;try{sessionStorage.setItem("usePurpose",cur)}catch(_){}draw();tabs.querySelector(`[data-t="${cur}"]`).focus()});
   tabs.addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const i=PURPOSES.findIndex(p=>p.id===cur);cur=PURPOSES[(i+(e.key==="ArrowRight"?1:-1)+PURPOSES.length)%PURPOSES.length].id;draw();tabs.querySelector(`[data-t="${cur}"]`).focus()});
   const go=d=>{pg=Math.max(0,Math.min(last(),pg+d));cards.scrollTo({left:pg*step()});sync()};
@@ -1327,6 +1480,7 @@ render();
   wrap(document.body);
   new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType===1&&!n.classList.contains("en"))wrap(n);else if(n.nodeType===3&&n.parentElement&&!n.parentElement.classList.contains("en"))wrap(n.parentElement)}}).observe(document.body,{childList:true,subtree:true});
 })();
+cartSync();
 </script>
 </body>
 </html>
