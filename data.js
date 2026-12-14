@@ -1873,7 +1873,7 @@ const ITEMS=[
    r:{pm:"막연한 요청을 과제 정의서 수준 프롬프트로 바꾸기",mkt:"시장 조사·기획안 질문을 구조 있게 다시 쓰기"}}
 ];
 // 오늘(2026-12-09) 이전부터 있던 항목에 추천 표시
-const RECOMMENDED=["nextlevelbuilder/ui-ux-pro-max-skill", "pbakaus/impeccable", "garrytan/gstack", "caru-ini/stack-diagram", "morluto/rea", "google-labs-code/design.md", "daangn/seed-design", "orioncactus/pretendard", "Jihwan-Suh/PyeojinGothic", "Jihwan-Suh/JayeonSans", "paper-design/shaders", "robbietilton/Compositor", "ASCII Magic", "Paper Mesh Gradient", "NEAT", "ShaderGradient", "UX Pilot Gradient Studio", "MagicPattern", "MakeGradient", "Aurora Gradient Editor", "cathrynlavery/diagram-design", "dongdongdongdongding/product_design_dongh", "pierridotite/mobile-agent-testers", "hypercodism/alpine-code", "Giting", "Junhan2/ztd-charts", "ThreeUI", "Safe Area"];
+const RECOMMENDED=["nextlevelbuilder/ui-ux-pro-max-skill", "garrytan/gstack", "caru-ini/stack-diagram", "morluto/rea", "google-labs-code/design.md", "daangn/seed-design", "orioncactus/pretendard", "Jihwan-Suh/PyeojinGothic", "Jihwan-Suh/JayeonSans", "paper-design/shaders", "robbietilton/Compositor", "ASCII Magic", "Paper Mesh Gradient", "NEAT", "ShaderGradient", "UX Pilot Gradient Studio", "MagicPattern", "MakeGradient", "Aurora Gradient Editor", "cathrynlavery/diagram-design", "dongdongdongdongding/product_design_dongh", "pierridotite/mobile-agent-testers", "hypercodism/alpine-code", "Giting", "Junhan2/ztd-charts", "ThreeUI", "Safe Area"];
 ITEMS.forEach(x=>{x.kind=x.kind||"repo"});
 ITEMS.forEach(x=>{x.rec=!x.sub&&RECOMMENDED.includes(x.n)});
 ITEMS.sort((a,b)=>(b.s??-1)-(a.s??-1));
