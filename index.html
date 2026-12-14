@@ -1003,8 +1003,16 @@ function cInst(x){return x.kind==="repo"&&x.t!=="ft"}
 function cUrl(x){return x.href||(x.kind==="repo"?"https://github.com/"+x.n:x.site||"")}
 function cartBtn(x){var k=cKey(x),on=cCart.indexOf(k)>=0;
   return '<button type="button" class="cadd" data-add="'+cEsc(k)+'" aria-pressed="'+on+'" aria-label="'+cEsc(cName(x))+(on?" 빼기":" 담기")+'"><svg class="i-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><svg class="i-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span class="t">'+(on?"담김":"담기")+'</span></button>'}
-function cPrompt(list){var where=cScope==="user"?"내 컴퓨터 전체에서 쓰게 (~/.claude/skills)":"지금 프로젝트에서만 쓰게 (.claude/skills)";
-  return "아래 스킬 "+list.length+"개를 Claude Code에 설치해 줘.\n설치할 곳: "+where+"\n\n"+list.map(function(x,i){return (i+1)+". "+cKey(x)+"\n   "+x.d+"\n   "+cUrl(x)}).join("\n\n")+"\n\n저장소마다 README에 나온 설치 방법을 따라 줘.\n실행할 명령은 먼저 보여 주고, 다 끝나면 스킬마다 부르는 방법을 한 줄씩 정리해 줘."}
+function cPrompt(list){var u=cScope==="user",sc=u?"user":"project";
+  return "아래 스킬 "+list.length+"개를 Claude Code에 설치해 줘.\n범위: "+(u?"내 컴퓨터 전체에서 쓰기":"지금 프로젝트에서만 쓰기")+"\n\n"+list.map(function(x,i){return (i+1)+". "+cKey(x)+"\n   "+x.d+"\n   "+cUrl(x)}).join("\n\n")+
+  "\n\n설치 방법\n- 저장소마다 README에 나온 방법을 그대로 따라 줘. 스킬 폴더 복사, 플러그인, MCP 서버 중 무엇이든 괜찮아.\n- 범위는 위에서 고른 대로 맞춰 줘.\n"+
+  "  · 스킬 폴더를 복사하는 방식: "+(u?"~/.claude/skills/":".claude/skills/")+" 아래에 넣기\n"+
+  "  · 플러그인 방식: claude plugin marketplace add, claude plugin install 명령에 --scope "+sc+" 붙이기\n"+
+  "  · MCP 서버 방식: claude mcp add 명령에 --scope "+sc+" 붙이기\n"+
+  "- 주소가 저장소 안 폴더(/tree/...)를 가리키면 그 스킬 폴더만 설치해 줘.\n"+
+  "- 설치 방식이 폴더 복사와 다르다는 이유로 멈추지 말고 README 방식으로 진행해 줘.\n"+
+  "- 세션마다 자동으로 실행되는 스크립트(훅)가 들어 있거나 API 키가 필요한 저장소만 설치 전에 한 번 알려 주고, 나머지는 묻지 말고 설치해 줘.\n\n"+
+  "다 끝나면 스킬마다 설치한 방식과 부르는 방법을 한 줄씩 정리해 줘."}
 function cartSync(){var picked=cCart.map(function(k){return cMap.get(k)}),sk=picked.filter(cInst),ln=picked.filter(function(x){return !cInst(x)}),n=picked.length;
   document.querySelectorAll("[data-add]").forEach(function(b){var on=cCart.indexOf(b.dataset.add)>=0;b.setAttribute("aria-pressed",on);b.querySelector(".t").textContent=on?"담김":"담기"});
   ["c-nav-n","c-d-n"].forEach(function(id){cEl(id).textContent=n;cEl(id).dataset.n=n});
