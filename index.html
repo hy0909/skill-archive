@@ -809,6 +809,9 @@ body::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100v
 .bcard .sub{color:#5b6170}
 .bcard .go{color:#2a2e37;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px rgba(17,24,39,.07)}
 .bcard:hover{box-shadow:none}
+/* 다크 모드: 그라데이션이 살짝 도는 검정 배너로 */
+:root[data-theme="dark"] .bcard{background:#0e0f12;color:#fff}:root[data-theme="dark"] .bcard::before{background:radial-gradient(75% 130% at 100% -10%,var(--glow) 0%,transparent 70%)}:root[data-theme="dark"] .bcard .sub{color:rgba(255,255,255,.66)}:root[data-theme="dark"] .bcard .go{color:rgba(255,255,255,.75);background:rgba(255,255,255,.1);box-shadow:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bcard{background:#0e0f12;color:#fff}:root:not([data-theme="light"]) .bcard::before{background:radial-gradient(75% 130% at 100% -10%,var(--glow) 0%,transparent 70%)}:root:not([data-theme="light"]) .bcard .sub{color:rgba(255,255,255,.66)}:root:not([data-theme="light"]) .bcard .go{color:rgba(255,255,255,.75);background:rgba(255,255,255,.1);box-shadow:none}}
 /* 높이는 내용만큼, 위아래 여백 같게 */
 .bcard{min-height:0;justify-content:center;padding:22px 24px;gap:5px}
 @media (max-width:900px){.bcards{grid-template-columns:repeat(2,minmax(0,1fr))}.hero.hero-ask{padding:calc(var(--nav-h,57px) + 44px) 0 40px}}
@@ -1307,8 +1310,9 @@ const ASK_SYN=[
  ["회의록","회의 내용","meeting","미팅","녹취","transcript"],
  ["폰트","글꼴","서체","font","typography","타이포"],
  ["아이콘","icon","icons","svg"],
- ["로고","logo","브랜드","brand","브랜딩"],
- ["이미지","사진","그림","image","photo","생성","일러스트","illustration","썸네일"],
+ ["로고","logo"],
+ ["브랜드","brand","브랜딩","로고","logo"],
+ ["이미지","사진","그림","image","photo","일러스트","illustration","썸네일"],
  ["배경 제거","배경 지우기","배경 지우는","배경 없애기","배경 지우","배경 제거하기","누끼","rembg","background removal","remove background"],
  ["영상","동영상","video","릴스","쇼츠","유튜브","youtube","remotion","영상 편집"],
  ["움짤","애니메이션","animation","모션","motion","lottie","gif"],
@@ -1320,7 +1324,7 @@ const ASK_SYN=[
  ["최적화","성능","performance","용량","경량화","리팩터링","refactor","simplify"],
  ["보안","security","취약점","해킹","secret","비밀키","보안 점검","vulnerability","sast","sbom","pentest","침투"],
  ["자동화","automation","workflow","워크플로","n8n","zapier","반복"],
- ["리서치","조사","research","자료","논문","paper","arxiv","딥리서치","deep research"],
+ ["리서치","조사","research","자료","논문","arxiv","딥리서치","deep research"],
  ["데이터","data","분석","analytics","차트","chart","대시보드","dashboard","시각화","sql","통계","지표"],
  ["a/b","ab","ab 테스트","실험","experiment","가설"],
  ["기획","기획서","prd","요구사항","spec","명세","스펙","로드맵","우선순위"],
@@ -1354,6 +1358,18 @@ const ASK_SYN=[
  ["노코드","no-code","드래그","비개발자","코딩 없이"],
  ["스타트업","startup","창업","창업자","founder","사업 계획","비즈니스","yc","투자","ir","피치덱","pitch"]
 ];
+// 무엇을 하려는지(만들기·고치기·점검 등)를 따로 읽어, 그 일을 실제로 해 주는 항목을 위로 올린다
+const ASK_ACT=[
+ {trig:["만들","만드","제작","생성","그리기","그리는","빌드"],terms:["만들","만드","제작","생성","편집기","editor","generation","generator","generate","build","빌드","maker","creator","그리고","그리는","직접 그"]},
+ {trig:["편집","고치","고쳐","수정","다듬"],terms:["편집","고치","고쳐","수정","다듬","editor","editing"]},
+ {trig:["검사","점검","검수","체크","확인"],terms:["검사","점검","검수","오류","linter","lint","qa","check"]},
+ {trig:["변환","바꾸","바꿔","convert"],terms:["변환","바꿔","바꾸","convert","converter"]},
+ {trig:["찾기","알아내","식별","어떤 폰트","무슨 폰트","뭔지"],terms:["알아내","알려 주는","찾아 주는","detection","detect","identify","인식"]},
+ {trig:["관리","모아 보"],terms:["관리","manager","manage","켜고 끌"]}
+];
+const askActs=q=>{const t=" "+askNorm(q)+" ",ws=t.trim().split(" ");return ASK_ACT.filter(a=>a.trig.some(g=>g.includes(" ")?t.includes(g):ws.some(w=>w.startsWith(g))))};
+const askIsAct=w=>ASK_ACT.some((a,i)=>i!==2&&a.trig.some(g=>!g.includes(" ")&&w.startsWith(g)));
+const askActHit=(hay,term)=>/^[a-z]/.test(term)?new RegExp("(^|[^a-z0-9])"+term).test(hay):hay.includes(term);
 const askNorm=s=>String(s||"").toLowerCase().replace(/[“”"'`·,.!?()\[\]{}:;]/g," ").replace(/\s+/g," ").trim();
 const askStem=w=>{if(ASK_STOP.has(w))return "";for(const s of ASK_SUF){if(w.length>s.length+1&&w.endsWith(s)){const b=w.slice(0,-s.length);return ASK_STOP.has(b)?"":b}}return w};
 function askConcepts(q){const t=askNorm(q);if(!t)return [];
@@ -1362,6 +1378,7 @@ function askConcepts(q){const t=askNorm(q);if(!t)return [];
   ASK_SYN.forEach((g,gi)=>{for(const term of g){if(term.includes(" ")&&rest.includes(" "+term+" ")){out.push({w:term,terms:g});used.add(gi);rest=rest.replace(" "+term+" "," ");break}}});
   let words=rest.trim().split(" ").filter(Boolean);
   const raw=new Map();let kept=words.map(w=>{const s=askStem(w);if(s)raw.set(s,w);return s}).filter(w=>w&&w.length>=1&&!(w.length===1&&/[a-z0-9]/.test(w)===false&&!/[가-힣]/.test(w)));
+  {const k2=kept.filter(w=>!askIsAct(w));if(k2.length||out.length)kept=k2}
   if(!kept.length&&!out.length)kept=words.filter(w=>w.length>=2);
   kept.forEach(w=>{const rw=raw.get(w)||w;const gi=ASK_SYN.findIndex(g=>g.some(term=>term===w||term===rw||(!term.includes(" ")&&term.length>=2&&w.length>term.length&&w.includes(term))));
     if(gi>=0){if(used.has(gi))return;used.add(gi);out.push({w,terms:[w,...ASK_SYN[gi]]})}else out.push({w,terms:[w]})});
@@ -1384,7 +1401,15 @@ function askScores(q){const cs=askConcepts(q),res=new Map();if(!cs.length)return
     cs.forEach((c,ci)=>{let best=0;c.terms.forEach((term,ti)=>{const tw=ti===0?1:.8;f.forEach(([hay,w])=>{if(w*tw>best&&askHit(hay,term))best=w*tw})});if(best){score+=best*idf[ci];hits++}});
     if(hits){tmp.push([x,score,hits]);if(hits>maxHits)maxHits=hits}});
   const need=cs.length>=3?Math.max(1,maxHits-1):maxHits;
-  tmp.forEach(([x,score,hits])=>{if(hits<need)return;res.set(x,score*(hits/cs.length)+Math.log10((x.s||0)+1)*.3+(x.rec?.5:0))});
+  const acts=askActs(q),wantSkill=/스킬|skill/i.test(q);
+  tmp.forEach(([x,score,hits])=>{if(hits<need)return;let act=0;
+    if(acts.length){const fa=askFields(x);
+      // 찾는 대상과 하려는 일이 같은 칸(이름·설명·태그)에 함께 있을 때만 올린다. "가볍게 만드는"처럼 상태를 바꾸는 말은 만들기로 보지 않는다
+      const f=[fa[0],fa[1],fa[3]].map(([hay,w])=>[hay.replace(/게 만(드|들)\S*/g," "),w]).filter(([hay])=>cs.some(c=>c.terms.some(term=>askHit(hay,term))));
+      acts.forEach(a=>{let best=0;a.terms.forEach(term=>f.forEach(([hay,w])=>{if(w>best&&askActHit(hay,term))best=w}));act+=best*.7})}
+    // "스킬"이라고 물으면 도구·사이트보다 스킬을 조금 앞에 둔다
+    const sk=wantSkill&&(/스킬/.test(x.d||"")||(x.tags||[]).some(t=>/skill/i.test(t)))?.6:0;
+    res.set(x,score*(hits/cs.length)+act+sk+Math.log10((x.s||0)+1)*.3+(x.rec?.5:0))});
   return res}
 (()=>{const box=document.getElementById("ask");if(!box)return;const inp=box.querySelector(".ask-in"),pop=box.querySelector(".ask-pop"),clr=box.querySelector(".ask-x");
   const EX=["상세페이지 잘 만드는 스킬","랜딩 페이지 문구 다듬기","회의록 자동 정리","PPT 만들기","앱 화면 QA","폰트 만들기"];
