@@ -881,13 +881,18 @@ body::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100v
 .cgrp-hd{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
 .cgrp-hd h3{font:600 13px/1.4 var(--f-body);color:var(--muted)}
 .cgrp-hd small{font-size:12px;color:var(--faint)}
-.ci{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--hairline-soft)}
+.ci{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center;padding:10px 0;border-bottom:1px solid var(--hairline-soft)}
 .ci:last-child{border-bottom:0}
 .ci img,.ci .ph{width:56px;height:40px;border-radius:8px;object-fit:cover;background:var(--surface-card);display:block}
 .ci b{display:block;font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.35}
 .ci div>span{display:block;font-size:12.5px;color:var(--faint);overflow-wrap:anywhere}
-.ci a{font-size:12.5px;font-weight:600;color:var(--link);text-decoration:none}
-.ci a:hover{text-decoration:underline}
+.ci .cimain{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center;color:inherit;text-decoration:none;border-radius:10px;padding:4px;margin:-4px 0 -4px -4px;min-width:0}
+a.cimain:hover{background:var(--surface-soft)}
+a.cimain:hover b{text-decoration:underline}
+a.cimain:focus-visible{outline:2px solid #4752C4;outline-offset:2px}
+.ci .ccp{height:30px;padding:0 10px;border-radius:8px;border:1px solid var(--hairline);background:var(--canvas);color:var(--body);font:600 12.5px/1 var(--f-body);cursor:pointer;white-space:nowrap}
+.ci .ccp:hover{background:var(--surface-soft);color:var(--ink)}
+.ci .ccp.done{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
 .ci .rm{width:30px;height:30px;border-radius:8px;border:0;background:transparent;color:var(--faint);cursor:pointer;display:grid;place-items:center}
 .ci .rm:hover{background:var(--surface-soft);color:var(--ink)}
 .ci .rm svg{width:15px;height:15px}
@@ -1049,7 +1054,7 @@ function cartSync(){var picked=cCart.map(function(k){return cMap.get(k)}),sk=pic
   cEl("c-stack").innerHTML=picked.filter(function(x){return x.thumb}).slice(-4).map(function(x){return '<img src="'+x.thumb+'" alt="">'}).join("");
   var left=cBundle.filter(function(k){return cCart.indexOf(k)<0}).length,bb=cEl("c-bundle");
   bb.disabled=!left;bb.textContent=left?(left===cBundle.length?"이 묶음 "+left+"개 모두 담기":"남은 "+left+"개 담기"):"묶음을 모두 담았어요";
-  function row(x,link){return '<div class="ci">'+(x.thumb?'<img src="'+x.thumb+'" alt="">':'<span class="ph"></span>')+'<div><b>'+cEsc(x.d)+'</b><span>'+cEsc(cKey(x))+'</span>'+(link&&cUrl(x)?'<a href="'+cEsc(cUrl(x))+'" target="_blank" rel="noopener">열기 ↗</a>':'')+'</div><button type="button" class="rm" data-rm="'+cEsc(cKey(x))+'" aria-label="'+cEsc(cName(x))+' 빼기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>'}
+  function row(x){var u=cUrl(x),inner=(x.thumb?'<img src="'+x.thumb+'" alt="">':'<span class="ph"></span>')+'<div><b>'+cEsc(x.d)+'</b><span>'+cEsc(cKey(x))+'</span></div>';return '<div class="ci">'+(u?'<a class="cimain" href="'+cEsc(u)+'" target="_blank" rel="noopener" title="새 탭에서 열기">'+inner+'</a>':'<div class="cimain">'+inner+'</div>')+(u?'<button type="button" class="ccp" data-ccopy="'+cEsc(cKey(x))+'" aria-label="'+cEsc(cName(x))+' 링크 복사">복사</button>':'<span></span>')+'<button type="button" class="rm" data-rm="'+cEsc(cKey(x))+'" aria-label="'+cEsc(cName(x))+' 빼기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>'}
   cEl("c-body").innerHTML=n?(sk.length?'<div class="cgrp"><div class="cgrp-hd"><h3>Claude에 설치할 스킬 '+sk.length+'</h3></div>'+sk.map(function(x){return row(x)}).join("")+'</div>':'')+(ln.length?'<div class="cgrp"><div class="cgrp-hd"><h3>링크로 쓰는 것 '+ln.length+'</h3><small>설치 문구에는 들어가지 않아요</small></div>'+ln.map(function(x){return row(x,1)}).join("")+'</div>':''):'<div class="cempty"><b>아직 담은 스킬이 없어요</b>목록에서 담기를 누르면 여기에 모여요.</div>';
   cEl("c-clear").hidden=!n;cEl("c-apply").hidden=!sk.length;
   cEl("c-links-wrap").hidden=!n;cEl("c-links").classList.remove("done");cEl("c-links").querySelector(".t").textContent="담은 "+n+"개 링크 복사";
@@ -1062,6 +1067,7 @@ document.addEventListener("click",function(e){var a=e.target.closest("[data-add]
   var cp=e.target.closest("[data-copy]");if(cp){e.preventDefault();e.stopPropagation();var x=cMap.get(cp.dataset.copy),t=cp.querySelector(".t"),done=function(ok){if(ok)cToast("설치 문구를 복사했어요",[x]);cp.classList.toggle("done",ok);t.textContent=ok?"복사됨":"복사 실패";clearTimeout(cp._t);cp._t=setTimeout(function(){cp.classList.remove("done");t.textContent="복사"},1800)};
     var txt=cPrompt([x]),old=function(){var ta=document.createElement("textarea");ta.value=txt;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand("copy")}catch(_){}ta.remove();done(ok)};
     if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(function(){done(true)},old);else old();return}
+  var cc=e.target.closest("[data-ccopy]");if(cc){e.preventDefault();e.stopPropagation();var y=cMap.get(cc.dataset.ccopy);cCopyText(cLinks([y]),function(ok){if(ok)cToast("링크를 복사했어요",[y]);cc.classList.toggle("done",ok);cc.textContent=ok?"복사됨":"복사 실패";clearTimeout(cc._t);cc._t=setTimeout(function(){cc.classList.remove("done");cc.textContent="복사"},1800)});return}
   var r=e.target.closest("[data-rm]");if(r){cToggle(r.dataset.rm);cEl("c-close").focus()}},true);
 cEl("c-bundle").addEventListener("click",function(){cBundle.forEach(function(k){if(cCart.indexOf(k)<0)cCart.push(k)});cSave()});
 cEl("c-clear").addEventListener("click",function(){cCart=[];cSave()});
