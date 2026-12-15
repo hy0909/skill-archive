@@ -855,6 +855,16 @@ body::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100v
 @media (max-width:480px){.cstack{display:none}}
 .cscrim{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s}
 .cscrim.on{opacity:1;pointer-events:auto}
+.ctoast{position:fixed;left:50%;top:20px;transform:translate(-50%,-12px);z-index:60;width:min(420px,calc(100% - 32px));padding:14px 16px;border-radius:14px;background:#17181b;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;font-family:var(--f-body)}
+.ctoast.on{opacity:1;transform:translate(-50%,0)}
+.ctoast .hd{display:flex;align-items:center;gap:6px;font:700 14px/1.3 var(--f-body);margin-bottom:10px}
+.ctoast .hd svg{width:16px;height:16px;color:#4ade80;flex:none}
+.ctoast .it+.it{margin-top:9px;padding-top:9px;border-top:1px solid rgba(255,255,255,.1)}
+.ctoast .nm{font:600 13.5px/1.35 var(--f-body)}
+.ctoast .ds{font:400 12.5px/1.45 var(--f-body);color:rgba(255,255,255,.72);margin-top:2px}
+.ctoast .ln{font:400 12px/1.4 ui-monospace,"SF Mono",Menlo,monospace;color:#93c5fd;margin-top:3px;overflow-wrap:anywhere}
+.ctoast .more{font:400 12.5px/1.4 var(--f-body);color:rgba(255,255,255,.6);margin-top:9px}
+@media (prefers-reduced-motion:reduce){.ctoast{transition:none}}
 .cdrawer{position:fixed;top:0;right:0;bottom:0;z-index:51;width:min(460px,100%);background:var(--c-panel);color:var(--body);border-left:1px solid var(--hairline);box-shadow:var(--c-lift);display:flex;flex-direction:column;transform:translateX(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);visibility:hidden}
 .cdrawer.on{transform:none;visibility:visible}
 @media (prefers-reduced-motion:reduce){.cbar,.cdrawer,.cscrim{transition:none}}
@@ -984,6 +994,7 @@ body::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100v
   <div class="tx"><b id="c-bar-n"></b><span id="c-bar-names"></span></div>
   <button type="button" class="go" id="c-go">Claude에 적용하기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
 </div>
+<div class="ctoast" id="c-toast" role="status" aria-live="polite"></div>
 <div class="cscrim" id="c-scrim"></div>
 <aside class="cdrawer" id="c-drawer" role="dialog" aria-modal="true" aria-labelledby="c-h">
   <div class="cd-hd"><h2 id="c-h">담은 스킬 <span class="ccount" id="c-d-n" data-n="0">0</span></h2>
@@ -1048,7 +1059,7 @@ function cSave(){try{localStorage.setItem(CKEY,JSON.stringify(cCart))}catch(e){}
 function cToggle(k){var i=cCart.indexOf(k);if(i>=0)cCart.splice(i,1);else cCart.push(k);cSave()}
 function cSetBundle(keys){cBundle=keys.filter(function(k){return cMap.has(k)});cartSync()}
 document.addEventListener("click",function(e){var a=e.target.closest("[data-add]");if(a){e.preventDefault();e.stopPropagation();cToggle(a.dataset.add);return}
-  var cp=e.target.closest("[data-copy]");if(cp){e.preventDefault();e.stopPropagation();var x=cMap.get(cp.dataset.copy),t=cp.querySelector(".t"),done=function(ok){cp.classList.toggle("done",ok);t.textContent=ok?"복사됨":"복사 실패";clearTimeout(cp._t);cp._t=setTimeout(function(){cp.classList.remove("done");t.textContent="복사"},1800)};
+  var cp=e.target.closest("[data-copy]");if(cp){e.preventDefault();e.stopPropagation();var x=cMap.get(cp.dataset.copy),t=cp.querySelector(".t"),done=function(ok){if(ok)cToast("설치 문구를 복사했어요",[x]);cp.classList.toggle("done",ok);t.textContent=ok?"복사됨":"복사 실패";clearTimeout(cp._t);cp._t=setTimeout(function(){cp.classList.remove("done");t.textContent="복사"},1800)};
     var txt=cPrompt([x]),old=function(){var ta=document.createElement("textarea");ta.value=txt;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand("copy")}catch(_){}ta.remove();done(ok)};
     if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(function(){done(true)},old);else old();return}
   var r=e.target.closest("[data-rm]");if(r){cToggle(r.dataset.rm);cEl("c-close").focus()}},true);
@@ -1059,13 +1070,18 @@ function cOpen(){cLast=document.activeElement;cEl("c-drawer").classList.add("on"
 function cClose(){cEl("c-drawer").classList.remove("on");cEl("c-scrim").classList.remove("on");cartSync();if(cLast)cLast.focus()}
 cEl("c-open").addEventListener("click",cOpen);cEl("c-go").addEventListener("click",cOpen);cEl("c-close").addEventListener("click",cClose);cEl("c-scrim").addEventListener("click",cClose);
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&cEl("c-drawer").classList.contains("on"))cClose()});
+function cToast(title,list){var el=cEl("c-toast"),max=3;
+  el.innerHTML='<div class="hd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'+cEsc(title)+'</div>'+
+    list.slice(0,max).map(function(x){return '<div class="it"><div class="nm">'+cEsc(cKey(x))+'</div><div class="ds">'+cEsc(x.d)+'</div><div class="ln">'+cEsc(cUrl(x))+'</div></div>'}).join("")+
+    (list.length>max?'<div class="more">외 '+(list.length-max)+'개</div>':'');
+  el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove("on")},4000)}
 function cLinks(list){return list.map(function(x,i){return (i+1)+". "+cKey(x)+" ("+x.d+")\n   "+cUrl(x)}).join("\n")}
 function cCopyText(txt,cb){var old=function(){var ta=document.createElement("textarea");ta.value=txt;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand("copy")}catch(_){}ta.remove();cb(ok)};
   if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(function(){cb(true)},old);else old()}
 cEl("c-links").addEventListener("click",function(){var b=this,picked=cCart.map(function(k){return cMap.get(k)}).filter(function(x){return cUrl(x)});
-  cCopyText(cLinks(picked),function(ok){b.classList.toggle("done",ok);b.querySelector(".t").textContent=ok?"링크 "+picked.length+"개 복사했어요":"복사가 막혔어요"})});
+  cCopyText(cLinks(picked),function(ok){b.classList.toggle("done",ok);b.querySelector(".t").textContent=ok?"링크 "+picked.length+"개 복사했어요":"복사가 막혔어요";if(ok)cToast("링크 "+picked.length+"개를 복사했어요",picked)})});
 cEl("c-copy").addEventListener("click",function(){var t=cEl("c-prompt").textContent;
-  navigator.clipboard.writeText(t).then(function(){cEl("c-copy").classList.add("done");cEl("c-copy").textContent="복사했어요";cEl("c-status").textContent="Claude Code 입력창에 붙여넣고 Enter를 누르면 설치가 시작돼요.";[].forEach.call(cEl("c-steps").children,function(li,i){li.classList.toggle("now",i===1)})})
+  navigator.clipboard.writeText(t).then(function(){cToast("설치 문구를 복사했어요",cCart.map(function(k){return cMap.get(k)}).filter(cInst));cEl("c-copy").classList.add("done");cEl("c-copy").textContent="복사했어요";cEl("c-status").textContent="Claude Code 입력창에 붙여넣고 Enter를 누르면 설치가 시작돼요.";[].forEach.call(cEl("c-steps").children,function(li,i){li.classList.toggle("now",i===1)})})
   .catch(function(){var s=getSelection(),g=document.createRange();g.selectNodeContents(cEl("c-prompt"));s.removeAllRanges();s.addRange(g);cEl("c-status").textContent="자동 복사가 막혀 있어요. 문구를 선택해 두었으니 Ctrl+C(맥은 ⌘C)로 복사하세요."})});
 </script>
 <script>
