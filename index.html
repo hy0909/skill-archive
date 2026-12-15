@@ -830,10 +830,13 @@ body::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100v
 .cadd .i-on{display:none}
 .cadd[aria-pressed="true"]{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
 .cadd[aria-pressed="true"] .i-on{display:block}.cadd[aria-pressed="true"] .i-off{display:none}
-.post .cact{margin-top:-2px;display:flex}
-.uimg .cadd{position:absolute;left:8px;top:8px;height:28px;border-color:transparent;background:rgba(255,255,255,.94);color:#111;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.post .cact{margin-top:-2px;display:flex;gap:6px}
+.qcopy.done{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.uact{position:absolute;left:8px;top:8px;display:flex;gap:6px;z-index:2}
+.uimg .cadd{position:relative;height:28px;border-color:transparent;background:rgba(255,255,255,.94);color:#111;box-shadow:0 1px 3px rgba(0,0,0,.25)}
 .uimg .cadd:hover{background:#fff}
 .uimg .cadd[aria-pressed="true"]{background:#111;color:#fff}
+.uimg .qcopy.done{background:#111;color:#fff}
 .uses-hd{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .uses-hd .calladd{margin-left:auto;height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--hairline);background:var(--canvas);color:var(--ink);font:600 14px/1 var(--f-body);cursor:pointer;white-space:nowrap}
 .uses-hd .calladd:hover{background:var(--surface-soft)}
@@ -1003,6 +1006,9 @@ function cInst(x){return x.kind==="repo"&&x.t!=="ft"}
 function cUrl(x){return x.href||(x.kind==="repo"?"https://github.com/"+x.n:x.site||"")}
 function cartBtn(x){var k=cKey(x),on=cCart.indexOf(k)>=0;
   return '<button type="button" class="cadd" data-add="'+cEsc(k)+'" aria-pressed="'+on+'" aria-label="'+cEsc(cName(x))+(on?" 빼기":" 담기")+'"><svg class="i-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><svg class="i-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span class="t">'+(on?"담김":"담기")+'</span></button>'}
+function copyBtn(x){if(!cInst(x))return "";
+  return '<button type="button" class="cadd qcopy" data-copy="'+cEsc(cKey(x))+'" aria-label="'+cEsc(cName(x))+' 설치 문구 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.7a2.2 2.2 0 0 0-2.2-2.2H6.7a2.2 2.2 0 0 0-2.2 2.2v6.6a2.2 2.2 0 0 0 2.2 2.2h1.8"/></svg><span class="t">복사</span></button>'}
+function actBtns(x){return cartBtn(x)+copyBtn(x)}
 function cPrompt(list){var u=cScope==="user",sc=u?"user":"project";
   return "아래 스킬 "+list.length+"개를 Claude Code에 설치해 줘.\n범위: "+(u?"내 컴퓨터 전체에서 쓰기":"지금 프로젝트에서만 쓰기")+"\n\n"+list.map(function(x,i){return (i+1)+". "+cKey(x)+"\n   "+x.d+"\n   "+cUrl(x)}).join("\n\n")+
   "\n\n설치 방법\n- 저장소마다 README에 나온 방법을 그대로 따라 줘. 스킬 폴더 복사, 플러그인, MCP 서버 중 무엇이든 괜찮아.\n- 범위는 위에서 고른 대로 맞춰 줘.\n"+
@@ -1030,6 +1036,9 @@ function cSave(){try{localStorage.setItem(CKEY,JSON.stringify(cCart))}catch(e){}
 function cToggle(k){var i=cCart.indexOf(k);if(i>=0)cCart.splice(i,1);else cCart.push(k);cSave()}
 function cSetBundle(keys){cBundle=keys.filter(function(k){return cMap.has(k)});cartSync()}
 document.addEventListener("click",function(e){var a=e.target.closest("[data-add]");if(a){e.preventDefault();e.stopPropagation();cToggle(a.dataset.add);return}
+  var cp=e.target.closest("[data-copy]");if(cp){e.preventDefault();e.stopPropagation();var x=cMap.get(cp.dataset.copy),t=cp.querySelector(".t"),done=function(ok){cp.classList.toggle("done",ok);t.textContent=ok?"복사됨":"복사 실패";clearTimeout(cp._t);cp._t=setTimeout(function(){cp.classList.remove("done");t.textContent="복사"},1800)};
+    var txt=cPrompt([x]),old=function(){var ta=document.createElement("textarea");ta.value=txt;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand("copy")}catch(_){}ta.remove();done(ok)};
+    if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(function(){done(true)},old);else old();return}
   var r=e.target.closest("[data-rm]");if(r){cToggle(r.dataset.rm);cEl("c-close").focus()}},true);
 cEl("c-bundle").addEventListener("click",function(){cBundle.forEach(function(k){if(cCart.indexOf(k)<0)cCart.push(k)});cSave()});
 cEl("c-clear").addEventListener("click",function(){cCart=[];cSave()});
@@ -1170,7 +1179,7 @@ function post(x,role,rk){
     <div class="body">
       <p class="desc">${esc(x.d)}</p>${frag}${noteHtml(x)}
       ${tagsHtml(x,`<span class="tlead">${noLink?`<span class="nm">${esc(name)}</span>`:`<a class="nm" href="${href}" target="_blank" rel="noopener">${esc(name)}</a>`}${recB(x)}</span>`)}${rk&&rk.added||""}
-      <div class="cact">${cartBtn(x)}</div>
+      <div class="cact">${actBtns(x)}</div>
     </div>
     ${thumbHtml(x,href,isRepo?"GitHub":"사이트",name)}
   </article>`;
@@ -1374,7 +1383,7 @@ function askScores(q){const cs=askConcepts(q),res=new Map();if(!cs.length)return
     tabs.innerHTML=PURPOSES.map(p=>`<button type="button" role="tab" id="ut-${p.id}" aria-selected="${p.id===cur}" aria-controls="uses-cards" data-t="${p.id}">${p.name}</button>`).join("");
     const p=PURPOSES.find(p=>p.id===cur);cards.setAttribute("role","tabpanel");cards.setAttribute("aria-labelledby","ut-"+cur);
     cards.innerHTML=p.items.map(([k,title])=>{const x=byKey.get(k);if(!x)return "";const href=x.kind==="repo"?ghHref(x):(x.site||"#");const nm=x.kind==="repo"?shortName(x):cap(x.n);
-      return `<a class="ucard" href="${href}" target="_blank" rel="noopener"><span class="uimg">${x.thumb?`<img src="${x.thumb}" alt="" loading="lazy" decoding="async">`:""}${x.kind==="repo"&&x.s!=null?`<span class="th-star" aria-label="GitHub 스타 ${fmt(x.s)}">${STAR}${fmt(x.s)}</span>`:""}${cartBtn(x)}</span><span class="uttl">${esc(title)}</span><span class="ucat">${esc(nm)}</span></a>`}).join("");
+      return `<a class="ucard" href="${href}" target="_blank" rel="noopener"><span class="uimg">${x.thumb?`<img src="${x.thumb}" alt="" loading="lazy" decoding="async">`:""}${x.kind==="repo"&&x.s!=null?`<span class="th-star" aria-label="GitHub 스타 ${fmt(x.s)}">${STAR}${fmt(x.s)}</span>`:""}<span class="uact">${actBtns(x)}</span></span><span class="uttl">${esc(title)}</span><span class="ucat">${esc(nm)}</span></a>`}).join("");
     cards.style.scrollBehavior="auto";cards.scrollLeft=0;cards.style.scrollBehavior="";pg=0;sync();requestAnimationFrame(place);cSetBundle(p.items.map(i=>i[0]))};
   tabs.addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;cur=b.dataset.t;try{sessionStorage.setItem("usePurpose",cur)}catch(_){}draw();tabs.querySelector(`[data-t="${cur}"]`).focus()});
   tabs.addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const i=PURPOSES.findIndex(p=>p.id===cur);cur=PURPOSES[(i+(e.key==="ArrowRight"?1:-1)+PURPOSES.length)%PURPOSES.length].id;draw();tabs.querySelector(`[data-t="${cur}"]`).focus()});
