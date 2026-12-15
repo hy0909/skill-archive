@@ -1028,7 +1028,7 @@ a.cimain:focus-visible{outline:2px solid #4752C4;outline-offset:2px}
     <p class="cstatus" id="c-links-status" role="status" aria-live="polite">설치 없이 쓰려면 링크를 Claude에 붙여넣고 "이 스킬 읽고 바로 적용해 줘"라고 하면 돼요.</p>
   </div>
 </aside>
-<script src="data.js?v=20261215e"></script>
+<script src="data.js?v=20261215f"></script>
 <script>
 /* ── 장바구니 시안 ── 글꼴(ft)과 웹사이트는 담기만 되고 설치 문구에는 안 들어간다 */
 var CKEY="skill-cart",cCart=[],cScope="project",cBundle=[],cLast=null;
@@ -1427,7 +1427,7 @@ function askScores(q){const cs=askConcepts(q),res=new Map();if(!cs.length)return
   // 흔한 낱말(예: 깃허브)은 덜, 드문 낱말(예: 보안)은 더 무겁게 본다
   const N=ITEMS.length,idf=cs.map(c=>{let df=0;ITEMS.forEach(x=>{const f=askFields(x);if(c.terms.some(term=>f.some(([hay])=>askHit(hay,term))))df++});return df?Math.max(.35,Math.log((N+1)/df)/Math.log(N+1)):1});
   ITEMS.forEach(x=>{const f=askFields(x);let score=0,hits=0;
-    cs.forEach((c,ci)=>{let best=0;c.terms.forEach((term,ti)=>{const tw=ti===0?1:.8;f.forEach(([hay,w])=>{if(w*tw>best&&askHit(hay,term))best=w*tw})});if(best){score+=best*idf[ci];hits++}});
+    cs.forEach((c,ci)=>{let best=0;c.terms.forEach((term,ti)=>{const tw=ti===0?1:c.act?.6:.8;f.forEach(([hay,w])=>{if(w*tw>best&&askHit(hay,term))best=w*tw})});if(best){score+=best*idf[ci];hits++}});
     if(hits){tmp.push([x,score,hits]);if(hits>maxHits)maxHits=hits}});
   const need=cs.length>=3?Math.max(1,maxHits-1):maxHits;
   const acts=cs.some(c=>!c.act)?askActs(q):[],wantSkill=/스킬|skill/i.test(q);
