@@ -1024,7 +1024,7 @@ a.cimain:focus-visible{outline:2px solid #4752C4;outline-offset:2px}
     <p class="cstatus" id="c-links-status" role="status" aria-live="polite">설치 없이 쓰려면 링크를 Claude에 붙여넣고 "이 스킬 읽고 바로 적용해 줘"라고 하면 돼요.</p>
   </div>
 </aside>
-<script src="data.js?v=20261215d"></script>
+<script src="data.js?v=20261215e"></script>
 <script>
 /* ── 장바구니 시안 ── 글꼴(ft)과 웹사이트는 담기만 되고 설치 문구에는 안 들어간다 */
 var CKEY="skill-cart",cCart=[],cScope="project",cBundle=[],cLast=null;
@@ -1201,6 +1201,7 @@ function useHtml(x,role){
   // 활용 목적은 한 줄만 (직군 순서상 첫 번째)
   const r=ROLES.find(r=>x.r[r.id]);return r?fragBox(esc(x.r[r.id])):""}
 // 태그 줄: 직군 + 분류 + 언어 (영문 키워드는 화면에 안 보이고 검색에만 쓰임). 목록·순위 같이 씀
+const HIDE_KW=new Set(["pre-release","pro-research","end-to-end","code-optimize"]);
 function tagsHtml(x,lead=""){const t=topicOf(x.t),lang=langOf(x);
   const all=[...ROLES.filter(r=>x.r[r.id]).map(r=>`<a class="rb ${r.id}" href="#role-${r.id}">${r.name}</a>`),`<a class="chip" href="#topic-${x.t}">${t.name}</a>`,...(x.also||[]).map(id=>`<a class="chip" href="#topic-${id}">${topicOf(id).name}</a>`),...(lang?[`<a class="chip" href="${langHref(lang)}">${esc(lang)}</a>`]:[])];
   // PC는 4개까지, 휴대폰은 직군 1개 + 분류 1개만 보이고 나머지는 말풍선으로
@@ -1209,7 +1210,7 @@ function tagsHtml(x,lead=""){const t=topicOf(x.t),lang=langOf(x);
   const cls=(s,c)=>c?s.replace(/^<a class="/,`<a class="${c} `):s;
   const vis=all.map((s,i)=>i<4?cls(s,mob.has(i)?"":"mh"):mob.has(i)?cls(s,"dh"):"").join("");
   const rest=all.map((s,i)=>{const d=i<4,m=mob.has(i);return d&&m?"":cls(s,d?"pm":m?"pd":"")}).join("");
-  const kws=(x.tags||[]).filter(k=>!lang||kwLabel(k).toLowerCase()!==String(lang).toLowerCase()).map(k=>`<button type="button" class="chip kw" data-kw="${esc(k)}">${esc(kwLabel(k))}</button>`).join("");
+  const kws=(x.tags||[]).filter(k=>!HIDE_KW.has(k)).filter(k=>!lang||kwLabel(k).toLowerCase()!==String(lang).toLowerCase()).map(k=>`<button type="button" class="chip kw" data-kw="${esc(k)}">${esc(kwLabel(k))}</button>`).join("");
   return `<div class="tags">${lead}${vis}<span class="tmorew${all.length<=4?" only4":""}"><button type="button" class="tmore" aria-expanded="false" aria-label="태그 더 보기"><i></i><i></i></button><span class="tpop" role="dialog" aria-label="태그" hidden>${rest}${kws}</span></span></div>`}
 function post(x,role,rk){
   const t=topicOf(x.t);const isRepo=x.kind==="repo",noLink=x.kind==="name";
@@ -1291,7 +1292,7 @@ $("#bar").addEventListener("click",e=>{const b=e.target.closest("[data-src]");if
 // 스킬 찾기: 문장으로 적어도 무료로, 브라우저 안에서 맞는 스킬을 고른다.
 // 1) 군더더기 말과 조사를 걸러 핵심 낱말만 남기고 2) 비슷한 말로 넓힌 뒤 3) 설명·활용 목적·태그·추천 칩에서 맞는 정도를 점수로 매긴다.
 const ASK_TAGS=new Set(ITEMS.flatMap(x=>x.tags||[]).map(t=>String(t).toLowerCase()));
-const ASK_STOP=new Set("스킬 스킬들 스킬을 도구 도구들 툴 추천 추천해 추천해줘 추천좀 찾아 찾아줘 찾기 알려줘 알려 줘 좀 잘 더 하는 해주는 해 주는 할 수 있는 있는 쓸 만한 위한 같은 관련 방법 쉽게 빨리 좋은 괜찮은 최고 무료 오픈소스 것 거 게 걸 뭐 뭐가 어떤 무슨 있어 있나 있을까 없나 해줘 하고 싶어 싶은 싶다 원해 필요해 필요한 만드는 만들어 만들 만드는데 만들어주는 만들어 주는 만들기 하기 쓰는 쓰기 돕는 도와주는 다듬기 다듬는 다듬어 정리 정리해 정리하는 자동 자동으로 지우는 지우기 없애는 파일 읽기 읽는 바꾸는 고치는 찾는 보는 화면 ai 에이전트 agent skill skills tool tools for the a an to with of and".split(" "));
+const ASK_STOP=new Set("스킬 스킬들 스킬을 도구 도구들 툴 추천 추천해 추천해줘 추천좀 찾아 찾아줘 찾기 알려줘 알려 줘 좀 잘 더 하는 해주는 해 주는 할 수 있는 있는 쓸 만한 위한 같은 관련 방법 쉽게 빨리 좋은 괜찮은 최고 무료 오픈소스 것 거 게 걸 뭐 뭐가 어떤 무슨 있어 있나 있을까 없나 해줘 하고 싶어 싶은 싶다 원해 필요해 필요한 만드는 만들어 만들 만드는데 만들어주는 만들어 주는 만들기 하기 쓰는 쓰기 돕는 도와주는 다듬기 다듬는 다듬어 정리 정리해 정리하는 자동 자동으로 지우는 지우기 없애는 파일 읽기 읽는 바꾸는 고치는 찾는 보는 화면 ai 에이전트 agent skill skills tool tools for the a an to with of and 만들 만드 만들기 만드는 만들어 만들어줘 돌리 돌리는 돌려 실행 실행하는 쓰는 쓰기 사용 사용하는 하고 싶어 싶은 해보고 되는지 어디 여러개 여러 개 한번에 한 번에 ai".split(" "));
 const ASK_SUF=["에서는","으로는","에서","으로","하는","해주는","하기","하게","되는","이랑","에게","한테","을","를","이","가","은","는","에","로","와","과","랑","의","도","만","용"];
 const ASK_SYN=[
  ["상세페이지","상세 페이지","상세","상품 페이지","제품 페이지","쇼핑몰","커머스","ecommerce","e-commerce","detail","product page"],
@@ -1314,9 +1315,9 @@ const ASK_SYN=[
  ["디자인 시스템","design system","토큰","token","컴포넌트","component"],
  ["색","색상","컬러","color","palette","팔레트","그라데이션","gradient"],
  ["qa","테스트","test","testing","점검","검수","e2e","playwright","버그","bug"],
- ["코드 리뷰","리뷰","review","검토","code review"],
+ ["코드 리뷰","코드 검토","code review","pr 리뷰","리뷰어","reviewer","code-review"],
  ["최적화","성능","performance","용량","경량화","리팩터링","refactor","simplify"],
- ["보안","security","취약점","해킹","secret","비밀키"],
+ ["보안","security","취약점","해킹","secret","비밀키","보안 점검","vulnerability","sast","sbom","pentest","침투"],
  ["자동화","automation","workflow","워크플로","n8n","zapier","반복"],
  ["리서치","조사","research","자료","논문","paper","arxiv","딥리서치","deep research"],
  ["데이터","data","분석","analytics","차트","chart","대시보드","dashboard","시각화","sql","통계","지표"],
@@ -1324,15 +1325,33 @@ const ASK_SYN=[
  ["기획","기획서","prd","요구사항","spec","명세","스펙","로드맵","우선순위"],
  ["마케팅","marketing","광고","seo","검색 노출","sns","소셜","홍보","캠페인"],
  ["사내","사내 ai","work os","work-os","slack","슬랙","노션","notion","jira","지라","협업","그룹웨어"],
- ["메모리","기억","memory","위키","wiki","rag","지식","knowledge","검색 증강"],
+ ["메모리","기억","memory","위키","wiki","rag","지식","knowledge","검색 증강","세컨드 브레인","second brain","옵시디언","obsidian"],
  ["한국","한국어","korean","카톡","카카오","hwp","hwpx","한글 파일","공공","법령","korea"],
  ["게임","game","유니티","unity","godot","언리얼"],
  ["모바일","앱","app","ios","android","안드로이드","아이폰"],
  ["웹","웹사이트","website","web","프론트","frontend","react","next"],
- ["클론","복제","clone","베끼기","크롤링","crawl","scrape","스크랩"],
+ ["클론","복제","clone","베끼기","따라 만들","따라만들","따라","똑같이","크롤링","crawl","crawling","scrape","scraping","스크랩","수집"],
  ["매장","가게","자영업","사장","소상공인","오프라인","전단지","메뉴판"],
  ["음성","voice","tts","음악","music","오디오","audio","자막"],
- ["조언","멘토","토론","advisor","council","페르소나","persona"]
+ ["조언","멘토","토론","advisor","council","페르소나","persona"],
+ ["멀티 에이전트","여러 에이전트","에이전트 여러","에이전트들","병렬","동시에","동시","여러 개","parallel","multi-agent","multi agent","swarm","오케스트레이터","오케스트레이션","orchestration","orchestrator","지휘","하위 에이전트","subagent","sub-agents"],
+ ["깃허브","github","git","저장소","레포","repo","pr","풀리퀘스트","pull request"],
+ ["예약","booking","캘린더","calendar","일정","schedule","scheduling","예약 관리"],
+ ["결제","payment","pg","pay","정산","청구","invoice","인보이스","포트원","portone"],
+ ["로컬","local","내 컴퓨터","self-hosted","셀프 호스팅","on-device","ollama","오프라인 실행","개인정보"],
+ ["컴퓨터 조작","컴퓨터 사용","computer use","computer-use","마우스","키보드","화면 조작","cua","데스크톱 자동화"],
+ ["브라우저","browser","크롬","chrome","웹 자동화","browser automation","headless"],
+ ["인스타그램","인스타","instagram","릴스","reels"],
+ ["링크드인","linkedin"],
+ ["이력서","resume","cv","자기소개서","자소서","포트폴리오","portfolio","면접","interview","채용","구직","job"],
+ ["프롬프트","prompt","prompts","프롬프팅","지시문"],
+ ["mcp","mcp 서버","model context protocol","연결","커넥터","connector"],
+ ["코딩 에이전트","coding agent","coding-agent","claude code","claude-code","codex","cursor","gemini cli"],
+ ["토큰 절약","토큰","token-saving","비용 절감","컨텍스트","context","압축"],
+ ["컴포넌트","ui 부품","부품","components","react","shadcn","버튼"],
+ ["감사","평가","evaluation","eval","audit","검증","벤치마크","benchmark"],
+ ["노코드","no-code","드래그","비개발자","코딩 없이"],
+ ["스타트업","startup","창업","창업자","founder","사업 계획","비즈니스","yc","투자","ir","피치덱","pitch"]
 ];
 const askNorm=s=>String(s||"").toLowerCase().replace(/[“”"'`·,.!?()\[\]{}:;]/g," ").replace(/\s+/g," ").trim();
 const askStem=w=>{if(ASK_STOP.has(w))return "";for(const s of ASK_SUF){if(w.length>s.length+1&&w.endsWith(s)){const b=w.slice(0,-s.length);return ASK_STOP.has(b)?"":b}}return w};
@@ -1341,9 +1360,9 @@ function askConcepts(q){const t=askNorm(q);if(!t)return [];
   const out=[],used=new Set();let rest=" "+t+" ";
   ASK_SYN.forEach((g,gi)=>{for(const term of g){if(term.includes(" ")&&rest.includes(" "+term+" ")){out.push({w:term,terms:g});used.add(gi);rest=rest.replace(" "+term+" "," ");break}}});
   let words=rest.trim().split(" ").filter(Boolean);
-  let kept=words.map(askStem).filter(w=>w&&w.length>=1&&!(w.length===1&&/[a-z0-9]/.test(w)===false&&!/[가-힣]/.test(w)));
+  const raw=new Map();let kept=words.map(w=>{const s=askStem(w);if(s)raw.set(s,w);return s}).filter(w=>w&&w.length>=1&&!(w.length===1&&/[a-z0-9]/.test(w)===false&&!/[가-힣]/.test(w)));
   if(!kept.length&&!out.length)kept=words.filter(w=>w.length>=2);
-  kept.forEach(w=>{const gi=ASK_SYN.findIndex(g=>g.some(term=>term===w||(!term.includes(" ")&&term.length>=2&&w.length>term.length&&w.includes(term))));
+  kept.forEach(w=>{const rw=raw.get(w)||w;const gi=ASK_SYN.findIndex(g=>g.some(term=>term===w||term===rw||(!term.includes(" ")&&term.length>=2&&w.length>term.length&&w.includes(term))));
     if(gi>=0){if(used.has(gi))return;used.add(gi);out.push({w,terms:[w,...ASK_SYN[gi]]})}else out.push({w,terms:[w]})});
   return out}
 const askHay=new Map();
@@ -1353,13 +1372,15 @@ Object.values(USES).forEach(u=>(u.keys||[]).forEach(k=>{const a=askPurp.get(k)||
 function askFields(x){let f=askHay.get(x);if(f)return f;const key=x.sub?x.n+"#"+x.sub:x.n;
   f=[[askNorm(x.n.replace(/[\/_-]/g," ")+" "+(x.sub||"").replace(/[_-]/g," ")),5],[askNorm(x.d),5],[askNorm((askPurp.get(key)||[]).join(" ")),4],
      [askNorm((x.tags||[]).map(t=>t+" "+String(t).replace(/[-_]/g," ")).join(" ")),4],[askNorm(Object.values(x.r||{}).join(" ")),3],
-     [askNorm([x.t,...(x.also||[])].map(id=>topicOf(id)?.name||"").join(" ")),3],[askNorm(x.note||""),1]];
+     [askNorm(topicOf(x.t)?.name||""),5],[askNorm((x.also||[]).map(id=>topicOf(id)?.name||"").join(" ")+" "+(topicOf(x.t)?.desc||"")),3],[askNorm(x.note||""),1]];
   askHay.set(x,f);return f}
 const askHit=(hay,term)=>/^[a-z0-9][a-z0-9 +#./-]*$/.test(term)&&term.length<=3?new RegExp("(^|[^a-z0-9])"+term.replace(/[.+#/-]/g,"\\$&")+"($|[^a-z0-9])").test(hay):hay.includes(term);
 function askScores(q){const cs=askConcepts(q),res=new Map();if(!cs.length)return res;
   const tmp=[];let maxHits=0;
+  // 흔한 낱말(예: 깃허브)은 덜, 드문 낱말(예: 보안)은 더 무겁게 본다
+  const N=ITEMS.length,idf=cs.map(c=>{let df=0;ITEMS.forEach(x=>{const f=askFields(x);if(c.terms.some(term=>f.some(([hay])=>askHit(hay,term))))df++});return df?Math.max(.35,Math.log((N+1)/df)/Math.log(N+1)):1});
   ITEMS.forEach(x=>{const f=askFields(x);let score=0,hits=0;
-    cs.forEach(c=>{let best=0;c.terms.forEach((term,ti)=>{const tw=ti===0?1:.8;f.forEach(([hay,w])=>{if(w*tw>best&&askHit(hay,term))best=w*tw})});if(best){score+=best;hits++}});
+    cs.forEach((c,ci)=>{let best=0;c.terms.forEach((term,ti)=>{const tw=ti===0?1:.8;f.forEach(([hay,w])=>{if(w*tw>best&&askHit(hay,term))best=w*tw})});if(best){score+=best*idf[ci];hits++}});
     if(hits){tmp.push([x,score,hits]);if(hits>maxHits)maxHits=hits}});
   const need=cs.length>=3?Math.max(1,maxHits-1):maxHits;
   tmp.forEach(([x,score,hits])=>{if(hits<need)return;res.set(x,score*(hits/cs.length)+Math.log10((x.s||0)+1)*.3+(x.rec?.5:0))});
@@ -1386,7 +1407,7 @@ function askScores(q){const cs=askConcepts(q),res=new Map();if(!cs.length)return
     const ph=$(".pagehead"),nav=$(".topnav");if(ph)scrollTo({top:ph.getBoundingClientRect().top+scrollY-(nav?nav.offsetHeight:0)-16,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})};
   inp.addEventListener("input",()=>{clearTimeout(timer);timer=setTimeout(draw,90)});
   inp.addEventListener("focus",draw);
-  inp.addEventListener("keydown",e=>{const n=pop.querySelectorAll("[data-i]").length;
+  inp.addEventListener("keydown",e=>{if(e.isComposing||e.keyCode===229)return;const n=pop.querySelectorAll("[data-i]").length;
     if(e.key==="ArrowDown"&&n){e.preventDefault();if(pop.hidden)draw();sel=(sel+1)%n;mark()}
     else if(e.key==="ArrowUp"&&n){e.preventDefault();sel=sel<=0?n-1:sel-1;mark()}
     else if(e.key==="Enter"){e.preventDefault();const cur=pop.querySelector(`[data-i="${sel}"]`);if(cur&&!cur.hasAttribute("data-all")){window.open(cur.href,"_blank","noopener")}else showAll()}
@@ -1491,7 +1512,7 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change",syncTheme);
   btn.addEventListener("click",()=>nav.classList.contains("open")?close():open());
   dim.addEventListener("click",close);
   mainnav.addEventListener("click",e=>{if(e.target.closest("a"))close()});
-  $("#q").addEventListener("keydown",e=>{if(e.key==="Enter"&&mq.matches){$("#q").blur();close()}});
+  $("#q").addEventListener("keydown",e=>{if(e.isComposing||e.keyCode===229)return;if(e.key==="Enter"&&mq.matches){$("#q").blur();close()}});
   addEventListener("keydown",e=>{if(e.key==="Escape")close()});
 })();
 render();
