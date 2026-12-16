@@ -804,14 +804,14 @@ body::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100v
 .bcard .sub{font:400 14px/1.45 var(--f-body);color:rgba(255,255,255,.66)}
 .bcard .go{position:absolute;top:18px;right:18px;font:600 12px/1 var(--f-body);color:rgba(255,255,255,.75);padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.1)}
 /* 배너 카드: 연한 바탕 + 어두운 글씨. 카드마다 원래 강조색(--glow)을 옅게 깔아 톤을 맞춤 */
-.bcard{background:color-mix(in srgb,var(--glow) 28%,#fbfbfc);color:#16181d;box-shadow:none;border:0}
-.bcard::before{background:radial-gradient(80% 140% at 100% -10%,color-mix(in srgb,var(--glow) 90%,transparent) 0%,transparent 72%),radial-gradient(55% 90% at 100% -10%,color-mix(in srgb,var(--glow) 60%,transparent) 0%,transparent 70%)}
+.bcard{background:color-mix(in srgb,var(--glow) 16%,#fbfbfc);color:#16181d;box-shadow:none;border:0}
+.bcard::before{background:radial-gradient(70% 120% at 100% -10%,color-mix(in srgb,var(--glow) 55%,transparent) 0%,transparent 70%)}
 .bcard .sub{color:#5b6170}
 .bcard .go{color:#2a2e37;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px rgba(17,24,39,.07)}
 .bcard:hover{box-shadow:none}
-/* 다크 모드: 강조색이 살짝 섞인 진한 바탕에 그라데이션을 두 겹 올림 */
-:root[data-theme="dark"] .bcard{background:color-mix(in srgb,var(--glow) 16%,#16181d);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}:root[data-theme="dark"] .bcard::before{background:radial-gradient(100% 160% at 100% -10%,var(--glow) 0%,transparent 76%),radial-gradient(60% 100% at 100% -10%,var(--glow) 0%,transparent 70%)}:root[data-theme="dark"] .bcard .sub{color:rgba(255,255,255,.66)}:root[data-theme="dark"] .bcard .go{color:rgba(255,255,255,.75);background:rgba(255,255,255,.1);box-shadow:none}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bcard{background:color-mix(in srgb,var(--glow) 16%,#16181d);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}:root:not([data-theme="light"]) .bcard::before{background:radial-gradient(100% 160% at 100% -10%,var(--glow) 0%,transparent 76%),radial-gradient(60% 100% at 100% -10%,var(--glow) 0%,transparent 70%)}:root:not([data-theme="light"]) .bcard .sub{color:rgba(255,255,255,.66)}:root:not([data-theme="light"]) .bcard .go{color:rgba(255,255,255,.75);background:rgba(255,255,255,.1);box-shadow:none}}
+/* 다크 모드: 그라데이션이 살짝 도는 검정 배너로. 바탕과 강조색을 검정에 가깝게 눌러 어둡게 */
+:root[data-theme="dark"] .bcard{background:#121317;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}:root[data-theme="dark"] .bcard::before{background:radial-gradient(85% 140% at 100% -10%,color-mix(in srgb,var(--glow) 60%,#000) 0%,transparent 72%)}:root[data-theme="dark"] .bcard .sub{color:rgba(255,255,255,.66)}:root[data-theme="dark"] .bcard .go{color:rgba(255,255,255,.75);background:rgba(255,255,255,.1);box-shadow:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bcard{background:#121317;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}:root:not([data-theme="light"]) .bcard::before{background:radial-gradient(85% 140% at 100% -10%,color-mix(in srgb,var(--glow) 60%,#000) 0%,transparent 72%)}:root:not([data-theme="light"]) .bcard .sub{color:rgba(255,255,255,.66)}:root:not([data-theme="light"]) .bcard .go{color:rgba(255,255,255,.75);background:rgba(255,255,255,.1);box-shadow:none}}
 /* 높이는 내용만큼, 위아래 여백 같게 */
 .bcard{min-height:0;justify-content:center;padding:22px 24px;gap:5px}
 @media (max-width:900px){.bcards{grid-template-columns:repeat(2,minmax(0,1fr))}.hero.hero-ask{padding:calc(var(--nav-h,57px) + 44px) 0 40px}}
