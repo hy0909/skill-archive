@@ -933,6 +933,43 @@ a.cimain:focus-visible{outline:2px solid #4752C4;outline-offset:2px}
 .csteps li.now{color:var(--ink);font-weight:600}
 .csteps li.now i{background:var(--c-accent);color:var(--c-on-accent)}
 .cstatus{margin:0;font-size:13px;color:var(--c-ok);min-height:1.5em}
+/* ── 처음 온 사람에게 한 번만 보여 주는 악성 스킬 안내 ── dialog라서 담은 스킬 화면·토스트보다 항상 위에 뜬다 */
+html.sn-lock{overflow:hidden}
+.sn{width:min(460px,calc(100% - 32px));max-width:none;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);margin:auto;padding:0;border:0;border-radius:16px;background:var(--c-panel);color:var(--body);box-shadow:var(--c-lift);overflow:hidden;overscroll-behavior:contain}
+.sn[open]{display:flex;flex-direction:column;animation:sn-up .24s cubic-bezier(.2,.8,.2,1)}
+.sn::backdrop{background:rgba(0,0,0,.5);animation:sn-fade .2s}
+:root[data-theme="dark"] .sn{border:1px solid var(--hairline)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sn{border:1px solid var(--hairline)}}
+@keyframes sn-up{from{opacity:0;transform:translateY(12px)}}
+@keyframes sn-fade{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.sn[open],.sn::backdrop{animation:none}}
+.sn-b{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.sn-pic{position:relative;height:184px;background:#08090a;overflow:hidden}
+.sn-pic::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 130% at 50% -25%,rgba(99,102,241,.5) 0%,transparent 70%),radial-gradient(38% 80% at 88% 120%,rgba(236,72,153,.28) 0%,transparent 70%)}
+.sn-pic i{position:absolute;left:50%;bottom:-14px;width:132px;height:142px;border-radius:12px;background:#1a1a1a;border:1px solid rgba(255,255,255,.12);padding:16px 14px}
+.sn-pic i::before,.sn-pic i::after{content:"";display:block;height:7px;border-radius:99px;background:rgba(255,255,255,.2)}
+.sn-pic i::before{width:60%}.sn-pic i::after{width:100%;margin-top:10px;box-shadow:0 17px 0 rgba(255,255,255,.12),0 34px 0 rgba(255,255,255,.12)}
+.sn-pic i:nth-child(1){transform:translateX(calc(-50% - 118px)) rotate(-7deg)}
+.sn-pic i:nth-child(2){transform:translateX(calc(-50% + 118px)) rotate(7deg)}
+.sn-pic i:nth-child(3){transform:translate(-50%,-14px);background:#fff;border-color:#fff}
+.sn-pic i:nth-child(3)::before{background:#111}.sn-pic i:nth-child(3)::after{background:#fca5a5;box-shadow:0 17px 0 #dcdfe4,0 34px 0 #dcdfe4}
+.sn-pic em{position:absolute;left:50%;bottom:122px;margin-left:46px;width:36px;height:36px;border-radius:999px;background:#b91c1c;color:#fff;display:grid;place-items:center;box-shadow:0 0 0 4px #08090a}
+.sn-pic em svg{width:20px;height:20px}
+.sn h2{margin:28px 28px 0;font:700 22px/1.35 var(--f-body);--ls:-.3px;letter-spacing:calc(var(--ls) - .01em)}
+.sn ul{list-style:none;margin:18px 28px 0;padding:0;border-top:1px solid var(--hairline)}
+.sn li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--hairline)}
+.sn li:last-child{border-bottom:0;padding-bottom:4px}
+.sn li svg{width:22px;height:22px;margin-top:1px;color:var(--ink)}
+.sn li b{display:block;font-weight:600;font-size:16px;color:var(--ink)}
+.sn li p{margin:2px 0 0;font-size:15px;line-height:1.5;text-wrap:pretty}
+.sn-f{flex:none;padding:20px 28px 28px}
+.sn-x{display:block;width:100%;height:48px;border:0;border-radius:10px;background:var(--primary);color:var(--on-primary);font:700 16px/1 var(--f-body);cursor:pointer}
+.sn-x:hover{background:var(--primary-active)}
+/* 저절로 뜰 때는 초점 테두리를 감추고, Tab을 누르면 보여 준다 */
+.sn:not(.kb) .sn-x:focus-visible{outline:none}
+@media (max-width:520px){.sn h2{margin:24px 20px 0;font-size:20px}.sn ul{margin-inline:20px}.sn-f{padding:18px 20px 20px}}
+/* 가로로 눕힌 휴대폰처럼 낮은 화면에서는 그림을 빼고 글을 먼저 보여 준다 */
+@media (max-height:480px){.sn-pic{display:none}}
 </style>
 </head>
 <body>
@@ -1028,6 +1065,34 @@ a.cimain:focus-visible{outline:2px solid #4752C4;outline-offset:2px}
     <p class="cstatus" id="c-links-status" role="status" aria-live="polite">설치 없이 쓰려면 링크를 Claude에 붙여넣고 "이 스킬 읽고 바로 적용해 줘"라고 하면 돼요.</p>
   </div>
 </aside>
+<dialog class="sn" id="sn" aria-labelledby="sn-h">
+  <div class="sn-b">
+    <div class="sn-pic" aria-hidden="true"><i></i><i></i><i></i><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5.5v8M12 18.4v.1"/></svg></em></div>
+    <h2 id="sn-h">악성 스킬을 조심해 주세요</h2>
+    <ul>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="m7.5 9.5 3 2.5-3 2.5M13 15h3.5"/></svg><div><b>스킬이 할 수 있는 일</b><p>내 컴퓨터에서 명령을 실행하거나 파일을 읽을 수 있어요.</p></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><div><b>설치 전에 볼 것</b><p>주소와 만든 사람이 맞는지, 이름만 비슷한 저장소가 아닌지 봐요.</p></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5M12 16.2v.1"/></svg><div><b>멈춰야 할 때</b><p>권한 확인을 끄라고 하거나 API 키, 비밀번호를 요구하면 멈춰요.</p></div></li>
+    </ul>
+  </div>
+  <div class="sn-f"><button type="button" class="sn-x" id="sn-x" autofocus>닫기</button></div>
+</dialog>
+<script>
+/* 악성 스킬 안내: 처음 온 사람에게만. 저장 값 safety-notice는 open(아직 안 닫음) → seen(닫음).
+   visited는 아래 목록 코드가 첫 방문 때 적는 값이라, 그보다 먼저 읽어 예전에 왔던 사람을 가린다 */
+(function(){var d=document.getElementById("sn"),x=document.getElementById("sn-x"),K="safety-notice",st=null,old=null,down=false;
+  function save(v){try{localStorage.setItem(K,v)}catch(e){}}
+  try{st=localStorage.getItem(K);old=localStorage.getItem("visited")}catch(e){}
+  if(!d.showModal||st==="seen"||(old&&st!=="open"))return;
+  save("open");document.documentElement.classList.add("sn-lock");d.showModal();x.focus({preventScroll:true});
+  function done(){save("seen");document.documentElement.classList.remove("sn-lock")} /* close 이벤트는 한 박자 늦어서 닫는 순간 바로 적는다 */
+  function shut(){done();if(d.open)d.close()}
+  x.addEventListener("click",shut);
+  d.addEventListener("pointerdown",function(e){down=e.target===d});
+  d.addEventListener("click",function(e){if(e.target===d&&down)shut()});
+  d.addEventListener("keydown",function(e){if(e.key==="Tab"){e.preventDefault();d.classList.add("kb");x.focus()}});
+  d.addEventListener("cancel",done);d.addEventListener("close",done)})();
+</script>
 <script src="data.js?v=20261223a"></script>
 <script>
 /* ── 장바구니 시안 ── 글꼴(ft)과 웹사이트는 담기만 되고 설치 문구에는 안 들어간다 */
